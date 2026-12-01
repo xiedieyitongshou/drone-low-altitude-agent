@@ -5,6 +5,7 @@ from app.db.models import ConversationRecord
 from app.db.session import SessionLocal
 from app.schemas import OrchestratorResponse
 from app.services.profile_memory import normalize_user_id
+from app.services.run_observability import current_observation
 
 
 def persist_conversation_record(
@@ -20,6 +21,7 @@ def persist_conversation_record(
         conversation_id=conversation_id,
         trace_id=response.trace_id,
         request_id=response.request_id,
+        task_id=current_observation().task_id if current_observation() else None,
         session_id=response.session_id,
         user_id=normalize_user_id(user_id),
         query=query,

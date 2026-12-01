@@ -9,6 +9,13 @@ type TraceTimelineProps = {
 }
 
 export function TraceTimeline({ traceId }: TraceTimelineProps) {
+  if (!traceId) {
+    return <div className="trace-empty-panel">当前响应没有 trace 信息。</div>
+  }
+  return <TraceTimelineDetail key={traceId} traceId={traceId} />
+}
+
+function TraceTimelineDetail({ traceId }: { traceId: string }) {
   const [trace, setTrace] = useState<AgentTraceDetailResponse | null>(null)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -107,7 +114,7 @@ function TraceEventItem({ event }: { event: AgentTraceEvent }) {
           </span>
         ) : null}
         {event.error_code ? <span>error: {event.error_code}</span> : null}
-        <span>{formatCreatedAt(event.created_at)}</span>
+        <span>{event.occurred_at ? '发生' : '入库'}：{formatCreatedAt(event.occurred_at ?? event.created_at)}</span>
       </div>
 
       {event.message ? <p className="trace-event-message">{event.message}</p> : null}
@@ -129,6 +136,12 @@ function formatEventType(eventType: string) {
     error: '错误',
     fallback: 'Fallback',
     final_response: '最终响应',
+    parse: '解析',
+    clarification: '追问',
+    state_update: '状态记录',
+    stage: '阶段',
+    dependency: '外部调用',
+    branch: '地点分支',
   }
   return labels[eventType] ?? eventType
 }

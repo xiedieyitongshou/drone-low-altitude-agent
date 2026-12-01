@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field, StrictBool
 
 from app.schemas.advice import KnowledgeBusinessContext, RetrievedKnowledgeSnippet
 from app.services.llm_client import generate_text, is_llm_enabled
+from app.services.run_observability import trace_context
 
 
 QUERY_FILLERS = (
@@ -56,6 +57,7 @@ def query_content_terms(query: str, business_context: KnowledgeBusinessContext) 
     return terms
 
 
+@trace_context(llm_purpose="knowledge_relevance")
 def assess_candidate_relevance(
     query: str, snippets: list[RetrievedKnowledgeSnippet], business_context: KnowledgeBusinessContext
 ) -> tuple[list[RetrievedKnowledgeSnippet], list[dict[str, object]], str]:

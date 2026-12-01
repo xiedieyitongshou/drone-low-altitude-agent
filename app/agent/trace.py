@@ -1,4 +1,5 @@
 from enum import StrEnum
+from datetime import datetime, timezone
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -15,6 +16,8 @@ class TraceEventType(StrEnum):
     FALLBACK = "fallback"
     FINAL_RESPONSE = "final_response"
     ERROR = "error"
+    DEPENDENCY = "dependency"
+    BRANCH = "branch"
 
 
 SENSITIVE_KEYS = {
@@ -39,6 +42,8 @@ class TraceEvent(BaseModel):
     trace_id: str
     run_id: str
     event_type: TraceEventType
+    occurred_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    task_id: str | None = None
     step_index: int | None = None
     user_id: str | None = None
     session_id: str | None = None
@@ -58,6 +63,7 @@ def build_trace_event(
     trace_id: str,
     run_id: str,
     event_type: TraceEventType,
+    task_id: str | None = None,
     step_index: int | None = None,
     user_id: str | None = None,
     session_id: str | None = None,
@@ -75,6 +81,7 @@ def build_trace_event(
         trace_id=trace_id,
         run_id=run_id,
         event_type=event_type,
+        task_id=task_id,
         step_index=step_index,
         user_id=user_id,
         session_id=session_id,

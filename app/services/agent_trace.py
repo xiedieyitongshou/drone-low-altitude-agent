@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models import AgentTraceEventRecord, ConversationRecord, TaskRequest
+from app.db.models import AgentTraceEventRecord, ConversationRecord, MissionTask, TaskRequest
 from app.db.session import SessionLocal
 from app.schemas.trace import AgentTraceDetailResponse, AgentTraceEventResponse
 
@@ -60,6 +61,17 @@ def list_trace_events(trace_id: str, *, db: Session | None = None) -> list[Agent
         return _list_trace_events(session, trace_id)
 
 
+def is_trace_persisted(trace_id: str, run_id: str, *, db: Session | None = None) -> bool:
+    """Resolve an uncertain batch COMMIT before retrying its terminal record."""
+    if db is None:
+        with SessionLocal() as session:
+            return is_trace_persisted(trace_id, run_id, db=session)
+    return db.scalar(select(AgentTraceEventRecord.id).where(
+        AgentTraceEventRecord.trace_id == trace_id, AgentTraceEventRecord.run_id == run_id,
+        AgentTraceEventRecord.event_type == "final_response",
+    ).limit(1)) is not None
+
+
 def get_user_trace_detail(
     *,
     db: Session,
@@ -72,7 +84,10 @@ def get_user_trace_detail(
     detail = _build_trace_detail(records)
     requests = db.scalars(select(TaskRequest).where(TaskRequest.trace_id == trace_id, TaskRequest.user_id == user_id)).all()
     detail.request_ids = [item.request_id for item in requests]
-    detail.task_ids = sorted({item.task_id for item in requests if item.task_id})
+    candidate_ids = {item.task_id for item in [*records, *requests] if item.task_id}
+    detail.task_ids = sorted(db.scalars(select(MissionTask.id).where(
+        MissionTask.id.in_(candidate_ids), MissionTask.user_id == user_id,
+    )).all()) if candidate_ids else []
     detail.conversation_ids = list(db.scalars(select(ConversationRecord.conversation_id).where(
         ConversationRecord.trace_id == trace_id, ConversationRecord.user_id == user_id,
     )).all())
@@ -85,7 +100,8 @@ def _add_trace_event(db: Session, event: TraceEvent, *, task_id: str | None = No
         run_id=event.run_id,
         user_id=event.user_id,
         session_id=event.session_id,
-        task_id=task_id or event.metadata.get("task_id"),
+        task_id=task_id or event.task_id or event.metadata.get("task_id"),
+        occurred_at=event.occurred_at,
         event_type=event.event_type.value,
         step_index=event.step_index,
         status_before=event.status_before,
@@ -144,6 +160,8 @@ def _build_trace_event_response(record: AgentTraceEventRecord) -> AgentTraceEven
         run_id=record.run_id,
         user_id=record.user_id,
         session_id=record.session_id,
+        task_id=record.task_id,
+        occurred_at=_occurrence_iso(record.occurred_at),
         event_type=record.event_type,
         step_index=record.step_index,
         status_before=record.status_before,
@@ -155,5 +173,11 @@ def _build_trace_event_response(record: AgentTraceEventRecord) -> AgentTraceEven
         error_code=record.error_code,
         message=record.message,
         metadata=record.metadata_json or {},
-        created_at=record.created_at.isoformat(),
+        created_at=_occurrence_iso(record.created_at),
     )
+
+
+def _occurrence_iso(value: datetime | None) -> str | None:
+    if value is None:
+        return None
+    return value.replace(tzinfo=value.tzinfo or timezone.utc).isoformat()

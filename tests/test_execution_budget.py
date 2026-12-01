@@ -32,6 +32,10 @@ def controlled_pools(monkeypatch):
              for kind in ("request", "tool", "cleanup")}
     monkeypatch.setattr("app.agent.tools.execution_pool", pools.__getitem__)
     monkeypatch.setattr("app.services.task_orchestrator.execution_pool", pools.__getitem__)
+    # Tiny deadlines exercise late business execution, not cold thread startup
+    # under Windows/CI scheduling load. Keep the tested deadlines unchanged.
+    for pool in pools.values():
+        pool.run(lambda: None, ExecutionBudget.start(2000))
     yield pools
     for pool in pools.values():
         pool.shutdown()
@@ -269,7 +273,10 @@ def test_request_timeout_after_creation_recovers_without_replaying_parser(
     released, committed = Event(), Event()
     memory = TTLSessionMemoryStore()
     memory.set("recovery-session", {"city": "Original"}, user_id="owner")
-    monkeypatch.setenv("AGENT_REQUEST_TIMEOUT_MS", "400")
+    # This case checks persisted termination and post-commit recovery. Allow
+    # the full 250ms persistence tail, while the injected wait still guarantees
+    # request timeout. Sub-100ms deadline behavior is covered separately.
+    monkeypatch.setenv("AGENT_REQUEST_TIMEOUT_MS", "2000")
     monkeypatch.setattr(task_orchestrator, "session_memory_store", memory)
     monkeypatch.setattr(task_orchestrator, "get_or_create_user_profile", lambda _: None)
     monkeypatch.setattr(task_orchestrator, "_parse_task_query", lambda *args, **kwargs: ParsedTaskRequest(
@@ -281,7 +288,7 @@ def test_request_timeout_after_creation_recovers_without_replaying_parser(
 
     def late_save(*args, **kwargs):
         committed.set()
-        released.wait(2)
+        released.wait(5)
         return save(*args, **kwargs)
 
     monkeypatch.setattr(task_orchestrator, "_save_completed_context", late_save)
@@ -295,10 +302,21 @@ def test_request_timeout_after_creation_recovers_without_replaying_parser(
         failed = query()
         assert committed.is_set() and failed.fallback["error_code"] == "REQUEST_DEADLINE_EXCEEDED"
         assert count(operation_factory, MissionTask) == 1
+        from app.services.agent_trace import get_user_trace_detail
+        from trace_assertions import assert_trace_complete
+
+        with operation_factory() as db:
+            saved = get_user_trace_detail(db=db, trace_id=failed.trace_id, user_id="owner").model_dump(mode="json")
+        assert_trace_complete(saved, user_id="owner")
+        assert saved["outcome"] == "failed"
+        assert saved["events"][-1]["metadata"]["source"] == "request_budget"
         released.set()
         controlled_pools["request"].shutdown()
         controlled_pools["request"] = BoundedExecutionPool(max_workers=2, name="recovery-request")
         assert memory.get("recovery-session", user_id="owner") == {"city": "Original"}
+        with operation_factory() as db:
+            after_late_worker = get_user_trace_detail(db=db, trace_id=failed.trace_id, user_id="owner").model_dump(mode="json")
+        assert after_late_worker == saved
 
         def unexpected(*args, **kwargs):
             raise AssertionError("Committed creation recovery must skip the parser")

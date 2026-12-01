@@ -1,12 +1,13 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextvars import copy_context
 from datetime import datetime, timedelta
+from uuid import uuid4
 
 from app.schemas import ComparedLocationResult, HourlyAssessment, MultiLocationComparisonRequest, MultiLocationComparisonResponse, RecommendationWindow, RiskDecision
 from app.services.comparison.comparison_profiles import ComparisonWeightProfile, get_comparison_weight_profile
 from app.services.cruise_evaluator import build_cruise_request, evaluate_cruise_request
 from app.services.execution_budget import ExecutionTimeout, check_execution_budget
-from app.services.run_observability import isolated_tool_observation, merge_tool_observation
+from app.services.run_observability import isolated_tool_observation, merge_tool_observation, trace_context
 
 
 def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationComparisonResponse:
@@ -90,14 +91,21 @@ def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationC
 
 
 def _evaluate_location_branch(location: str, payload: MultiLocationComparisonRequest):
-    with isolated_tool_observation() as observation:
+    with trace_context(branch_id=str(uuid4()), location=location), isolated_tool_observation() as observation:
+        if observation:
+            observation.emit("branch", metadata={"phase": "started"})
         try:
             check_execution_budget()
             result = _evaluate_single_location(location, payload.date, payload.start_time,
                                                payload.end_time, payload.task_type, payload.purpose)
             check_execution_budget()
+            if observation:
+                observation.emit("branch", output_payload={"available": result.available}, metadata={"phase": "completed"})
             return result, observation, None
         except BaseException as exc:
+            if observation:
+                observation.emit("branch", error_code=getattr(exc, "error_code", type(exc).__name__),
+                                 metadata={"phase": "failed", "error_type": type(exc).__name__})
             return None, observation, exc
 
 

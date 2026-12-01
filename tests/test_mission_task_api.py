@@ -131,7 +131,7 @@ def test_user_can_create_list_get_and_patch_own_task() -> None:
         assert detail["id"] == task_id
         assert detail["profile_context"] == {"default_task_type": "inspection"}
         assert detail["metadata"] == {"source": "api-test"}
-        assert detail["trace_ids"] == ["trace-a", "trace-b"]
+        assert detail["trace_ids"] == [create_response.headers["X-Trace-Id"], "trace-a", "trace-b"]
 
         patch_response = client.patch(
             f"/tasks/{task_id}",

@@ -12,6 +12,8 @@ class AgentTraceEventResponse(BaseModel):
     run_id: str
     user_id: str | None = None
     session_id: str | None = None
+    task_id: str | None = None
+    occurred_at: str | None = None
     event_type: str
     step_index: int | None = None
     status_before: str | None = None

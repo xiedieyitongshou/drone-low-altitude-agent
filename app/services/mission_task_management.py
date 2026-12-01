@@ -96,17 +96,29 @@ def create_mission_task(
             )
             if receipt.response_json is not None:
                 response = MissionTaskResponse.model_validate(receipt.response_json)
+                from app.services.run_observability import bind_owned_task, trace_summary
+
+                existing_task = db.get(MissionTask, response.id)
+                if existing_task is not None:
+                    bind_owned_task(existing_task)
+                trace_summary("idempotency", action="replay", operation=operation)
                 db.commit()
                 return response
             response = _insert_mission_task(db=db, current_user=current_user, payload=payload)
             receipt.response_json = response.model_dump(mode="json")
             db.commit()
+            from app.services.run_observability import bind_owned_task
+
+            bind_owned_task(response)
             return response
         except Exception:
             db.rollback()
             raise
     response = _insert_mission_task(db=db, current_user=current_user, payload=payload)
     db.commit()
+    from app.services.run_observability import bind_owned_task
+
+    bind_owned_task(response)
     return response
 
 
@@ -299,6 +311,9 @@ def _get_owned_task(*, db: Session, current_user: User, task_id: str) -> Mission
     task = get_visible_mission_task(db=db, current_user=current_user, task_id=task_id)
     if task.user_id != current_user.id:
         raise MissionTaskPermissionError("cannot modify another user's mission task")
+    from app.services.run_observability import bind_owned_task
+
+    bind_owned_task(task)
     return task
 
 

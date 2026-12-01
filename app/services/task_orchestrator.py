@@ -1,5 +1,6 @@
 import logging
 import os
+from contextlib import contextmanager
 from typing import Any
 
 from sqlalchemy.orm import Session
@@ -90,41 +91,61 @@ def orchestrate_task_query(
             return _orchestrate_task_query(query, session_id=session_id, user_id=user_id,
                                            db=owned_db, idempotency_key=idempotency_key)
 
-    try:
-        return execution_pool("request").run(invoke, work_budget)
-    except (ExecutionTimeout, ExecutionCapacityError) as exc:
-        error_code, error_message = exc.error_code, str(exc)
-        response = OrchestratorResponse(
-            success=False, session_id=session_id, user_id=normalize_user_id(user_id),
-            intent="unknown", target_endpoint="/agent/query", parsed={}, message=str(exc),
-            trace_id=total_budget.trace_id,
-            fallback={"error_code": exc.error_code, "retryable": True,
-                      "retry_with_same_operation_id": True, "operation_may_have_committed": True},
-            agent_runtime={"mode": os.getenv("AGENT_RUNTIME_MODE", "legacy"), "status": "failed",
-                           "trace_id": total_budget.trace_id, "run_id": total_budget.run_id,
-                           "fallback_used": False},
-        )
-        # Timeout diagnostics use only the reserved tail of the same total budget.
-        # They never refresh a successful session or complete an operation receipt.
-        def save_timeout_trace():
-            from app.agent.trace import build_trace_event
-            from app.services.agent_trace import record_trace_events
-
-            events = [build_trace_event(
-                trace_id=total_budget.trace_id, run_id=total_budget.run_id,
-                user_id=response.user_id, session_id=session_id, event_type=event_type,
-                status_after="failed", error_code=error_code, message=error_message,
-                metadata={"source": "request_budget", "timeout_ms": timeout_ms},
-            ) for event_type in ("error", "final_response")]
-            with worker_database(database_bind) as trace_db:
-                record_trace_events(events, db=trace_db)
-
+    with observe_run(user_id=normalize_user_id(user_id), session_id=session_id) as observation:
+        observation.trace_id, observation.run_id = total_budget.trace_id, total_budget.run_id
+        observation.start(input_payload={"query": query})
         try:
-            cleanup_budget = ExecutionBudget.start(min(250, timeout_ms * 0.1), parent=total_budget)
-            execution_pool("cleanup").run(save_timeout_trace, cleanup_budget)
-        except Exception:
-            response.warnings.append("本次超时的执行记录未能完整保存。")
-        return response
+            return execution_pool("request").run(invoke, work_budget)
+        except (ExecutionTimeout, ExecutionCapacityError) as exc:
+            response = OrchestratorResponse(
+                success=False, session_id=session_id, user_id=normalize_user_id(user_id),
+                intent="unknown", target_endpoint="/agent/query", parsed={}, message=str(exc),
+                trace_id=total_budget.trace_id,
+                fallback={"error_code": exc.error_code, "retryable": True,
+                          "retry_with_same_operation_id": True, "operation_may_have_committed": True},
+                agent_runtime={"mode": os.getenv("AGENT_RUNTIME_MODE", "legacy"), "status": "failed",
+                               "trace_id": total_budget.trace_id, "run_id": total_budget.run_id,
+                               "fallback_used": False},
+            )
+            observation.finish(outcome="failed", error_code=exc.error_code,
+                               output_payload={"success": False, "message": str(exc)},
+                               metadata={"source": "request_budget", "timeout_ms": timeout_ms},
+                               replace_unpersisted=True)
+
+            # Use only the reserved tail; the cancelled worker cannot append or commit.
+            try:
+                _save_request_trace(observation, database_bind, total_budget, timeout_ms)
+            except Exception:
+                response.warnings.append("本次超时的执行记录未能完整保存。")
+            response.agent_runtime["trace_persistence_status"] = observation.persistence_status
+            return response
+        except Exception as exc:
+            # Envelope rejection (e.g. an idempotency conflict) can precede
+            # _run_task_query; it still needs a terminal, discoverable record.
+            observation.finish(outcome="failed", error_code=getattr(exc, "error_code", type(exc).__name__),
+                               metadata={"source": "request_entry"})
+            try:
+                _save_request_trace(observation, database_bind, total_budget, timeout_ms)
+            except Exception:
+                logger.exception("Could not save rejected request Trace")
+            _attach_trace_headers(exc, observation)
+            raise
+
+
+def _save_request_trace(observation, database_bind, total_budget, timeout_ms):
+    def save():
+        with worker_database(database_bind) as trace_db:
+            observation.flush(db=trace_db)
+
+    cleanup_budget = ExecutionBudget.start(min(250, timeout_ms * 0.1), parent=total_budget)
+    execution_pool("cleanup").run(save, cleanup_budget)
+
+
+def _attach_trace_headers(exc, observation):
+    exc.trace_headers = {"X-Trace-Id": observation.trace_id,
+                         "X-Trace-Persistence": observation.persistence_status}
+    if hasattr(exc, "headers"):
+        exc.headers = {**(exc.headers or {}), **exc.trace_headers}
 
 
 def _orchestrate_task_query(
@@ -173,8 +194,9 @@ def _orchestrate_task_query(
 def _run_task_query(
     query: str, *, session_id: str | None, user_id: str | None, db: Session | None,
 ) -> OrchestratorResponse:
-    with observe_run(user_id=normalize_user_id(user_id), session_id=session_id) as observation:
-        observation.emit("state_update", status_after="initialized", input_payload={"query": query})
+    with observe_run(user_id=normalize_user_id(user_id), session_id=session_id, reuse_existing=True) as observation, \
+            _trace_completion_guard(observation, db=db):
+        observation.start(input_payload={"query": query})
         try:
             with session_execution_guard(user_id=observation.user_id, session_id=session_id, db=db) as admitted:
                 if admitted:
@@ -192,8 +214,8 @@ def _run_task_query(
                         agent_runtime={"mode": os.getenv("AGENT_RUNTIME_MODE", "legacy"), "status": "failed", "fallback_used": False},
                     )
         except Exception as exc:
-            observation.emit("error", error_code="ORCHESTRATION_FAILED", metadata={"error_type": type(exc).__name__})
-            observation.emit("final_response", status_after="failed", metadata={"outcome": "failed", "timings": observation.timing_summary()})
+            observation.finish(outcome="failed", error_code="ORCHESTRATION_FAILED",
+                               metadata={"error_type": type(exc).__name__})
             if db is not None:
                 db.rollback()
             _flush_observation(observation, db=db)
@@ -223,8 +245,8 @@ def _run_task_query(
             outcome = "degraded"
         if outcome == "failed" and not any(event.event_type == "error" for event in observation.events):
             observation.emit("error", error_code=str((response.fallback or {}).get("error_code") or "AGENT_REQUEST_FAILED"))
-        observation.emit(
-            "final_response", status_after="needs_clarification" if outcome == "clarification" else "completed" if response.success else "failed",
+        observation.finish(
+            outcome=outcome,
             output_payload={"success": response.success, "message": response.message},
             metadata={"outcome": outcome, "request_id": response.request_id,
                       "conversation_id": response.conversation_id, "timings": timings,
@@ -232,7 +254,23 @@ def _run_task_query(
         )
         if not _flush_observation(observation, db=db):
             response.warnings.append("执行记录保存失败，本次业务结果仍可使用。")
+        response.agent_runtime["trace_persistence_status"] = observation.persistence_status
         return response
+
+
+@contextmanager
+def _trace_completion_guard(observation, *, db):
+    try:
+        yield
+    except Exception as exc:
+        if not observation.closed:
+            observation.finish(outcome="failed", error_code=getattr(exc, "error_code", "ORCHESTRATION_FAILED"),
+                               metadata={"error_type": type(exc).__name__})
+            if db is not None:
+                db.rollback()
+            _flush_observation(observation, db=db)
+        _attach_trace_headers(exc, observation)
+        raise
 
 
 def _trusted_task_version(context: dict | None, parsed: dict) -> int | None:
@@ -273,6 +311,12 @@ def _recover_committed_creation(*, user_id: str, session_id: str | None, db: Ses
     if creation is None or creation.response_json is None:
         return None
     task = creation.response_json
+    from app.db.models import MissionTask
+    from app.services.run_observability import bind_owned_task
+
+    owned_task = db.get(MissionTask, task["id"])
+    if owned_task is not None:
+        bind_owned_task(owned_task)
     return OrchestratorResponse(
         user_id=user_id, session_id=session_id, intent="create_task", target_endpoint="/tasks",
         parsed={**creation.request_json, "task_id": task["id"], "current_task_id": task["id"], "current_task_title": task["title"]},

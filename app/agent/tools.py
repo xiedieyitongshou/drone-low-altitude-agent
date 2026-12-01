@@ -507,6 +507,9 @@ def _task_operation_version(db: Session, user: User, context: ToolExecutionConte
         raise MissionTaskNotFoundError("mission task not found")
     if task.user_id != user.id:
         raise MissionTaskPermissionError("cannot operate another user's mission task")
+    from app.services.run_observability import bind_owned_task
+
+    bind_owned_task(task)
     if action == "select_task_window" and (context.task_version is None or not context.has_recommended_windows):
         raise MissionTaskVersionConflictError("当前会话缺少推荐结果的任务版本，请重新推荐窗口。")
     version = context.task_version if context.task_version is not None else task.version

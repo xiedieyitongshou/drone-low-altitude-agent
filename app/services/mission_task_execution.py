@@ -16,7 +16,7 @@ from app.schemas import (
 )
 from app.services.cruise_evaluator import evaluate_cruise_request_with_artifacts
 from app.services.agent_trace import record_trace_events
-from app.services.run_observability import current_observation
+from app.services.run_observability import bind_owned_task, current_observation
 from app.services.history_persistence import _persist_cruise_evaluation
 from app.services.mission_task_management import (
     MissionTaskLockedError,
@@ -105,21 +105,28 @@ def _assess_mission_task(
         ensure_mission_task_status_transition(task.status, target)
         previous_status, input_version, owner_id = task.status, task.version, current_user.id
         payload = _build_preflight_request(task) if preflight else _build_evaluation_request(task)
+        observation = current_observation()
+        trace_id = observation.trace_id if observation else uuid4().hex if preflight else None
+        run_id = observation.run_id if observation else uuid4().hex
+        call_event = build_trace_event(
+            trace_id=trace_id or "", run_id=run_id, user_id=owner_id,
+            event_type=TraceEventType.TOOL_CALL, step_index=1, status_before=previous_status,
+            tool_name="preflight_check", input_payload=payload,
+            metadata={"task_id": task_id, "request_type": "preflight_check", "input_task_version": input_version},
+        ) if preflight else None
         db.rollback()
         artifacts = evaluate_cruise_request_with_artifacts(payload)
         task = _get_owned_active_task(db=db, current_user=current_user, task_id=task_id, expected_version=input_version)
         request_id = _new_request_id()
         result = artifacts.response
         result.request.update(request_id=request_id, task_id=task_id, input_task_version=input_version)
+        if trace_id:
+            result.request["trace_id"] = trace_id
         task.latest_request_id = request_id
         task.latest_decision = str(result.advice.overall_decision)
         task.status = ensure_mission_task_status_transition(task.status, target).value
         task.updated_at = datetime.utcnow()
-        trace_id = None
         if preflight:
-            observation = current_observation()
-            trace_id = observation.trace_id if observation else uuid4().hex
-            run_id = observation.run_id if observation else uuid4().hex
             result.request.update(request_type="preflight_check", trace_id=trace_id)
             task.latest_trace_id = trace_id
             task.metadata_json = {
@@ -138,12 +145,7 @@ def _assess_mission_task(
         )
         if preflight:
             _record_preflight_events([
-                build_trace_event(
-                    trace_id=trace_id, run_id=run_id, user_id=owner_id,
-                    event_type=TraceEventType.TOOL_CALL, step_index=1, status_before=previous_status,
-                    tool_name="preflight_check", input_payload=payload,
-                    metadata={"task_id": task_id, "request_type": "preflight_check", "input_task_version": input_version},
-                ),
+                call_event,
                 build_trace_event(
                     trace_id=trace_id, run_id=run_id, user_id=owner_id,
                     event_type=TraceEventType.TOOL_RESULT, step_index=2, status_after=task.status,
@@ -170,7 +172,12 @@ def _record_preflight_events(events, *, db: Session, task_id: str, commit: bool)
         record_trace_events(events, db=db, task_id=task_id, commit=commit)
         return
     for event in events:
+        # Agent ToolExecutor or the HTTP adapter already records the real call
+        # boundary. Do not add a second, post-hoc call/result pair.
+        if event.event_type in {TraceEventType.TOOL_CALL, TraceEventType.TOOL_RESULT}:
+            continue
         event.metadata = {**event.metadata, "task_id": task_id}
+        event.step_index = None
         observation.record(event)
 
 
@@ -180,6 +187,7 @@ def _get_owned_active_task(*, db: Session, current_user: User, task_id: str, exp
         raise MissionTaskNotFoundError("mission task not found")
     if task.user_id != current_user.id:
         raise MissionTaskPermissionError("cannot operate another user's mission task")
+    bind_owned_task(task)
     check_task_version(task, expected_version)
     if normalize_mission_task_status(task.status) in TERMINAL_MISSION_TASK_STATUSES:
         raise MissionTaskLockedError("completed or cancelled mission tasks cannot run scheduling operations")

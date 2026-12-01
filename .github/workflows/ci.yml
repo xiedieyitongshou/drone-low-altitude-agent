@@ -117,6 +117,8 @@ jobs:
           tests/test_mission_task_versioning.py
           tests/test_knowledge_publication_recovery.py::test_metadata_recovery_uses_selected_api_database
           tests/test_execution_budget.py
+          tests/test_agent_observability_e2e.py
+          tests/test_trace_recording.py
           tests/test_tool_executor.py
 
   frontend-test:

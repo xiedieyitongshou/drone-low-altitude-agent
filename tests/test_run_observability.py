@@ -48,3 +48,63 @@ def test_parallel_requests_do_not_share_trace_or_timing_samples():
     assert [item["stage"] for item in second.samples] == ["second"]
     assert all(event.user_id == "first" for event in first.events)
     assert all(event.user_id == "second" for event in second.events)
+
+
+def test_uncertain_trace_commit_is_not_inserted_twice(api_session_factory, monkeypatch):
+    from sqlalchemy import func, select
+    from app.db.models import AgentTraceEventRecord
+    from app.services import agent_trace
+
+    original = agent_trace.record_trace_events
+
+    def lost_acknowledgement(events, **kwargs):
+        original(events, **kwargs)
+        raise RuntimeError("commit acknowledgement lost")
+
+    with observe_run(user_id="owner", session_id=None) as observation, api_session_factory() as db:
+        observation.start()
+        observation.finish(outcome="success")
+        monkeypatch.setattr(agent_trace, "record_trace_events", lost_acknowledgement)
+        with pytest.raises(RuntimeError):
+            observation.flush(db=db)
+        db.rollback()
+        observation.flush(db=db)
+        observation.emit("error", error_code="LATE_EVENT")
+        assert observation.persistence_status == "saved"
+        assert db.scalar(select(func.count()).select_from(AgentTraceEventRecord)) == 2
+        assert len(observation.events) == 2
+
+
+def test_rolled_back_creation_does_not_bind_a_nonexistent_task(api_session_factory, monkeypatch):
+    from app.db.models import User
+    from app.schemas import MissionTaskCreateRequest
+    from app.services.mission_task_management import create_mission_task
+
+    with api_session_factory() as db:
+        user = User(id="owner", username="owner", password_hash="UNUSABLE_PASSWORD")
+        db.add(user)
+        db.commit()
+        with observe_run(user_id="owner", session_id=None) as observation:
+            observation.start()
+            with monkeypatch.context() as patcher:
+                patcher.setattr(db, "commit", lambda: (_ for _ in ()).throw(RuntimeError("before commit")))
+                with pytest.raises(RuntimeError):
+                    create_mission_task(db=db, current_user=user, payload=MissionTaskCreateRequest(title="Rolled back"))
+            db.rollback()
+            assert observation.task_id is None
+            observation.finish(outcome="failed", error_code="CREATE_FAILED")
+            observation.flush(db=db)
+            assert observation.persistence_status == "saved"
+
+
+def test_context_metadata_is_sanitized_and_run_identity_is_authoritative():
+    from app.services.run_observability import trace_context
+
+    with observe_run(user_id="owner", session_id="session") as observation:
+        with trace_context(api_key="private-credential", location="X" * 500):
+            observation.emit("state_update", metadata={"schema_version": 99, "entrypoint": "forged"})
+        metadata = observation.events[0].metadata
+        assert metadata["api_key"] == "[REDACTED]"
+        assert len(metadata["location"]) < 500
+        assert metadata["schema_version"] == 1
+        assert metadata["entrypoint"] == "/agent/query"

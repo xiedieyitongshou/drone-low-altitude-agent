@@ -216,6 +216,14 @@ def test_agent_http_replay_uses_token_identity_and_rejects_changed_query(operati
     conflict = operation_client.post("/agent/query", headers=headers(), json={**request, "query": "different query"})
     assert conflict.status_code == 409
     assert conflict.json()["error_code"] == "IDEMPOTENCY_KEY_REUSED"
+    from trace_assertions import assert_trace_complete
+
+    assert conflict.headers["X-Trace-Persistence"] == "saved"
+    rejected_trace = operation_client.get(
+        f"/agent/traces/{conflict.headers['X-Trace-Id']}", headers=headers(),
+    ).json()
+    assert_trace_complete(rejected_trace, user_id="owner")
+    assert rejected_trace["outcome"] == "failed"
     assert count(operation_factory, MissionTask) == 1
 
 

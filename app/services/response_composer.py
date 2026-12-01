@@ -13,7 +13,7 @@ from app.schemas.composed_response import (
 from app.services.advice_retriever import retrieve_knowledge_by_request
 from app.services.rag_context_mapper import build_knowledge_request_from_assessment, build_knowledge_request_from_rule_context
 from app.services.response_explainer import build_explanation_guardrail_metadata, explain_business_response
-from app.services.run_observability import timed_stage
+from app.services.run_observability import timed_stage, trace_summary
 
 
 @timed_stage("composition")
@@ -227,5 +227,8 @@ def _with_explanation(response: UnifiedBusinessResponse) -> UnifiedBusinessRespo
         **response.details,
         "explanation_guardrail": build_explanation_guardrail_metadata(explanation),
     }
+    trace_summary("explanation", scene=response.scene, explanation_source=explanation.source,
+                  llm_used=explanation.llm_used,
+                  guardrails=build_explanation_guardrail_metadata(explanation))
     sanitize_composed_knowledge(response)
     return response

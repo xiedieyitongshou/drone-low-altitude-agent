@@ -468,7 +468,11 @@ def test_preflight_check_creates_new_snapshot_and_overrides_latest_decision() ->
             trace_events = list(
                 db.scalars(select(AgentTraceEventRecord).where(AgentTraceEventRecord.trace_id == task.latest_trace_id))
             )
-            assert len(trace_events) == 3
+            assert trace_events[0].event_type == "state_update"
+            assert trace_events[-1].event_type == "final_response"
+            assert sum(event.event_type == "final_response" for event in trace_events) == 1
+            assert [event.step_index for event in trace_events] == list(range(1, len(trace_events) + 1))
+            assert [event.tool_name for event in trace_events if event.event_type == "tool_call"] == ["tasks.preflight"]
             assert {event.task_id for event in trace_events} == {task_id}
     finally:
         app.dependency_overrides.clear()

@@ -3,7 +3,7 @@ import os
 import pickle
 from functools import lru_cache
 from contextlib import nullcontext
-from app.services.run_observability import timed_stage
+from app.services.run_observability import timed_stage, trace_summary
 from pathlib import Path
 
 from app.schemas.advice import (
@@ -227,20 +227,32 @@ def retrieve_knowledge_by_request(
     try:
         control = read_control()
         if control["paused"]:
-            return finalize_retrieval(KnowledgeRetrievalResponse(
+            return _record_retrieval(finalize_retrieval(KnowledgeRetrievalResponse(
                 context=AdviceRetrievalContext(task_type=payload.task_type),
-            ), access_context)
+            ), access_context))
         with pin_default_snapshot() if retriever is None else nullcontext() as snapshot:
             response = _retrieve_knowledge_by_request(payload, access_context=access_context, retriever=retriever)
             if snapshot:
                 response.retrieval_metadata["index_version"] = snapshot.version
-            return finalize_retrieval(response, access_context)
+            return _record_retrieval(finalize_retrieval(response, access_context))
     except (OSError, ValueError, TypeError, RuntimeError, EOFError, IndexError, pickle.UnpicklingError) as exc:
-        return KnowledgeRetrievalResponse(
+        return _record_retrieval(KnowledgeRetrievalResponse(
             context=AdviceRetrievalContext(task_type=payload.task_type),
             retrieval_status="error", retrieval_message="知识检索暂时不可用，请稍后重试。",
             retrieval_metadata={"reason_code": "retrieval_error", "error_type": type(exc).__name__},
-        )
+        ))
+
+
+def _record_retrieval(response: KnowledgeRetrievalResponse) -> KnowledgeRetrievalResponse:
+    metadata = response.retrieval_metadata
+    trace_summary("knowledge", retrieval_status=response.retrieval_status,
+                  reason_code=metadata.get("reason_code"), retriever=metadata.get("retriever"),
+                  index_version=metadata.get("index_version"),
+                  attempts=[{key: value for key, value in attempt.items() if key not in {"query", "rejected_candidates"}}
+                            for attempt in metadata.get("attempts", [])],
+                  query_rewritten=bool(metadata.get("query_rewritten")),
+                  result_count=len(response.snippets), evidence_ids=[item.id for item in response.snippets])
+    return response
 
 
 def _retrieve_knowledge_by_request(

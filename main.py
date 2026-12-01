@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import datetime
 
 import uvicorn
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -18,6 +18,7 @@ from sqlalchemy.exc import OperationalError
 from redis.exceptions import RedisError
 
 from app.core.config import load_environment
+from app.services.business_trace import business_result, business_trace
 from app.services.idempotency import IdempotencyError
 from app.services.mission_task_versioning import MissionTaskVersionConflictError, require_task_version
 from app.schemas.mission_task import MissionTaskVersionRequest
@@ -230,6 +231,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Trace-Id", "X-Trace-Persistence"],
 )
 sample_store = WeatherSampleStore()
 
@@ -250,7 +252,7 @@ async def request_validation_exception_handler(
         message="request validation failed",
         details=details,
     )
-    return JSONResponse(status_code=422, content=payload.model_dump())
+    return JSONResponse(status_code=422, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(Exception)
@@ -260,31 +262,31 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
         error_code="INTERNAL_SERVER_ERROR",
         message="internal server error",
     )
-    return JSONResponse(status_code=500, content=payload.model_dump())
+    return JSONResponse(status_code=500, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(KnowledgeIndexBusyError)
 async def knowledge_index_busy_handler(request: Request, exc: KnowledgeIndexBusyError):
-    return JSONResponse(status_code=409, content={"detail": str(exc)})
+    return JSONResponse(status_code=409, headers=getattr(exc, "trace_headers", None), content={"detail": str(exc)})
 
 
 @app.exception_handler(MissionTaskVersionConflictError)
 async def task_version_exception_handler(request: Request, exc: MissionTaskVersionConflictError) -> JSONResponse:
     payload = ErrorResponse(error_code=exc.error_code, message=str(exc))
-    return JSONResponse(status_code=exc.status_code, content=payload.model_dump())
+    return JSONResponse(status_code=exc.status_code, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(IdempotencyError)
 async def idempotency_exception_handler(request: Request, exc: IdempotencyError) -> JSONResponse:
     payload = ErrorResponse(error_code=exc.error_code, message=str(exc))
-    return JSONResponse(status_code=409, content=payload.model_dump())
+    return JSONResponse(status_code=409, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(WeatherDataError)
 async def weather_data_exception_handler(request: Request, exc: WeatherDataError) -> JSONResponse:
     logger.warning("Weather data cannot support assessment", extra={"error_code": exc.error_code, "details": exc.details})
     payload = ErrorResponse(error_code=exc.error_code, message=str(exc), details=exc.details)
-    return JSONResponse(status_code=exc.status_code, content={**payload.model_dump(), "retryable": exc.retryable})
+    return JSONResponse(status_code=exc.status_code, headers=getattr(exc, "trace_headers", None), content={**payload.model_dump(), "retryable": exc.retryable})
 
 
 @app.exception_handler(WeatherAuthenticationError)
@@ -293,21 +295,21 @@ async def weather_auth_exception_handler(request: Request, exc: WeatherAuthentic
         error_code="WEATHER_AUTH_ERROR",
         message="天气服务配置异常，本次无法完成评估，请联系管理员处理。",
     )
-    return JSONResponse(status_code=500, content=payload.model_dump())
+    return JSONResponse(status_code=500, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(OperationalError)
 async def database_unavailable_handler(request: Request, exc: OperationalError) -> JSONResponse:
     logger.warning("Database unavailable", exc_info=True)
     payload = ErrorResponse(error_code="DATABASE_UNAVAILABLE", message="数据库暂时不可用，请稍后重试。")
-    return JSONResponse(status_code=503, content=payload.model_dump())
+    return JSONResponse(status_code=503, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(RedisError)
 async def session_storage_unavailable_handler(request: Request, exc: RedisError) -> JSONResponse:
     logger.warning("Redis Session storage unavailable", exc_info=True)
     payload = ErrorResponse(error_code="SESSION_STORAGE_UNAVAILABLE", message="会话存储暂时不可用，请稍后重试。")
-    return JSONResponse(status_code=503, content=payload.model_dump())
+    return JSONResponse(status_code=503, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(LocationNotFoundError)
@@ -316,7 +318,7 @@ async def location_not_found_exception_handler(request: Request, exc: LocationNo
         error_code="LOCATION_NOT_FOUND",
         message=str(exc),
     )
-    return JSONResponse(status_code=404, content=payload.model_dump())
+    return JSONResponse(status_code=404, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(WeatherRequestError)
@@ -326,7 +328,7 @@ async def weather_request_exception_handler(request: Request, exc: WeatherServic
         error_code="WEATHER_REQUEST_ERROR",
         message="天气服务或返回数据暂时不可用，本次评估未完成，请稍后重试。",
     )
-    return JSONResponse(status_code=502, content=payload.model_dump())
+    return JSONResponse(status_code=502, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.exception_handler(NaturalLanguageParseError)
@@ -339,7 +341,7 @@ async def natural_language_parse_exception_handler(request: Request, exc: Natura
             for field in exc.missing_fields
         ],
     )
-    return JSONResponse(status_code=422, content=payload.model_dump())
+    return JSONResponse(status_code=422, headers=getattr(exc, "trace_headers", None), content=payload.model_dump())
 
 
 @app.get("/")
@@ -472,15 +474,18 @@ def list_my_mission_tasks(
 
 @app.post("/tasks", response_model=MissionTaskResponse, status_code=status.HTTP_201_CREATED)
 def create_my_mission_task(
+    response: Response,
     payload: MissionTaskCreateRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     idempotency_key: str | None = Header(default=None, min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$"),
 ) -> MissionTaskResponse:
-    try:
-        return create_mission_task(db=db, current_user=current_user, payload=payload, idempotency_key=idempotency_key)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.create", db=db,
+        response=response, payload=payload.model_dump(mode="json") if payload is not None else None):
+        try:
+            return business_result(create_mission_task(db=db, current_user=current_user, payload=payload, idempotency_key=idempotency_key))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.get("/tasks/{task_id}", response_model=MissionTaskDetailResponse)
@@ -497,91 +502,109 @@ def get_my_mission_task(
 
 @app.patch("/tasks/{task_id}", response_model=MissionTaskResponse)
 def patch_my_mission_task(
+    response: Response,
     task_id: str,
     payload: MissionTaskUpdateRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MissionTaskResponse:
-    try:
-        require_task_version(payload.expected_version)
-        return update_mission_task(db=db, current_user=current_user, task_id=task_id, payload=payload)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.update", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            require_task_version(payload.expected_version)
+            return business_result(update_mission_task(db=db, current_user=current_user, task_id=task_id, payload=payload))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.patch("/tasks/{task_id}/status", response_model=MissionTaskResponse)
 def patch_my_mission_task_status(
+    response: Response,
     task_id: str,
     payload: MissionTaskStatusUpdateRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MissionTaskResponse:
-    try:
-        require_task_version(payload.expected_version)
-        return update_mission_task_status(db=db, current_user=current_user, task_id=task_id, payload=payload)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.status", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            require_task_version(payload.expected_version)
+            return business_result(update_mission_task_status(db=db, current_user=current_user, task_id=task_id, payload=payload))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.post("/tasks/{task_id}/evaluate", response_model=CruiseAssessmentResponse)
 def evaluate_my_mission_task(
+    response: Response,
     task_id: str,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     payload: MissionTaskVersionRequest | None = None,
 ) -> CruiseAssessmentResponse:
-    try:
-        version = require_task_version(payload.expected_version if payload else None)
-        return evaluate_mission_task(db=db, current_user=current_user, task_id=task_id, expected_version=version)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.evaluate", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            version = require_task_version(payload.expected_version if payload else None)
+            return business_result(evaluate_mission_task(db=db, current_user=current_user, task_id=task_id, expected_version=version))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.post("/tasks/{task_id}/recommend", response_model=RecommendationResponse)
 def recommend_my_mission_task_windows(
+    response: Response,
     task_id: str,
     payload: MissionTaskRecommendRequest | None = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> RecommendationResponse:
-    try:
-        require_task_version(payload.expected_version if payload else None)
-        return recommend_mission_task_windows(
-            db=db,
-            current_user=current_user,
-            task_id=task_id,
-            payload=payload or MissionTaskRecommendRequest(),
-        )
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.recommend", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            require_task_version(payload.expected_version if payload else None)
+            return business_result(recommend_mission_task_windows(
+                db=db,
+                current_user=current_user,
+                task_id=task_id,
+                payload=payload or MissionTaskRecommendRequest(),
+            ))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.post("/tasks/{task_id}/select-window", response_model=MissionTaskResponse)
 def select_my_mission_task_window(
+    response: Response,
     task_id: str,
     payload: MissionTaskSelectWindowRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> MissionTaskResponse:
-    try:
-        require_task_version(payload.expected_version)
-        return select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=payload)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.select_window", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            require_task_version(payload.expected_version)
+            return business_result(select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=payload))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 @app.post("/tasks/{task_id}/preflight-check", response_model=CruiseAssessmentResponse)
 def preflight_check_my_mission_task(
+    response: Response,
     task_id: str,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     payload: MissionTaskVersionRequest | None = None,
 ) -> CruiseAssessmentResponse:
-    try:
-        version = require_task_version(payload.expected_version if payload else None)
-        return preflight_check_mission_task(db=db, current_user=current_user, task_id=task_id, expected_version=version)
-    except Exception as exc:
-        handle_mission_task_error(exc)
+    with business_trace(user_id=current_user.id, operation="tasks.preflight", db=db,
+        response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
+        try:
+            version = require_task_version(payload.expected_version if payload else None)
+            return business_result(preflight_check_mission_task(db=db, current_user=current_user, task_id=task_id, expected_version=version))
+        except Exception as exc:
+            handle_mission_task_error(exc)
 
 
 def handle_rule_set_error(exc: Exception) -> None:

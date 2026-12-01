@@ -8,6 +8,8 @@ export type AgentTraceEvent = {
   run_id: string
   user_id?: string | null
   session_id?: string | null
+  task_id?: string | null
+  occurred_at?: string | null
   event_type: string
   step_index?: number | null
   status_before?: string | null
@@ -29,4 +31,8 @@ export type AgentTraceDetailResponse = {
   session_id?: string | null
   event_count: number
   events: AgentTraceEvent[]
+  request_ids?: string[]
+  conversation_ids?: string[]
+  task_ids?: string[]
+  outcome?: string | null
 }

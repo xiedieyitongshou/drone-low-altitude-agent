@@ -137,6 +137,13 @@ def query(case, text, *, operation_id=None):
     with patch.object(default_tool_registry, "call", call), SessionLocal() as db:
         response = orchestrate_task_query(text, user_id=case.user_id, session_id=case.name,
                                           idempotency_key=operation_id, db=db)
+        from app.services.agent_trace import get_user_trace_detail
+        from trace_assertions import assert_trace_complete
+
+        trace = get_user_trace_detail(db=db, trace_id=response.trace_id, user_id=case.user_id)
+        assert trace is not None
+        assert_trace_complete(trace.model_dump(mode="json"), user_id=case.user_id,
+                              task_id=response.parsed.get("task_id") if response.success else None)
     case.turns.append({"query": text, "tool_inputs": inputs, "response": response.model_dump(mode="json")})
     return response
 

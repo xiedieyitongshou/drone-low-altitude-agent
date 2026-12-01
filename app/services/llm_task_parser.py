@@ -9,6 +9,7 @@ from app.rules.mission_profiles import is_supported_task_type, normalize_task_ty
 from app.schemas import CruiseEvaluateRequest, MultiLocationComparisonRequest, RecommendationRequest
 from app.services.llm_client import generate_text, is_llm_enabled
 from app.services.execution_budget import check_execution_budget
+from app.services.run_observability import trace_context
 from app.services.nl_parser import NaturalLanguageParseError, ParsedTaskRequest, parse_natural_language_request
 from app.utils.timezone import now_in_app_timezone
 
@@ -272,6 +273,7 @@ def parse_natural_language_request_with_llm(
     )
 
 
+@trace_context(llm_purpose="task_parser")
 def parse_task_request_with_llm(
     query: str,
     *,

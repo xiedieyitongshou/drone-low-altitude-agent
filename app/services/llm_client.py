@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
-from app.services.run_observability import timed_stage
+from app.services.run_observability import timed_stage, trace_dependency
 from app.services.execution_budget import check_execution_budget, remaining_timeout
 
 
@@ -126,32 +126,34 @@ def generate_text_or_raise(
         "Content-Type": "application/json",
     }
 
-    try:
-        with httpx.Client(timeout=remaining_timeout(active_config.timeout_seconds)) as client:
-            response = client.post(
-                f"{active_config.base_url}/chat/completions",
-                headers=headers,
-                content=json.dumps(payload, ensure_ascii=False),
-                timeout=remaining_timeout(active_config.timeout_seconds),
-            )
-            check_execution_budget()
-            response.raise_for_status()
-            data = response.json()
-    except httpx.HTTPStatusError as exc:
-        raise LLMClientError(f"provider returned HTTP {exc.response.status_code}") from exc
-    except httpx.HTTPError as exc:
-        raise LLMClientError(f"request failed: {exc}") from exc
-    except ValueError as exc:
-        raise LLMClientError("provider returned invalid JSON") from exc
+    with trace_dependency("llm", model=active_config.model) as trace_details:
+        try:
+            with httpx.Client(timeout=remaining_timeout(active_config.timeout_seconds)) as client:
+                response = client.post(
+                    f"{active_config.base_url}/chat/completions",
+                    headers=headers,
+                    content=json.dumps(payload, ensure_ascii=False),
+                    timeout=remaining_timeout(active_config.timeout_seconds),
+                )
+                check_execution_budget()
+                trace_details["http_status"] = response.status_code
+                response.raise_for_status()
+                data = response.json()
+        except httpx.HTTPStatusError as exc:
+            raise LLMClientError(f"provider returned HTTP {exc.response.status_code}") from exc
+        except httpx.HTTPError as exc:
+            raise LLMClientError(f"request failed: {exc}") from exc
+        except ValueError as exc:
+            raise LLMClientError("provider returned invalid JSON") from exc
 
-    choices = data.get("choices") if isinstance(data, dict) else None
-    if not choices:
-        raise LLMClientError("provider response has no choices")
-    message = choices[0].get("message") if isinstance(choices[0], dict) else None
-    content = message.get("content") if isinstance(message, dict) else None
-    if not isinstance(content, str) or not content.strip():
-        raise LLMClientError("provider response has empty message content")
-    return content.strip()
+        choices = data.get("choices") if isinstance(data, dict) else None
+        if not choices:
+            raise LLMClientError("provider response has no choices")
+        message = choices[0].get("message") if isinstance(choices[0], dict) else None
+        content = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(content, str) or not content.strip():
+            raise LLMClientError("provider response has empty message content")
+        return content.strip()
 
 
 def _is_config_usable(config: LLMClientConfig) -> bool:

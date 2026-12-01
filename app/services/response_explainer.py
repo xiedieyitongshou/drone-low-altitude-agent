@@ -9,6 +9,7 @@ from app.agent.guardrail import (
 )
 from app.schemas.composed_response import UnifiedBusinessResponse
 from app.services.llm_client import generate_text
+from app.services.run_observability import trace_context
 from app.services.risk_output_templates import OFFICIAL_BOUNDARY_NOTE, render_business_response_template
 
 
@@ -36,7 +37,8 @@ def explain_business_response(response: UnifiedBusinessResponse) -> ExplanationR
             guardrail_results=[pre_llm_guardrail],
         )
 
-    llm_text = _explain_with_llm(response)
+    with trace_context(llm_purpose="response_explanation"):
+        llm_text = _explain_with_llm(response)
     if llm_text:
         post_llm_guardrail = check_output_text_guardrail(
             llm_text,

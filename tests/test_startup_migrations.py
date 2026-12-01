@@ -38,7 +38,7 @@ def test_fresh_database_updates_once_and_preserves_existing_rows(migration_engin
     upgrade.assert_not_called()
     with migration_engine.connect() as connection:
         assert connection.scalar(text("SELECT count(*) FROM users WHERE id='existing'")) == 1
-        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "e3b7a9d20c64"
+        assert connection.scalar(text("SELECT version_num FROM alembic_version")) == "f2b6d8a40c17"
         assert inspect(connection).has_table("operation_requests")
 
 
@@ -51,6 +51,21 @@ def test_existing_database_receives_pending_revision(migration_engine):
     assert not inspect(migration_engine).has_table("operation_requests")
     assert upgrade_database_to_head(migration_engine) is True
     assert inspect(migration_engine).has_table("operation_requests")
+
+
+def test_legacy_trace_keeps_unknown_occurrence_time(migration_engine):
+    config = Config(str(BASE_DIR / "alembic.ini"))
+    config.attributes["configure_logger"] = False
+    with migration_engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.upgrade(config, "e3b7a9d20c64")
+        connection.execute(text("""
+            INSERT INTO agent_trace_events (trace_id, run_id, event_type, created_at)
+            VALUES ('legacy-trace', 'legacy-run', 'plan', CURRENT_TIMESTAMP)
+        """))
+    assert upgrade_database_to_head(migration_engine)
+    with migration_engine.connect() as connection:
+        assert connection.execute(text("SELECT trace_id, occurred_at FROM agent_trace_events")).one() == ("legacy-trace", None)
 
 
 def test_existing_publication_jobs_receive_nullable_recovery_fields(migration_engine):

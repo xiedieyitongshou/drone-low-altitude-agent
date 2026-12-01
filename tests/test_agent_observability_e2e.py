@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -14,6 +14,7 @@ from app.agent import AgentPlan, AgentPlanAction
 from app.services.session_memory import TTLSessionMemoryStore
 from app.services.weather.client import HttpClient
 from app.utils.timezone import now_in_app_timezone
+from trace_assertions import assert_trace_complete
 
 
 @pytest.fixture
@@ -29,20 +30,22 @@ def traced_agent(api_client, api_session_factory, monkeypatch, tmp_path):
     monkeypatch.setattr("app.services.task_orchestrator.session_memory_store", TTLSessionMemoryStore())
     monkeypatch.setattr("app.services.bm25_knowledge_store.DEFAULT_INDEX_DIR", tmp_path)
     day = (now_in_app_timezone().date() + timedelta(days=1)).isoformat()
-    transport_state = {"calls": [], "fault": None}
+    transport_state = {"calls": [], "fault": None, "wind_speed": "20"}
 
     def transport(request):
         transport_state["calls"].append(request.url.path)
         if request.url.path.endswith("/lookup"):
             return httpx.Response(200, json={"code": "200", "location": [
-                {"id": "fixed", "name": "深圳", "lat": "22.54", "lon": "114.05"}
+                {"id": request.url.params.get("location", "fixed"), "name": request.url.params.get("location", "深圳"), "lat": "22.54", "lon": "114.05"}
             ]})
         if request.url.path.endswith("/72h"):
             if transport_state["fault"] == "timeout":
                 raise httpx.ReadTimeout("fixed timeout", request=request)
             return httpx.Response(200, json={"code": "200", "updateTime": f"{day}T13:00:00+08:00", "hourly": [
-                {"fxTime": f"{day}T14:00:00+08:00", "text": "晴", "temp": "20", "windSpeed": "20",
+                {"fxTime": (datetime.fromisoformat(f"{day}T00:00:00+08:00") + timedelta(hours=hour)).isoformat(),
+                 "text": "晴", "temp": "20", "windSpeed": transport_state["wind_speed"],
                  "windScale": "1-2", "humidity": "50", "precip": "0", "pop": "0"}
+                for hour in range(72)
             ]})
         return httpx.Response(200, json={"metadata": {"timestamp": f"{day}T13:00:00+08:00"}, "alerts": []})
 
@@ -99,6 +102,7 @@ def test_evaluation_history_conversation_and_trace_form_one_owned_record(traced_
     assert conversation["response"]["agent_runtime"]["timings"] == payload["agent_runtime"]["timings"]
 
     trace = client.get(f"/agent/traces/{trace_id}", headers=owner).json()
+    assert_trace_complete(trace, user_id=payload["user_id"])
     assert trace["request_ids"] == [request_id]
     assert trace["conversation_ids"] == [payload["conversation_id"]]
     assert trace["outcome"] == "success"
@@ -172,6 +176,7 @@ def test_auxiliary_failures_do_not_replay_or_replace_a_computed_decision(traced_
     assert computed["advice"]["overall_decision"] == payload["composed"]["overall_decision"] == "慎飞"
     assert payload["warnings"] and len(state["calls"]) == 3
     assert payload["agent_runtime"]["fallback_used"] is False
+    assert payload["agent_runtime"]["trace_persistence_status"] == ("failed" if failure == "trace" else "saved")
     assert bool(payload["request_id"]) is (failure != "history")
     assert bool(payload["conversation_id"]) is (failure != "conversation")
     with factory() as db:
