@@ -1,0 +1,1725 @@
+{
+  "recorded_at": "2026-12-02T15:30:17.217883+08:00",
+  "source_commit": "2bb5211cdcd7fa57f5bba7f90bff175aadae0420",
+  "model": "deepseek-v4-flash",
+  "provider": "deepseek",
+  "endpoint": "https://api.deepseek.com",
+  "execution": "sequential local live regression after network escalation; no application/test code changes",
+  "conditions": {
+    "model_scope": "task parser only",
+    "temperature": 0,
+    "llm_timeout_seconds": 20,
+    "agent_request_timeout_ms": 45000,
+    "weather": "fixed local provider responses",
+    "database": "disposable SQLite per run",
+    "session_backend": "database",
+    "runtime": "loop",
+    "explanation_llm": false,
+    "knowledge_relevance_llm": false,
+    "python_version": "3.11.5",
+    "pytest_version": "8.3.5"
+  },
+  "totals": {
+    "complete_rounds": 3,
+    "passed_rounds": 3,
+    "scenario_executions": 15,
+    "passed_scenario_executions": 15,
+    "case_assertion_records": 300,
+    "model_request_attempts": 36,
+    "real_model_responses": 36,
+    "turns_including_idempotent_replays": 39,
+    "tool_calls": 27,
+    "injected_fault_responses": 9,
+    "model_attempt_latency_ms": {
+      "count": 36,
+      "min": 2336.594,
+      "median": 3660.5075,
+      "max": 7016.37
+    }
+  },
+  "runs": [
+    {
+      "run_id": "cbd3f11725ca4038827b7bbcc7a9a677",
+      "model": "deepseek-v4-flash",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "source_commit": "2bb5211cdcd7fa57f5bba7f90bff175aadae0420",
+      "working_tree_changed": false,
+      "weather": "fixed local provider responses",
+      "database": "disposable SQLite",
+      "model_scope": "task parser only; explanation and relevance-review LLM calls disabled",
+      "total_cases": 5,
+      "passed_cases": 5,
+      "real_model_responses": 12,
+      "model_request_attempts": 12,
+      "model_attempt_latency_ms": {
+        "count": 12,
+        "includes_failed_attempts": true,
+        "min": 2463.608,
+        "median": 3257.718,
+        "max": 7016.37
+      },
+      "passed": true,
+      "started_at": "2026-12-02T15:24:46.262200+08:00",
+      "pytest_duration_seconds": 54.05,
+      "exit_code": 0,
+      "case_assertion_records": 100,
+      "turn_count": 13,
+      "tool_call_count": 9,
+      "injected_fault_response_count": 3,
+      "cases": [
+        {
+          "case_id": "test_deepseek_clarification_continuation",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "asks_location",
+              "passed": true
+            },
+            {
+              "name": "does_not_execute_incomplete_request",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "inherited_tool_arguments",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 1,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_invalid_model_format",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "json_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "json_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "schema_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "schema_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "no_evaluation_write",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 0,
+          "injected_fault_counts": {
+            "json": 1,
+            "schema": 1
+          },
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "needs_clarification"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_modify_conditions",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "parameters_overrode_prior_state",
+              "passed": true
+            },
+            {
+              "name": "evaluated_new_location",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 2,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_rule_fallback",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_reported",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "real_model_fault_was_injected",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 1,
+          "real_model_responses": 1,
+          "turn_count": 1,
+          "tool_call_count": 1,
+          "injected_fault_counts": {
+            "json": 1
+          },
+          "parser_sources": [
+            "llm_fallback_rule"
+          ],
+          "runtime_statuses": [
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_task_operations",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_created_as_draft",
+              "passed": true
+            },
+            {
+              "name": "idempotent_replay",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "has_recommended_windows",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "preflight_conclusion_persisted",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 5,
+          "real_model_responses": 5,
+          "turn_count": 6,
+          "tool_call_count": 5,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed"
+          ]
+        }
+      ],
+      "artifact_sha256": {
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/case-test_deepseek_clarification_continuation.json": "5ef90ec4896621eae4369e0c982c2ffda369350f9366677a20b9f64315d4c525",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/case-test_deepseek_invalid_model_format.json": "4de65cf0d02c135ac86171d79d71b5e1d992072ad84501d6a756d0b61af66649",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/case-test_deepseek_modify_conditions.json": "38d90187f4a3073b7f51659a13355b309ad2eb37b3417cb7757184956cc5e6b6",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/case-test_deepseek_rule_fallback.json": "d1ce697ad9578dd46a76ef661e5b22530e17b2023e5072ab415b00521a09d3a4",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/case-test_deepseek_task_operations.json": "eabd43559c7d88255cc2f3c0242dca5d51c8bebcfa105ba2060cefbf70b97a6e",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/junit.xml": "ac2a33a8715d096a78fcb78e3e1065d0a4b06e9fcc509e766ccac17bf9cb0a00",
+        "data/eval-reports/deepseek-20261202/cbd3f11725ca4038827b7bbcc7a9a677/summary.json": "9fe27e60ee471733f3688ea7867086bbe507e47012b0c744a812e630d49c7da2"
+      },
+      "round": 1
+    },
+    {
+      "run_id": "c4109de3351b48ddb6b38100e5b0734a",
+      "model": "deepseek-v4-flash",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "source_commit": "2bb5211cdcd7fa57f5bba7f90bff175aadae0420",
+      "working_tree_changed": false,
+      "weather": "fixed local provider responses",
+      "database": "disposable SQLite",
+      "model_scope": "task parser only; explanation and relevance-review LLM calls disabled",
+      "total_cases": 5,
+      "passed_cases": 5,
+      "real_model_responses": 12,
+      "model_request_attempts": 12,
+      "model_attempt_latency_ms": {
+        "count": 12,
+        "includes_failed_attempts": true,
+        "min": 2575.292,
+        "median": 3570.687,
+        "max": 6082.956
+      },
+      "passed": true,
+      "started_at": "2026-12-02T15:25:59.956259+08:00",
+      "pytest_duration_seconds": 54.244,
+      "exit_code": 0,
+      "case_assertion_records": 100,
+      "turn_count": 13,
+      "tool_call_count": 9,
+      "injected_fault_response_count": 3,
+      "cases": [
+        {
+          "case_id": "test_deepseek_clarification_continuation",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "asks_location",
+              "passed": true
+            },
+            {
+              "name": "does_not_execute_incomplete_request",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "inherited_tool_arguments",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 1,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_invalid_model_format",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "json_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "json_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "schema_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "schema_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "no_evaluation_write",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 0,
+          "injected_fault_counts": {
+            "json": 1,
+            "schema": 1
+          },
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "needs_clarification"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_modify_conditions",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "parameters_overrode_prior_state",
+              "passed": true
+            },
+            {
+              "name": "evaluated_new_location",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 2,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_rule_fallback",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_reported",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "real_model_fault_was_injected",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 1,
+          "real_model_responses": 1,
+          "turn_count": 1,
+          "tool_call_count": 1,
+          "injected_fault_counts": {
+            "json": 1
+          },
+          "parser_sources": [
+            "llm_fallback_rule"
+          ],
+          "runtime_statuses": [
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_task_operations",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_created_as_draft",
+              "passed": true
+            },
+            {
+              "name": "idempotent_replay",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "has_recommended_windows",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "preflight_conclusion_persisted",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 5,
+          "real_model_responses": 5,
+          "turn_count": 6,
+          "tool_call_count": 5,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed"
+          ]
+        }
+      ],
+      "artifact_sha256": {
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/case-test_deepseek_clarification_continuation.json": "5341fb0c97f49bc1d048e4bb77aee097a63fbb3164ebdee7a4df42048c129d79",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/case-test_deepseek_invalid_model_format.json": "93462640e8d6436eff794d6915b61a15729e7014bd9e13652ef6b3a3d3fc2a77",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/case-test_deepseek_modify_conditions.json": "fc3e0defaaedaa62cab6c58e506cf267564bbd54a852ac5351dec82f78999654",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/case-test_deepseek_rule_fallback.json": "5ec8eedd6f0758d6c5cf5f8824c2d3053809094d37d3c2037f9e68152700f00d",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/case-test_deepseek_task_operations.json": "925289c74c3b2010fdbffd48a16e337ea439a3b6c8393f623da09a952aa86698",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/junit.xml": "7cfe368617fa3005b0ee80c52dbbe7f94f3e83908c5f6e65857620a27f3152df",
+        "data/eval-reports/deepseek-20261202/c4109de3351b48ddb6b38100e5b0734a/summary.json": "e0a44c928d304e6e323382774ffc17c3111b1607532c0c4bd76fc755fbac1855"
+      },
+      "round": 2
+    },
+    {
+      "run_id": "a6b11b02345d4de093733e5902249a64",
+      "model": "deepseek-v4-flash",
+      "provider": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "source_commit": "2bb5211cdcd7fa57f5bba7f90bff175aadae0420",
+      "working_tree_changed": false,
+      "weather": "fixed local provider responses",
+      "database": "disposable SQLite",
+      "model_scope": "task parser only; explanation and relevance-review LLM calls disabled",
+      "total_cases": 5,
+      "passed_cases": 5,
+      "real_model_responses": 12,
+      "model_request_attempts": 12,
+      "model_attempt_latency_ms": {
+        "count": 12,
+        "includes_failed_attempts": true,
+        "min": 2336.594,
+        "median": 3836.8195,
+        "max": 6547.619
+      },
+      "passed": true,
+      "started_at": "2026-12-02T15:27:11.460742+08:00",
+      "pytest_duration_seconds": 54.404,
+      "exit_code": 0,
+      "case_assertion_records": 100,
+      "turn_count": 13,
+      "tool_call_count": 9,
+      "injected_fault_response_count": 3,
+      "cases": [
+        {
+          "case_id": "test_deepseek_clarification_continuation",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "asks_location",
+              "passed": true
+            },
+            {
+              "name": "does_not_execute_incomplete_request",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "inherited_tool_arguments",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 1,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_invalid_model_format",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "json_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "json_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "schema_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "schema_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "no_evaluation_write",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 0,
+          "injected_fault_counts": {
+            "json": 1,
+            "schema": 1
+          },
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "needs_clarification",
+            "needs_clarification"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_modify_conditions",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "parameters_overrode_prior_state",
+              "passed": true
+            },
+            {
+              "name": "evaluated_new_location",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 2,
+          "real_model_responses": 2,
+          "turn_count": 2,
+          "tool_call_count": 2,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_rule_fallback",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_reported",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "real_model_fault_was_injected",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 1,
+          "real_model_responses": 1,
+          "turn_count": 1,
+          "tool_call_count": 1,
+          "injected_fault_counts": {
+            "json": 1
+          },
+          "parser_sources": [
+            "llm_fallback_rule"
+          ],
+          "runtime_statuses": [
+            "completed"
+          ]
+        },
+        {
+          "case_id": "test_deepseek_task_operations",
+          "passed": true,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_created_as_draft",
+              "passed": true
+            },
+            {
+              "name": "idempotent_replay",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "has_recommended_windows",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "preflight_conclusion_persisted",
+              "passed": true
+            }
+          ],
+          "model_request_attempts": 5,
+          "real_model_responses": 5,
+          "turn_count": 6,
+          "tool_call_count": 5,
+          "injected_fault_counts": {},
+          "parser_sources": [
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm",
+            "llm"
+          ],
+          "runtime_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed",
+            "completed"
+          ]
+        }
+      ],
+      "artifact_sha256": {
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/case-test_deepseek_clarification_continuation.json": "177f6c03e67c5a0ed5a07b84123eb4f25d16b0ccfc63824315ba00b4224557f4",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/case-test_deepseek_invalid_model_format.json": "cd1f3d3191430adca157c91e5a52bec0ed90276b3c6690df6036aff7d5dca3d7",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/case-test_deepseek_modify_conditions.json": "b56907a07133fa377f9e3204d0ed9ae1f84bdaa16141b4914e9e645c3918b888",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/case-test_deepseek_rule_fallback.json": "712323f93b9b9739b63b994fe3559837c65e97117cbdb9bb6b5fc6f438e888ac",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/case-test_deepseek_task_operations.json": "a5c7a416dd0751d2a9b00ffba706d858ed1d3b27eeeae42d00da0411088485c6",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/junit.xml": "7527a84945a5a3c1d6d2d1c78c0eab71a46f6c12510a0037d7e11b377f215262",
+        "data/eval-reports/deepseek-20261202/a6b11b02345d4de093733e5902249a64/summary.json": "b5bbe68743fd09693890247d67b3d7774143b572098266cc5ab1331b1a7fcfd9"
+      },
+      "round": 3
+    }
+  ],
+  "excluded_connectivity_runs": [
+    {
+      "run_id": "f0724ae5b68f4342ae208d2e3b6ea513",
+      "started_at": "2026-12-02T15:24:12.512464+08:00",
+      "classification": "execution_sandbox_network_denied",
+      "error": "WinError 10013",
+      "diagnostic_source": "captured pytest console log; JUnit does not include warning log text",
+      "passed_cases": 0,
+      "total_cases": 5,
+      "model_request_attempts": 5,
+      "real_model_responses": 0,
+      "excluded_from_live_regression_and_latency_totals": true,
+      "artifact_sha256": {
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/case-test_deepseek_clarification_continuation.json": "7377bcafe69c8eb11e138618da3cfae8169851736a74c0ef8998bd5563f39a8e",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/case-test_deepseek_invalid_model_format.json": "d5b9431d412465a21a190eeb1f8476d7e4e3e1ab98fd06baaec35a90021ee73c",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/case-test_deepseek_modify_conditions.json": "c89d5015392a821426b3025d0cdb76c9d47da5d42a80758df648b3652e8b5a31",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/case-test_deepseek_rule_fallback.json": "709f9f137e8d499d2282a1f4e9f0f908607846cd57e44105661e877fb2015334",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/case-test_deepseek_task_operations.json": "f2acd44da3e6fd9bf86adec3dbee8f02f9255c9a56dd28884714f1459528721f",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/junit.xml": "bf181ed09e98d98eb7c25ca31a2e8e99e9c3a6cbd486b4cfd1d525c9420575bd",
+        "data/eval-reports/deepseek-20261202/f0724ae5b68f4342ae208d2e3b6ea513/summary.json": "327d8d768b937d86311befb569a56ee9a76e9c8b4ff0dc04216c496610faa3a3"
+      }
+    }
+  ],
+  "source_file_sha256": {
+    "scripts/deepseek_regression_eval.py": "4ff126af6991464e3c55a6689bdf2ce9633c50964b62557617bae738b2de9a2b",
+    "tests/test_deepseek_regression.py": "a596f4c6aef95703431779c340831449113bc05e0feb32db834c10088f7b5da0",
+    "tests/test_deepseek_harness.py": "a064cd68e3e52d891f5e62f0b7372bddb9c09738775042384b871c223913f31c",
+    "tests/conftest.py": "2b819e8bb6f22de428a07e6c6d3b9aabdfaac3a1ce76c621b2fd35d49bfbe912",
+    "app/services/llm_client.py": "c8d8876c69f9ad810bccddbe1bc119e07fa953b6419d03d7dd3820827ec150e1",
+    "app/services/llm_task_parser.py": "301997c8310e0053d78ebcb2421551e52806f305be738c00404df8a3cf5d0277"
+  },
+  "scope_limits": [
+    "five fixed scenario categories, repeated three times; not an independent general language corpus",
+    "three fault-injected responses per round are recovery checks, not natural model failures",
+    "latency is parser generation wrapper time, not browser end-to-end latency; no SLA asserted",
+    "token usage, cost, provider response model version and long-term reliability not measured",
+    "does not verify browser UI, external weather, PostgreSQL/Redis, explanation or relevance LLM",
+    "local execution only; documentation publication does not establish remote Actions or deployment verification"
+  ]
+}

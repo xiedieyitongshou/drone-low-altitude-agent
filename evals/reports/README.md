@@ -7,7 +7,7 @@
 - 执行模式：`runtime_fixture`，实际执行规则 Parser、Context Merge、AgentLoop、ToolExecutor 和 Guardrail，业务 handler 与 Trace 存储使用夹具。
 - 权限负例向候选工具载荷注入其他用户 ID，断言拒绝和 handler 未执行；不是自然语言目标用户解析能力的证明。
 - 工具超时为 handler 中显式抛出的故障，报告保留注入信息。该组不验证真实天气、业务数据库或模型接入质量。
-- 现行门禁与本次本地验收：[CI/CD 说明](../../docs/CI-CD说明.md#本轮修补与验证)。真实 DeepSeek 专项待明确外发授权后执行，离线模型夹具结果单独计数。
+- 现行门禁与本次本地验收：[CI/CD 说明](../../docs/CI-CD说明.md#本轮修补与验证)。真实 DeepSeek 专项已于 2026-12-02 完成本机三轮、每轮 5/5；[实测与证据](../../docs/evidence/deepseek-regression-20261202/README.md) 与本目录确定性 Eval、离线模型夹具分别计数。
 
 ## RAG 当前保存版本
 

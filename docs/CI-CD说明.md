@@ -27,7 +27,7 @@ AGENT_RUNTIME_MODE=loop
 
 幂等性及前后端状态不一致修复时新增的门禁持续保留。本轮在此基础上补齐 Tool Calling Eval 的执行层级与断言：默认入口已执行真实 AgentLoop、Planner、ToolExecutor 和 Guardrail，业务 handler 使用固定夹具；因此其通过不代表实际天气服务或业务持久化已经完成端到端验证。
 
-本轮更新了 Eval、样例、测试和 workflow；下文验收记录为本地结果，远程 Actions 和部署状态需另外核验。真实模型回归入口已加入，但实际 DeepSeek 调用因自动审批拒绝而未完成；离线模型夹具的通过情况单独标识。
+本轮更新了 Eval、样例、测试和 workflow；下文验收记录为本地结果，远程 Actions 和部署状态需另外核验。2026-11-27 真实 DeepSeek 调用因自动审批拒绝未完成；2026-12-02 已在明确授权后完成本机三轮真实回归，每轮 5/5，见 [验收记录](evidence/deepseek-regression-20261202/README.md)。离线模型夹具与真实模型的结果分别计数。
 
 ## 触发方式
 
@@ -238,7 +238,7 @@ python scripts/session_reliability_eval.py --profile full
 
 GitHub Actions 手动触发时勾选 `run_deepseek`，并填写 `deepseek_model` 或设置 repository variable `DEEPSEEK_EVAL_MODEL`，凭据使用 repository secret `DEEPSEEK_API_KEY`。不勾选时保持原确定性流程；勾选后缺模型或凭据会失败，不静默跳过。证据 artifact 为 `deepseek-regression-evidence`。
 
-本机实际请求未通过网络沙箱，随后外网执行又被自动审批拒绝，理由为尚需明确授权外发测试请求；保存的首次运行记录为 0/5、没有收到真实模型响应，不能作为模型能力失败或验收通过的结论。当前真实模型验收待外发授权和可用网络后执行。
+2026-11-27 本机实际请求未通过网络沙箱，随后外网执行又被自动审批拒绝，理由为尚需明确授权外发测试请求；当时保存的首次运行记录为 0/5、没有收到真实模型响应，不能作为模型能力失败或验收通过的结论。2026-12-02 用户明确授权后，使用 `deepseek-v4-flash` 在提交 `2bb5211` 上连续完成三轮真实模型回归，每轮 5/5、退出码均为 0；共 36 次非空模型响应及 300 条显式场景断言通过，调用耗时中位数 3.661 秒。12 月 2 日首次沙箱联网受限记录同样单独保留，不纳入三轮功能及耗时统计。详见 [实测与证据摘要](evidence/deepseek-regression-20261202/README.md)；以上为本机验收结果，远程 Actions 和部署验证不在本次实测范围内。
 
 RAG 门禁当前还要求 `fallback_pass_rate == 1.0`。BM25 完整样例通过与无答案行为另有 `tests/test_rag_eval.py` 覆盖；具体分母和模拟模型边界见 [RAG Eval 指标](RAG%20Eval%20测试指标设计.md)。
 
