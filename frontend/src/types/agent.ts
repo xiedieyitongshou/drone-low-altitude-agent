@@ -14,6 +14,21 @@ export type AgentQueryRequest = {
 
 export type ParserSource = 'rule' | 'llm' | 'llm_fallback_rule' | string
 
+export type SemanticValidation = {
+  status: 'consistent' | 'conflict' | 'unverified'
+  requires_clarification: boolean
+  reference_time: string
+  checks: {
+    field: string
+    status: 'consistent' | 'conflict' | 'unverified'
+    value: JsonValue
+    expected: JsonValue
+    source: string
+    reason: string
+    evidence: string
+  }[]
+}
+
 export type AgentRuntimeDebug = {
   mode?: string
   trace_id?: string
@@ -47,6 +62,7 @@ export type AgentQueryResponse = {
   result?: Record<string, JsonValue> | null
   fallback?: Record<string, JsonValue> | null
   agent_runtime?: AgentRuntimeDebug | null
+  semantic_validation?: SemanticValidation | null
 }
 
 export type AgentMessage = {

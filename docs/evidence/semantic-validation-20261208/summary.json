@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-12-08T12:16:24.001559+08:00",
+  "base_commit": "92311a6c4cb42c5eb18861d5c7726670aa1fbf36",
+  "source_state": "validated as worktree changes over base_commit; see source_file_sha256",
+  "scope": "deterministic semantic validation and UI regression; no live model or external weather calls",
+  "conditions": {
+    "database": "isolated SQLite / per-test in-memory SQLite",
+    "session_backend": "ttlcache",
+    "model": "fixed JSON fixtures; existing live harness uses a clearly labeled fixture model",
+    "weather": "fixed httpx MockTransport responses",
+    "runtime_modes": [
+      "loop",
+      "legacy"
+    ],
+    "parser_modes": [
+      "llm",
+      "hybrid",
+      "rule with unresolved semantic correction"
+    ]
+  },
+  "backend_full": {
+    "tests": 644,
+    "passed": 639,
+    "skipped": [
+      "test_deepseek_clarification_continuation",
+      "test_deepseek_modify_conditions",
+      "test_deepseek_task_operations",
+      "test_deepseek_invalid_model_format",
+      "test_deepseek_rule_fallback"
+    ],
+    "duration_seconds": 319.455,
+    "started_at": "2026-12-08T12:07:31.713646+08:00"
+  },
+  "focused_final": {
+    "tests": 80,
+    "passed": 80,
+    "skipped": [],
+    "duration_seconds": 30.226,
+    "started_at": "2026-12-08T12:14:52.673450+08:00"
+  },
+  "verification_order": "Full backend suite passed, then location residual trimming was changed from repeated regex alternatives to length-bounded word trimming and one long-input test was added; the final 80-case focused suite passed afterwards.",
+  "semantic_unit_cases": 39,
+  "new_semantic_api_cases": 12,
+  "fixed_sample_metrics": {
+    "schema_valid_field_mutations": {
+      "samples": 5,
+      "rejected": 5,
+      "false_allowed": 0,
+      "false_allow_rate": 0.0
+    },
+    "correct_expression_samples": {
+      "samples": 7,
+      "accepted": 7,
+      "false_blocked": 0,
+      "false_block_rate": 0.0
+    },
+    "interpretation": "Two named fixed test cohorts, not a general-language accuracy estimate. Accepted does not imply every field was verified."
+  },
+  "frontend": {
+    "build": "passed",
+    "lint": "passed",
+    "existing_utility_unit_tests": 6,
+    "chromium_semantic_cases": 5,
+    "browser_evidence": "observed Playwright console, source cases, and frontend/test-results/.last-run.json",
+    "browser_last_run_sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+  },
+  "raw_artifact_sha256": {
+    "data/eval-reports/semantic-validation-20261208/backend.xml": "4e8976310ddf335da3293be7723738b770354a811d1d9c88efb6a504cf2b9dde",
+    "data/eval-reports/semantic-validation-20261208/backend.log": "0e59f9c40d1b7eda4b36fbd90028535e062ff85176dcbf2cc4299656a9546551",
+    "data/eval-reports/semantic-validation-20261208/focused.xml": "ec1c5bcfb9f895df6b8098cc2c75dede40fccbf64961423450014dd992aad593",
+    "data/eval-reports/semantic-validation-20261208/focused-final.xml": "72474b4d6eafb0cb6e88876c403b0e970fcb0394aa6c65333e85e401e266de84"
+  },
+  "source_file_sha256": {
+    "app/agent/context_manager.py": "22046bfe93128b9ca8aa89cde80e35937b8876887c9664f03aca2809e8b216a2",
+    "app/schemas/orchestrator.py": "dadebd1880c3d70e310df8c1e1cf5e2851c7d594928f919a2a2406a2afbd96a7",
+    "app/services/nl_parser.py": "4aeec3edaaf0bf2ccf9bf03f22526b99660c0cb5d812d02baec43cf9c9edbbbe",
+    "app/services/semantic_validation.py": "c5fbe8f0639d816228fdec26704b3445d5fefc0023727536d4670f35033c0afa",
+    "app/services/task_orchestrator.py": "2e8637e919c57b1f5a18febab7554e99d74d869df8cc2c5603db505e0b9f4f25",
+    "frontend/src/types/agent.ts": "72a193ef147ca3ad60bf37f6fc3e04478786ddfacf5fb5583640e38323aabbb3",
+    "frontend/src/pages/AgentPage.tsx": "ca6aee8d33e84591a82bbcdad00519fdff5df0bc3f5f3b2e6dbb801d7cc6acbd",
+    "frontend/src/components/ParsedRequestPanel.tsx": "6ed5488e52c25120c6f16b47df3f53d12310953f1dfe71309b60e07f507fd742",
+    "frontend/src/App.css": "1a98ec4a0c9b4565a0188a18ad0b888e4b72afeda385280d6890ad075cb4df3e",
+    "tests/test_semantic_validation.py": "572c45f81ad69a4ec29891f80dc068f0711c271e963b0003096ec82f0ab9a2c7",
+    "tests/test_agent_observability_e2e.py": "1422c75caef118706aa8bc05806dccf6865eda02fdb3b22a0dbd1e7ec8595359",
+    "frontend/e2e/semantic-validation.spec.ts": "2077df51646abd330dd355f1cd7f29fc7710499bffa53957808738a974b31c80"
+  },
+  "warning_notes": [
+    "full backend: 24 warnings including existing Starlette/httpx deprecation and Pydantic serialization warnings",
+    "final focused suite: 1 Starlette/httpx deprecation warning"
+  ],
+  "limits": [
+    "Uncovered language remains explicitly unverified; rules are not a universal semantic oracle.",
+    "No live DeepSeek re-run; 2026-12-02 live results belong to the previous code baseline.",
+    "Local fixture verification excludes PostgreSQL/Redis integration and provider cost/latency measurement; publication does not establish remote Actions or deployment verification."
+  ]
+}

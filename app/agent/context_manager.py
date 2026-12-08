@@ -48,6 +48,12 @@ def build_agent_parser_context(
                 merged["intent"] = pending_task["intent"]
                 merged["pending_task_intent"] = pending_task["intent"]
         merged.update(_completed_context_fields(session_context, pending_task))
+        semantic_pending = session_context.get("semantic_pending")
+        if isinstance(semantic_pending, dict):
+            merged.update(_dict_value(semantic_pending.get("parsed")))
+            if semantic_pending.get("intent"):
+                merged["intent"] = semantic_pending["intent"]
+            merged["semantic_pending_fields"] = semantic_pending.get("fields", [])
     return {key: value for key, value in merged.items() if value not in (None, "", [])} or None
 
 
@@ -206,6 +212,7 @@ def _session_fields(values: dict[str, object], source_intent: object) -> dict[st
     excluded = {
         PENDING_TASK_KEY, "city", "flight_location", "flight_locations", "as_of", "required_context_fields",
         "constraint_sources", "warning_types", "warning_levels", "overall_decision", "risk_tags", "risk_reasons",
+        "semantic_pending", "semantic_pending_fields",
     }
     if source_intent in ("knowledge", "history", "explain"):
         excluded.update({"location", "locations"})

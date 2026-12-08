@@ -39,6 +39,8 @@ from app.services.cruise_evaluator import evaluate_cruise_request_with_artifacts
 from app.services.history_persistence import persist_cruise_evaluation
 from app.services.llm_task_parser import parse_natural_language_request_with_llm
 from app.services.nl_parser import KNOWLEDGE_HINTS, NaturalLanguageParseError, ParsedTaskRequest, parse_natural_language_request
+from app.services.semantic_validation import SemanticConflictError, validate_model_candidate
+from app.utils.timezone import now_in_app_timezone
 from app.services.profile_memory import (
     get_or_create_user_profile,
     merge_profile_context,
@@ -427,9 +429,13 @@ def _orchestrate_task_query_legacy(
     profile = get_or_create_user_profile(normalized_user_id)
     cached_context = session_memory_store.get(session_id, user_id=normalized_user_id) if session_id else None
     parser_context = merge_profile_context(session_context=cached_context, profile=profile)
-    if cached_context and (cached_context.get("pending_task") or {}).get("retry_reason") == "weather_unavailable":
+    if cached_context and ((cached_context.get("pending_task") or {}).get("retry_reason") == "weather_unavailable"
+                           or cached_context.get("semantic_pending")):
         parser_context = build_agent_parser_context(session_context=cached_context, profile=profile)
-    parsed_result = _parse_task_query(query, context=parser_context)
+    try:
+        parsed_result = _parse_task_query(query, context=parser_context)
+    except SemanticConflictError as exc:
+        return _handle_agent_parse_error(query=query, session_id=session_id, user_id=normalized_user_id, error=exc)
 
     try:
         if parsed_result.intent == "evaluate":
@@ -449,6 +455,7 @@ def _orchestrate_task_query_legacy(
                     intent="evaluate",
                     target_endpoint=parsed_result.target_endpoint,
                     parser_source=parsed_result.parser_source,
+                    semantic_validation=parsed_result.semantic_validation,
                     parsed=parsed_result.parsed,
                     context_used=parsed_result.context_used,
                     warnings=parsed_result.warnings,
@@ -481,6 +488,7 @@ def _orchestrate_task_query_legacy(
                     intent="recommend",
                     target_endpoint=parsed_result.target_endpoint,
                     parser_source=parsed_result.parser_source,
+                    semantic_validation=parsed_result.semantic_validation,
                     parsed=parsed_result.parsed,
                     context_used=parsed_result.context_used,
                     warnings=parsed_result.warnings,
@@ -510,6 +518,7 @@ def _orchestrate_task_query_legacy(
                     intent="compare",
                     target_endpoint=parsed_result.target_endpoint,
                     parser_source=parsed_result.parser_source,
+                    semantic_validation=parsed_result.semantic_validation,
                     parsed=parsed_result.parsed,
                     context_used=parsed_result.context_used,
                     warnings=parsed_result.warnings,
@@ -540,6 +549,7 @@ def _orchestrate_task_query_legacy(
                 intent=parsed_result.intent,
                 target_endpoint=parsed_result.target_endpoint,
                 parser_source=parsed_result.parser_source,
+                semantic_validation=parsed_result.semantic_validation,
                 parsed=parsed_result.parsed,
                 context_used=parsed_result.context_used,
                 warnings=parsed_result.warnings,
@@ -554,6 +564,7 @@ def _orchestrate_task_query_legacy(
             success=False, session_id=session_id, user_id=normalized_user_id,
             intent=parsed_result.intent, target_endpoint=parsed_result.target_endpoint,
             parser_source=parsed_result.parser_source, parsed=parsed_result.parsed,
+            semantic_validation=parsed_result.semantic_validation,
             context_used=parsed_result.context_used, warnings=parsed_result.warnings,
             message=message, fallback={"error_code": code, "details": getattr(exc, "details", []),
                                        "retryable": getattr(exc, "retryable", code != "WeatherAuthenticationError")},
@@ -574,6 +585,7 @@ def _orchestrate_task_query_legacy(
                 intent=parsed_result.intent,
                 target_endpoint=parsed_result.target_endpoint,
                 parser_source=parsed_result.parser_source,
+                semantic_validation=parsed_result.semantic_validation,
                 parsed=parsed_result.parsed,
                 context_used=parsed_result.context_used,
                 warnings=parsed_result.warnings,
@@ -635,6 +647,7 @@ def _orchestrate_task_query_with_agent_loop(
         warnings=parsed_result.warnings,
         context_used=parsed_result.context_used or context_result.context_used,
         parser_source=parsed_result.parser_source,
+        semantic_validation=parsed_result.semantic_validation,
     )
     state = initialize_state(query, user_id=normalized_user_id, session_id=session_id)
     state = mark_parsed(
@@ -685,6 +698,7 @@ def _orchestrate_task_query_with_agent_loop(
             intent=parsed_result.intent,
             target_endpoint=parsed_result.target_endpoint,
             parser_source=parsed_result.parser_source,
+            semantic_validation=parsed_result.semantic_validation,
             parsed=parsed_result.parsed,
             context_used=parsed_result.context_used,
             warnings=parsed_result.warnings,
@@ -701,6 +715,7 @@ def _orchestrate_task_query_with_agent_loop(
         intent=parsed_result.intent,
         target_endpoint=parsed_result.target_endpoint,
         parser_source=parsed_result.parser_source,
+        semantic_validation=parsed_result.semantic_validation,
         parsed=session_parsed,
         context_used=parsed_result.context_used,
         warnings=parsed_result.warnings,
@@ -762,16 +777,40 @@ def _handle_agent_parse_error(
     state = initialize_state(query, user_id=user_id, session_id=session_id)
     state = mark_parsed(state, intent=intent, parsed=parsed, missing_fields=error.missing_fields)
     loop_result = AgentLoop().run(state, context=ToolExecutionContext(user_id=user_id, tenant_id="public", role="user"))
+    semantic_blocked = bool(error.semantic_validation and error.semantic_validation.get("requires_clarification"))
+    if semantic_blocked:
+        loop_result.message = str(error)
+        if isinstance(loop_result.output, dict):
+            loop_result.output.update(message=str(error), error_code="SEMANTIC_VALIDATION_REQUIRED")
 
-    _save_pending_task(
-        session_id=session_id,
-        user_id=user_id,
-        intent=intent,
-        parsed=parsed,
-        missing_fields=error.missing_fields,
-        query=query,
-        knowledge_city=knowledge_city,
-    )
+    if semantic_blocked:
+        # An action/identity conflict must not replace the trusted current task.
+        # For field corrections keep only validated values, without letting an
+        # older completed value refill the field that still needs clarification.
+        if session_id:
+            pending = dict(session_memory_store.get(session_id, user_id=user_id) or {})
+            if intent != "unknown" and "task_id" not in error.missing_fields:
+                pending.update(build_pending_task_context(intent=intent, parsed=parsed,
+                                                          missing_fields=error.missing_fields, query=query))
+                for field in error.missing_fields:
+                    pending.pop(field, None)
+                if "location" in error.missing_fields or "locations" in error.missing_fields:
+                    pending.pop("location", None)
+                    pending.pop("locations", None)
+            intent_check = next((c for c in error.semantic_validation["checks"] if c["field"] == "intent"), {})
+            pending["semantic_pending"] = {"fields": error.missing_fields, "parsed": parsed,
+                                           "intent": intent_check.get("expected") or error.intent, "query": query}
+            session_memory_store.set(session_id, pending, user_id=user_id, title=query[:80])
+    else:
+        _save_pending_task(
+            session_id=session_id,
+            user_id=user_id,
+            intent=intent,
+            parsed=parsed,
+            missing_fields=error.missing_fields,
+            query=query,
+            knowledge_city=knowledge_city,
+        )
 
     return _with_conversation_record(
         query=query,
@@ -783,6 +822,7 @@ def _handle_agent_parse_error(
             intent=intent,
             target_endpoint=target_endpoint,
             parser_source=error.parser_source,
+            semantic_validation=error.semantic_validation,
             parsed=parsed,
             context_used=False,
             warnings=error.warnings,
@@ -822,6 +862,7 @@ def _handle_legacy_mission_task_intent(
         intent=parsed_result.intent,
         target_endpoint=parsed_result.target_endpoint,
         parser_source=parsed_result.parser_source,
+        semantic_validation=parsed_result.semantic_validation,
         parsed=session_parsed,
         context_used=parsed_result.context_used,
         warnings=parsed_result.warnings,
@@ -1022,19 +1063,52 @@ def _parse_task_query(
 ) -> ParsedTaskRequest:
     check_execution_budget()
     parser_kwargs = {"context": context, "defer_context_merge": defer_context_merge}
+    reference_time = now_in_app_timezone()
+
+    def inspect_pending_rule(result):
+        if context and context.get("semantic_pending_fields"):
+            return validate_model_candidate(query, result, context=context, reference_time=reference_time)
+        return result
+
+    def parse_rules():
+        try:
+            return inspect_pending_rule(parse_natural_language_request(query, **parser_kwargs))
+        except SemanticConflictError:
+            raise
+        except NaturalLanguageParseError as exc:
+            if context and context.get("semantic_pending_fields"):
+                partial = ParsedTaskRequest(exc.intent or context.get("intent") or "unknown",
+                                            exc.target_endpoint or "/agent/query", exc.parsed, exc.warnings)
+                inspect_pending_rule(partial)
+            raise
+
+    def parse_model():
+        try:
+            result = parse_natural_language_request_with_llm(query, **parser_kwargs)
+        except NaturalLanguageParseError as exc:
+            # Missing fields must not allow incorrect partial values into Session.
+            if exc.intent and exc.parsed:
+                partial = ParsedTaskRequest(exc.intent, exc.target_endpoint or "/agent/query", exc.parsed,
+                                            exc.warnings, parser_source="llm")
+                validate_model_candidate(query, partial, context=context, reference_time=reference_time)
+                exc.semantic_validation = partial.semantic_validation
+            raise
+        if result is not None:
+            return validate_model_candidate(query, result, context=context, reference_time=reference_time)
+        return None
     mode = os.getenv("NL_PARSER_MODE", "rule").strip().lower()
     if mode not in SUPPORTED_PARSER_MODES:
         logger.warning("Unsupported NL_PARSER_MODE=%s, fallback to rule parser", mode)
-        parsed = parse_natural_language_request(query, **parser_kwargs)
+        parsed = parse_rules()
         parsed.warnings.append(f"Unsupported NL_PARSER_MODE={mode}, used rule parser")
         return parsed
 
     if mode == "rule":
-        return parse_natural_language_request(query, **parser_kwargs)
+        return parse_rules()
 
     if mode == "llm":
         try:
-            parsed = parse_natural_language_request_with_llm(query, **parser_kwargs)
+            parsed = parse_model()
         except NaturalLanguageParseError as exc:
             exc.parser_source = "llm"
             raise
@@ -1049,7 +1123,9 @@ def _parse_task_query(
     rule_result = None
     if any(hint in query for hint in KNOWLEDGE_HINTS) or (context and context.get("intent") == "knowledge"):
         try:
-            rule_result = parse_natural_language_request(query, **parser_kwargs)
+            rule_result = parse_rules()
+        except SemanticConflictError:
+            raise
         except NaturalLanguageParseError:
             pass
         if rule_result is not None and rule_result.intent == "knowledge":
@@ -1057,28 +1133,28 @@ def _parse_task_query(
             from app.services.llm_client import is_llm_enabled
 
             if not is_llm_enabled() or not rule_result.parsed.get("required_context_fields"):
-                return rule_result
+                return inspect_pending_rule(rule_result)
 
     llm_error: Exception | None = None
     try:
-        parsed = parse_natural_language_request_with_llm(query, **parser_kwargs)
+        parsed = parse_model()
         if parsed is not None:
             if rule_result is not None and rule_result.intent == "knowledge" and parsed.intent != "knowledge":
                 return rule_result
             return parsed
-    except ExecutionTimeout:
+    except (ExecutionTimeout, SemanticConflictError):
         raise
     except Exception as exc:
         llm_error = exc
         logger.warning("LLM parser failed, fallback to rule parser: %s", exc)
 
-    parsed = rule_result or parse_natural_language_request(query, **parser_kwargs)
+    parsed = rule_result or parse_rules()
     parsed.parser_source = "llm_fallback_rule"
     if llm_error:
         parsed.warnings.append(f"LLM parser failed, used rule parser: {llm_error}")
     else:
         parsed.warnings.append("LLM parser unavailable or disabled, used rule parser")
-    return parsed
+    return inspect_pending_rule(parsed)
 
 
 def _with_conversation_record(

@@ -25,6 +25,7 @@
 | [CI-CD说明.md](CI-CD说明.md) | GitHub Actions、快速 Eval 门禁、完整 Eval、服务器手动部署边界 |
 | [Eval质量门禁与断言审计.md](Eval质量门禁与断言审计.md) | 多轮、失败恢复、RAG 和公共入口的指标、错误通过路径、负例及验证边界 |
 | [真实DeepSeek回归验收方案.md](真实DeepSeek回归验收方案.md) | 模型与程序职责、五类回归、参数/状态断言、故障注入、耗时与报告口径 |
+| [LLM解析语义一致性校验说明.md](LLM解析语义一致性校验说明.md) | 模型结果的规则交叉检查、上下文一致性、冲突追问、实际条件展示及语义错误回归 |
 | [设计取舍说明.md](设计取舍说明.md) | 规则引擎 vs LLM、RAG 边界、SQLite、Eval fast/full、前端权限边界 |
 | [数据库迁移说明.md](数据库迁移说明.md) | SQLite 到 PostgreSQL 的迁移触发条件、部署拓扑、执行步骤、校验和回滚 |
 | [权限模型说明.md](权限模型说明.md) | `user_id`、`tenant_id`、`role`、`visibility` 在业务数据中的边界 |

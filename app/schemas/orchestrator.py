@@ -27,3 +27,4 @@ class OrchestratorResponse(BaseModel):
     result: dict[str, object] | None = None
     fallback: dict[str, object] | None = None
     agent_runtime: dict[str, object] | None = None
+    semantic_validation: dict[str, object] | None = None

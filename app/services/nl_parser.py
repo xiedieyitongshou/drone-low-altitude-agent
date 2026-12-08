@@ -74,6 +74,7 @@ class NaturalLanguageParseError(ValueError):
         parsed: dict[str, object] | None = None,
         warnings: list[str] | None = None,
         parser_source: str = "rule",
+        semantic_validation: dict[str, object] | None = None,
     ) -> None:
         super().__init__(message)
         self.missing_fields = missing_fields or []
@@ -82,6 +83,7 @@ class NaturalLanguageParseError(ValueError):
         self.parsed = parsed or {}
         self.warnings = warnings or []
         self.parser_source = parser_source
+        self.semantic_validation = semantic_validation
 
 
 @dataclass
@@ -92,6 +94,7 @@ class ParsedTaskRequest:
     warnings: list[str]
     context_used: bool = False
     parser_source: str = "rule"
+    semantic_validation: dict[str, object] | None = None
 
 
 def parse_natural_language_request(
@@ -546,12 +549,12 @@ def _detect_scan_hours(text: str) -> int | None:
     return int(match.group("hours"))
 
 
-def _detect_date(text: str) -> str | None:
+def _detect_date(text: str, *, reference_time: datetime | None = None) -> str | None:
     match = DATE_PATTERN.search(text)
     if not match:
         return None
     fragment = match.group(0)
-    now = now_in_app_timezone()
+    now = reference_time or now_in_app_timezone()
 
     relative_days = {
         "今天": 0,

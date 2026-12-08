@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { queryAgent } from '../api/agent'
 import { AgentRuntimePanel } from '../components/AgentRuntimePanel'
 import { JsonDetails } from '../components/JsonDetails'
 import { KnowledgeAdvicePanel } from '../components/KnowledgeAdvicePanel'
 import { TraceTimeline } from '../components/TraceTimeline'
+import { ParsedRequestPanel } from '../components/ParsedRequestPanel'
 import type {
   AgentMessage,
   AgentQueryRequest,
@@ -496,6 +497,7 @@ export function AgentPage() {
   const [sessionId, setSessionId] = useState(() => pending?.payload.session_id ?? createDefaultSessionId())
   const [messages, setMessages] = useState<AgentMessage[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const queryInput = useRef<HTMLTextAreaElement>(null)
 
   const latestResponse = useMemo(
     () => messages.find((message) => message.response)?.response,
@@ -588,6 +590,7 @@ export function AgentPage() {
         <label className="query-box">
           <span>自然语言任务</span>
           <textarea
+            ref={queryInput}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             rows={4}
@@ -641,6 +644,11 @@ export function AgentPage() {
                 <div className="error-panel">{message.error}</div>
               ) : message.response ? (
                 <>
+                  <ParsedRequestPanel response={message.response} onCorrect={() => {
+                    setQuery(message.query)
+                    queryInput.current?.focus()
+                    queryInput.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                  }} />
                   <AgentReadableAnswer response={message.response} />
 
                   <div className="explanation-panel compact">

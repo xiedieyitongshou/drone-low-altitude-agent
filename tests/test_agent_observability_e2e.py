@@ -17,8 +17,115 @@ from app.utils.timezone import now_in_app_timezone
 from trace_assertions import assert_trace_complete
 
 
+@pytest.mark.parametrize("mode", ["llm", "hybrid"])
+@pytest.mark.parametrize("mutation", ["location", "date", "task_type", "intent"])
+def test_semantic_conflict_blocks_tools_weather_and_business_writes(traced_agent, monkeypatch, mode, mutation):
+    from app.db.models import MissionTask
+
+    client, factory, _, weather = traced_agent
+    headers = login(client, f"semantic-{mode}-{mutation}")
+    day = (now_in_app_timezone().date() + timedelta(days=1)).isoformat()
+    payload = {"intent": "evaluate", "location": "深圳", "date": day,
+               "start_time": "14:00", "end_time": "16:00", "task_type": "inspection"}
+    payload[mutation] = {"location": "广州", "date": "2099-01-01", "task_type": "survey", "intent": "create_task"}[mutation]
+    monkeypatch.setenv("NL_PARSER_MODE", mode)
+    monkeypatch.setattr("app.services.llm_task_parser.is_llm_enabled", lambda: True)
+    monkeypatch.setattr("app.services.llm_task_parser.generate_text", lambda **kwargs: json.dumps(payload))
+    response = client.post("/agent/query", json={"query": f"深圳{day}14:00到16:00适合做巡检吗", "session_id": "semantic"}, headers=headers)
+    assert response.status_code == 200
+    body = response.json()
+    assert not body["success"]
+    assert body["parser_source"] == "llm"  # hybrid must not silently execute a fallback.
+    assert body["agent_runtime"]["status"] == "needs_clarification"
+    assert body["semantic_validation"]["requires_clarification"]
+    assert any(c["field"] == mutation and c["status"] == "conflict" for c in body["semantic_validation"]["checks"])
+    assert weather["calls"] == []
+    trace = client.get(f"/agent/traces/{body['trace_id']}", headers=headers).json()
+    assert_trace_complete(trace, user_id=body["user_id"])
+    assert trace["outcome"] == "clarification"
+    assert not any(e["event_type"] == "tool_call" for e in trace["events"])
+    assert any(e["metadata"].get("source") == "semantic_validation" for e in trace["events"])
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(TaskRequest)) == 0
+        assert db.scalar(select(func.count()).select_from(MissionTask)) == 0
+
+
+def test_semantic_conflict_continuation_uses_only_validated_fields(traced_agent, monkeypatch):
+    client, factory, _, weather = traced_agent
+    headers = login(client, "semantic-continuation")
+    day = (now_in_app_timezone().date() + timedelta(days=1)).isoformat()
+    output = {"intent": "evaluate", "location": "广州", "date": day,
+              "start_time": "14:00", "end_time": "16:00", "task_type": "inspection"}
+    monkeypatch.setenv("NL_PARSER_MODE", "hybrid")
+    monkeypatch.setattr("app.services.llm_task_parser.is_llm_enabled", lambda: True)
+    monkeypatch.setattr("app.services.llm_task_parser.generate_text", lambda **kwargs: json.dumps(output))
+    first = client.post("/agent/query", json={"query": f"深圳{day}14:00到16:00适合做巡检吗", "session_id": "semantic-resume"}, headers=headers).json()
+    assert first["fallback"]["error_code"] == "SEMANTIC_VALIDATION_REQUIRED"
+    assert "location" not in first["parsed"]
+    assert weather["calls"] == []
+    # Even a suddenly correct-looking model response is not user confirmation.
+    output["location"] = "深圳"
+    acknowledgement = client.post("/agent/query", json={"query": "好，继续", "session_id": "semantic-resume"}, headers=headers).json()
+    assert not acknowledgement["success"] and acknowledgement["semantic_validation"]["requires_clarification"]
+    assert weather["calls"] == []
+    output.clear()
+    output.update(intent="evaluate", location="深圳")
+    second = client.post("/agent/query", json={"query": "地点是深圳，其他不变", "session_id": "semantic-resume"}, headers=headers).json()
+    assert second["success"] and second["parser_source"] == "llm"
+    assert not second["semantic_validation"]["requires_clarification"]
+    actual = second["result"]["tool_results"]["evaluate_flight_risk"]["data"]["request"]
+    for field, value in {"location": "深圳", "date": day, "start_time": "14:00", "end_time": "16:00", "task_type": "inspection"}.items():
+        assert actual[field] == second["parsed"][field] == value
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(TaskRequest)) == 1
+
+
+@pytest.mark.parametrize("runtime", ["loop", "legacy"])
+def test_partial_model_error_is_checked_before_saving_or_falling_back(traced_agent, monkeypatch, runtime):
+    client, factory, _, weather = traced_agent
+    headers = login(client, f"semantic-partial-{runtime}")
+    day = (now_in_app_timezone().date() + timedelta(days=1)).isoformat()
+    monkeypatch.setenv("NL_PARSER_MODE", "hybrid")
+    monkeypatch.setenv("AGENT_RUNTIME_MODE", runtime)
+    monkeypatch.setattr("app.services.llm_task_parser.is_llm_enabled", lambda: True)
+    monkeypatch.setattr("app.services.llm_task_parser.generate_text", lambda **kwargs: json.dumps({
+        "intent": "evaluate", "location": "广州", "date": day,
+    }))
+    body = client.post("/agent/query", json={"query": f"深圳{day}14点到16点巡检", "session_id": "semantic-partial"}, headers=headers).json()
+    assert not body["success"] and body["semantic_validation"]["requires_clarification"]
+    assert "location" not in body["parsed"] and weather["calls"] == []
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(TaskRequest)) == 0
+
+
+def test_context_semantic_conflict_does_not_execute_or_change_prior_business_state(traced_agent, monkeypatch):
+    client, factory, _, weather = traced_agent
+    headers = login(client, "semantic-context")
+    day = (now_in_app_timezone().date() + timedelta(days=1)).isoformat()
+    output = {"intent": "evaluate", "location": "深圳", "date": day,
+              "start_time": "14:00", "end_time": "16:00", "task_type": "inspection"}
+    monkeypatch.setenv("NL_PARSER_MODE", "llm")
+    monkeypatch.setattr("app.services.llm_task_parser.is_llm_enabled", lambda: True)
+    monkeypatch.setattr("app.services.llm_task_parser.generate_text", lambda **kwargs: json.dumps(output))
+    first = client.post("/agent/query", json={"query": f"深圳{day}14点到16点巡检能飞吗", "session_id": "semantic-context"}, headers=headers).json()
+    assert first["success"]
+    calls = list(weather["calls"])
+    output.update(location="广州", date="2099-01-01")
+    second = client.post("/agent/query", json={"query": "地点改成广州，其他条件不变", "session_id": "semantic-context"}, headers=headers).json()
+    assert not second["success"] and second["semantic_validation"]["requires_clarification"]
+    assert any(c["field"] == "date" and c["source"] == "context" and c["status"] == "conflict"
+               for c in second["semantic_validation"]["checks"])
+    assert weather["calls"] == calls
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(TaskRequest)) == 1
+
+
 @pytest.fixture
-def traced_agent(api_client, api_session_factory, monkeypatch, tmp_path):
+def traced_agent(api_session_factory, monkeypatch, tmp_path, request):
+    # Patch the application-wide cleanup store before TestClient starts its
+    # lifespan. A developer's .env may select a remote database Session store.
+    monkeypatch.setattr("app.services.session_memory.session_memory_store", TTLSessionMemoryStore())
+    api_client = request.getfixturevalue("api_client")
     for name, value in {
         "AGENT_RUNTIME_MODE": "loop", "NL_PARSER_MODE": "rule", "LLM_ENABLED": "false",
         "KNOWLEDGE_RETRIEVER": "bm25", "QWEATHER_API_KEY": "test-only",
