@@ -1180,7 +1180,7 @@ def _parse_task_query_base(
             # Missing fields must not allow incorrect partial values into Session.
             if exc.intent and exc.parsed:
                 partial = ParsedTaskRequest(exc.intent, exc.target_endpoint or "/agent/query", exc.parsed,
-                                            exc.warnings, parser_source="llm")
+                                            exc.warnings, parser_source="llm", semantic_validation=exc.semantic_validation)
                 validate_model_candidate(query, partial, context=context, reference_time=reference_time)
                 exc.semantic_validation = partial.semantic_validation
             raise

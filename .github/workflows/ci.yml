@@ -114,6 +114,7 @@ jobs:
           tests/test_session_memory.py::test_default_database_sessions_restore_latest_context_by_user
           tests/test_session_memory.py::test_session_cleanup_checks_last_write_and_keeps_chat_history
           tests/test_task_creation_idempotency.py
+          tests/test_create_task_location_recovery.py
           tests/test_mission_task_versioning.py
           tests/test_recommendation_search.py
           tests/test_recommendation_search_integration.py

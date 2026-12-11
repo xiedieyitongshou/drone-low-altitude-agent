@@ -25,6 +25,7 @@ class RecordingCase:
         self.completed = False
         self.inject_invalid_format = False
         self.format_fault = None
+        self.omit_task_location = False
 
     def check(self, name, condition):
         self.checks.append({"name": name, "passed": bool(condition)})
@@ -97,6 +98,16 @@ def live_case(request, monkeypatch, tmp_path):
         case.model_attempts.append(attempt)
         case.check("received_nonempty_real_model_response", received)
         case.model_calls.append({**attempt, "response": content, "format_fault_injected": bool(fault)})
+        if case.omit_task_location:
+            effective = llm_task_parser._extract_json_object(content)
+            case.check("real_model_identified_creation_before_omission_injection", effective.get("intent") == "create_task")
+            location = effective.pop("location", None)
+            effective.pop("locations", None)
+            if location:
+                effective["city"] = location
+            effective["missing_fields"] = list(dict.fromkeys([*effective.get("missing_fields", []), "location"]))
+            case.model_calls[-1].update(location_omission_injected=True, effective_payload=effective)
+            return json.dumps(effective, ensure_ascii=False)
         if fault == "json":
             return "{deliberately invalid JSON"
         if fault == "schema":

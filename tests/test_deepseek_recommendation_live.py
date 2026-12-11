@@ -158,3 +158,25 @@ def test_deepseek_task_no_window_select_and_preflight(live_case, monkeypatch, ru
         task = db.get(MissionTask, task_id)
         case.check("final_task_state_consistent", task.location_text == "广州" and task.status == "recheck" and task.selected_window_json["window_id"] == chosen["selected_window"]["window_id"])
     case.completed = True
+
+
+def test_deepseek_create_task_location_omission_recovery(live_case):
+    from sqlalchemy import select
+    from app.db.models import MissionTask
+    from app.db.session import SessionLocal
+    case = live_case
+    case.omit_task_location = True
+    text = f"创建一个深圳{case.day_text}14:00到18:00的巡检任务，候选地点有广州和佛山"
+    created = query(case, text, operation_id="omit-location-create-once")
+    task_id = tool_result(case, created, "create_mission_task")["id"]
+    check = next(row for row in created.semantic_validation["checks"] if row["field"] == "location")
+    case.check("omitted_location_recovered_from_literal_primary", check["status"] == "consistent"
+        and check["value"] == "深圳" and check["source"] == "rule"
+        and check["reason"] == "explicit_input_recovered" and check["evidence"] == "深圳")
+    case.check("one_model_response_without_extra_retry_or_question", len(case.model_calls) == 1 and not case.weather_calls)
+    replay = query(case, text, operation_id="omit-location-create-once")
+    case.check("idempotent_replay_keeps_one_model_call", replay.success and replay.parsed["task_id"] == task_id and len(case.model_calls) == 1)
+    with SessionLocal() as db:
+        tasks = db.scalars(select(MissionTask).where(MissionTask.user_id == case.user_id)).all()
+        case.check("one_task_with_primary_not_candidate", len(tasks) == 1 and tasks[0].id == task_id and tasks[0].location_text == "深圳")
+    case.completed = True

@@ -106,6 +106,15 @@ MISSION_WINDOW_INTENT_INSTRUCTION = (
 )
 TASK_PARSER_SYSTEM_PROMPT += MISSION_WINDOW_INTENT_INSTRUCTION
 TASK_PARSER_RETRY_SYSTEM_PROMPT += MISSION_WINDOW_INTENT_INSTRUCTION
+CREATE_TASK_LOCATION_INSTRUCTION = (
+    "\nFor create_task, the primary execution place MUST use location, not city. "
+    "city is for knowledge policy queries and cannot replace a task's location. "
+    "For '创建一个深圳明天14:00到18:00的巡检任务', return intent=create_task and location=深圳. "
+    "If a primary place is explicit in the current query, do not mark location missing. "
+    "Keep candidate_locations separate; never choose a candidate or an old task's place as the primary location.\n"
+)
+TASK_PARSER_SYSTEM_PROMPT += CREATE_TASK_LOCATION_INSTRUCTION
+TASK_PARSER_RETRY_SYSTEM_PROMPT += CREATE_TASK_LOCATION_INSTRUCTION
 KNOWLEDGE_PARSER_INSTRUCTION = (
     "\nknowledge means asking for policy, SOP, FAQ, or risk guidance. "
     "For knowledge, extract city, as_of (YYYY-MM-DD), and task_type only when supported by the current query. "
@@ -376,6 +385,13 @@ def build_parsed_task_request_from_llm_payload(
         parsed, target_endpoint, used_task_context = _build_mission_task_payload(
             payload, query=query, context={} if defer_create else context
         )
+        recoveries = []
+        if payload.intent == "create_task" and not parsed.get("location"):
+            from app.services.semantic_validation import recover_creation_location
+            recovery = recover_creation_location(query)
+            if recovery:
+                parsed["location"] = recovery["value"]
+                recoveries.append(recovery)
         context_used = not defer_create and (context_used or used_task_context)
         if defer_create:
             if payload.task_type is None:
@@ -390,14 +406,17 @@ def build_parsed_task_request_from_llm_payload(
                 intent=payload.intent,
                 target_endpoint=target_endpoint,
                 parsed=parsed,
+                semantic_validation={"field_recoveries": recoveries} if recoveries else None,
             )
         return ParsedTaskRequest(
             intent=payload.intent,
             target_endpoint=target_endpoint,
             parsed=parsed,
-            warnings=[] if defer_create else _missing_field_warnings(payload.intent, payload.missing_fields),
+            warnings=[] if defer_create else _missing_field_warnings(payload.intent,
+                [field for field in payload.missing_fields if field not in {item["field"] for item in recoveries}]),
             context_used=context_used,
             parser_source="llm",
+            semantic_validation={"field_recoveries": recoveries} if recoveries else None,
         )
 
     if payload.intent == "evaluate":

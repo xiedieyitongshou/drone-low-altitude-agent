@@ -92,6 +92,30 @@ def _locations(text: str) -> list[str]:
     return list(dict.fromkeys(result))
 
 
+def recover_creation_location(query: str) -> dict | None:
+    """Recover an omitted field from one literal primary place, never model city/context."""
+    from app.services.recommendation_language import without_candidates
+    text, unresolved_negation = _positive_clauses(rules._normalize_query(without_candidates(query)))
+    if unresolved_negation or re.search(r"或者|或|还是|任选|任意|待定|不确定|哪里|某地", text):
+        return None
+    # Keep boundaries instead of joining the place to a trailing '的' when
+    # date/time spans are removed (e.g. 深圳<date><time>的巡检任务).
+    bounded = rules.DATE_PATTERN.sub("，", text)
+    for pattern in rules.TIME_RANGE_PATTERNS:
+        bounded = pattern.sub("，", bounded)
+    for period in rules.PERIOD_WINDOWS:
+        bounded = bounded.replace(period, "，")
+    task_words = [word for words in rules.TASK_TYPE_KEYWORDS.values() for word in words]
+    bounded = re.sub(r"的(?=(?:任务|无人机|低空|" + "|".join(map(re.escape, task_words)) + r"))", "，", bounded)
+    locations = _locations(bounded)
+    if (len(locations) != 1 or locations[0] not in query or locations[0].startswith("的")
+            or locations[0] in {"当地", "本地", "这里", "那里", "这边", "那边", "附近", "普通", "简单", "重要", "测试", "快速", "日常", "未定", "默认地点"}
+            or re.search(r"周末|个月|月底|月初|年底|年初|节假日|尽快|紧急|临时|每天|普通|简单|重要|快速", locations[0])):
+        return None
+    return {"field": "location", "value": locations[0], "source": "rule",
+            "reason": "explicit_input_recovered", "evidence": locations[0]}
+
+
 def _constraints(query: str, reference_time: datetime) -> tuple[dict, dict, set[str]]:
     text, negated = _positive_clauses(rules._normalize_query(query))
     expected, evidence, ambiguous = {}, {}, set()
@@ -180,6 +204,11 @@ def validate_model_candidate(query: str, candidate: ParsedTaskRequest, *, contex
                              reference_time: datetime) -> ParsedTaskRequest:
     context = context or {}
     expected, evidence, ambiguous = _constraints(query, reference_time)
+    if candidate.intent == "create_task":
+        primary = recover_creation_location(query)
+        if primary:
+            expected["location"], evidence["location"] = primary["value"], primary["evidence"]
+    recoveries = (candidate.semantic_validation or {}).get("field_recoveries", [])
     context_intent = context.get("pending_task_intent") or context.get("intent")
     inherited_intent = "intent" not in expected and context_intent and (
         expected or rules._is_retry_input(query) or re.search(r"不变|改成|改为|换成|换为", query)
@@ -250,6 +279,9 @@ def validate_model_candidate(query: str, candidate: ParsedTaskRequest, *, contex
         else:
             status, source, reason = "unverified", "model", "rule_not_covered"
         if value is not None or reference is not None or field == "intent":
+            if status == "consistent" and source == "rule" and any(
+                    item["field"] == field and item["value"] == value for item in recoveries):
+                reason = "explicit_input_recovered"
             checks.append(dict(field=field, status=status, value=value, expected=reference,
                                source=source, reason=reason, evidence=evidence.get(field, "")))
     conflicts = [c["field"] for c in checks if c["status"] == "conflict"]
@@ -257,6 +289,8 @@ def validate_model_candidate(query: str, candidate: ParsedTaskRequest, *, contex
     report = {"status": "conflict" if conflicts else "unverified" if any(c["status"] == "unverified" for c in checks) else "consistent",
               "requires_clarification": bool(conflicts or unclear), "checks": checks,
               "reference_time": reference_time.isoformat()}
+    if recoveries:
+        report["field_recoveries"] = recoveries
     candidate.semantic_validation = report
     observation = current_observation()
     if observation:
