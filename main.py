@@ -26,6 +26,7 @@ from app.db.models import User
 from app.db.migrations import upgrade_database_to_head
 from app.dependencies import get_current_user, get_db
 from app.dependencies.auth import bearer_scheme, require_admin_user
+from app.schemas.recommendation import RecommendationSearchRequest, RecommendationSearchContinue
 from app.schemas import (
     AdminConversationDetailResponse,
     AdminConversationListResponse,
@@ -430,6 +431,12 @@ def get_me(current_user: User = Depends(get_current_user)) -> UserResponse:
 
 
 def handle_mission_task_error(exc: Exception) -> None:
+    from pydantic import ValidationError
+    if isinstance(exc, ValidationError):
+        raise HTTPException(status_code=422, detail={"message": "任务推荐条件不满足要求，请检查时间范围和最短连续时长。", "errors": exc.errors(include_context=False)}) from exc
+    from app.services.recommendation_search import RecommendationSearchError
+    if isinstance(exc, RecommendationSearchError):
+        raise HTTPException(status_code=exc.status_code, detail={"error_code": exc.error_code, "message": str(exc)}) from exc
     if isinstance(exc, MissionTaskNotFoundError):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     if isinstance(exc, MissionTaskPermissionError):
@@ -558,17 +565,21 @@ def recommend_my_mission_task_windows(
     payload: MissionTaskRecommendRequest | None = None,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> RecommendationResponse:
     with business_trace(user_id=current_user.id, operation="tasks.recommend", db=db,
         response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
         try:
             require_task_version(payload.expected_version if payload else None)
-            return business_result(recommend_mission_task_windows(
+            if payload and payload.search_enabled and not idempotency_key:
+                raise HTTPException(status_code=428, detail="本次推荐需要 Idempotency-Key")
+            return business_result(_search_result(lambda: recommend_mission_task_windows(
                 db=db,
                 current_user=current_user,
                 task_id=task_id,
                 payload=payload or MissionTaskRecommendRequest(),
-            ))
+                operation_key=idempotency_key,
+            )))
         except Exception as exc:
             handle_mission_task_error(exc)
 
@@ -580,12 +591,13 @@ def select_my_mission_task_window(
     payload: MissionTaskSelectWindowRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> MissionTaskResponse:
     with business_trace(user_id=current_user.id, operation="tasks.select_window", db=db,
         response=response, payload={"task_id": task_id, "parameters": payload.model_dump(mode="json") if payload is not None else None}):
         try:
             require_task_version(payload.expected_version)
-            return business_result(select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=payload))
+            return business_result(select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=payload, operation_key=idempotency_key))
         except Exception as exc:
             handle_mission_task_error(exc)
 
@@ -1225,6 +1237,58 @@ def recommend_execution_windows(payload: RecommendationRequest) -> Recommendatio
         },
     )
     return result
+
+
+def _search_result(callback):
+    from app.services.recommendation_search import RecommendationSearchError
+    from app.services.execution_budget import ExecutionBudget, current_budget, use_execution_budget
+    try:
+        with use_execution_budget(current_budget() or ExecutionBudget.start(45000)):
+            return callback()
+    except RecommendationSearchError as exc:
+        raise HTTPException(status_code=exc.status_code, detail={"error_code": exc.error_code, "message": str(exc)}) from exc
+    except Exception as exc:
+        if getattr(exc, "error_code", None) in {"REQUEST_DEADLINE_EXCEEDED", "TOOL_TIMEOUT"}:
+            raise HTTPException(status_code=504, detail={"error_code": exc.error_code, "message": str(exc)}) from exc
+        if getattr(exc, "error_code", None) == "IDEMPOTENCY_KEY_REUSED":
+            raise HTTPException(status_code=409, detail={"error_code": exc.error_code, "message": str(exc)}) from exc
+        handle_mission_task_error(exc)
+
+
+@app.post("/cruise/recommend/search", response_model=RecommendationResponse)
+def start_recommendation_search(payload: RecommendationSearchRequest, response: Response,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+    idempotency_key: str = Header(..., alias="Idempotency-Key", min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$")):
+    from app.services.recommendation_search import start_search
+    with business_trace(user_id=current_user.id, operation="recommendation.search", db=db, response=response,
+                        payload=payload.model_dump(mode="json")):
+        return business_result(_search_result(lambda: start_search(db=db, user_id=current_user.id,
+            payload=payload, operation_key=idempotency_key)))
+
+
+@app.get("/cruise/recommend/search/{search_id}", response_model=RecommendationResponse)
+def read_recommendation_search(search_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    from app.services.recommendation_search import get_search
+    return _search_result(lambda: get_search(db=db, user_id=current_user.id, search_id=search_id))
+
+
+@app.post("/cruise/recommend/search/{search_id}/continue", response_model=RecommendationResponse)
+def continue_recommendation_search(search_id: str, payload: RecommendationSearchContinue,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+    idempotency_key: str = Header(..., alias="Idempotency-Key", min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$")):
+    from app.services.recommendation_search import continue_search
+    return _search_result(lambda: continue_search(db=db, user_id=current_user.id, search_id=search_id,
+        payload=payload, operation_key=idempotency_key))
+
+
+@app.post("/tasks/{task_id}/recommend/continue", response_model=RecommendationResponse)
+def continue_task_recommendation(task_id: str, search_id: str, payload: RecommendationSearchContinue,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+    idempotency_key: str = Header(..., alias="Idempotency-Key", min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$")):
+    from app.services.recommendation_search import continue_search
+    require_task_version(payload.expected_version)
+    return _search_result(lambda: continue_search(db=db, user_id=current_user.id, search_id=search_id,
+        task_id=task_id, payload=payload, operation_key=idempotency_key))
 
 
 @app.post("/cruise/weather-fetch", response_model=WeatherFetchResponse)

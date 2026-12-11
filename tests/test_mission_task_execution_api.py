@@ -226,8 +226,8 @@ def build_recommendation(payload: RecommendationRequest) -> RecommendationRespon
             recommended_windows=[
                 RecommendationWindow(
                     rank=1,
-                    start_time="2026-08-18T14:00:00+08:00",
-                    end_time="2026-08-18T16:00:00+08:00",
+                    start_time=f"{payload.date}T14:00:00+08:00",
+                    end_time=f"{payload.date}T16:00:00+08:00",
                     duration_hours=2,
                     overall_decision=RiskDecision.SUITABLE,
                     risk_score=0,

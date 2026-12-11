@@ -46,7 +46,7 @@ BUSINESS_ROUTES: dict[str, AgentBusinessRoute] = {
         target_endpoint="/cruise/recommend",
         primary_tool="recommend_flight_windows",
         required_fields=["location", "date", "task_type"],
-        optional_fields=["purpose", "scan_hours", "min_window_hours"],
+        optional_fields=["purpose", "scan_hours", "min_window_hours", "start_time", "end_time", "risk_policy", "allow_location_change", "candidate_locations"],
         description="为指定地点和任务类型推荐未来可执行飞行窗口。",
     ),
     "compare": AgentBusinessRoute(
@@ -115,7 +115,7 @@ BUSINESS_ROUTES.update(
             target_endpoint="/tasks",
             primary_tool="create_mission_task",
             required_fields=["task_title", "location", "date", "start_time", "end_time", "task_type"],
-            optional_fields=["purpose", "candidate_locations", "profile_context", "metadata"],
+            optional_fields=["purpose", "candidate_locations", "profile_context", "metadata", "allow_location_change", "risk_policy"],
             description="Create a mission task owned by the current user.",
         ),
         "evaluate_task": AgentBusinessRoute(
@@ -133,7 +133,7 @@ BUSINESS_ROUTES.update(
             target_endpoint="/tasks/{task_id}/recommend",
             primary_tool="recommend_mission_task_windows",
             required_fields=["task_id"],
-            optional_fields=["task_title", "purpose", "scan_hours", "min_window_hours"],
+            optional_fields=["task_title", "purpose", "scan_hours", "min_window_hours", "risk_policy", "allow_location_change", "candidate_locations"],
             description="Recommend execution windows for an existing mission task.",
         ),
         "select_task_window": AgentBusinessRoute(
@@ -142,7 +142,7 @@ BUSINESS_ROUTES.update(
             target_endpoint="/tasks/{task_id}/select-window",
             primary_tool="select_mission_task_window",
             required_fields=["task_id", "window_rank"],
-            optional_fields=["task_title", "purpose"],
+            optional_fields=["task_title", "purpose", "search_id", "recommendation_id", "window_id"],
             description="Select a recommended execution window for an existing mission task.",
         ),
         "preflight_check_task": AgentBusinessRoute(

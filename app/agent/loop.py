@@ -120,7 +120,7 @@ class AgentLoop:
             )
 
             if plan.action == AgentPlanAction.ASK_CLARIFICATION:
-                clarification_message = build_clarification_message(plan.missing_fields)
+                clarification_message = plan.metadata.get("clarification_message") or build_clarification_message(plan.missing_fields)
                 current_state = mark_needs_clarification(
                     current_state,
                     plan.missing_fields,
@@ -383,7 +383,9 @@ class AgentLoop:
 
 
 def _build_loop_output(state: AgentState) -> dict[str, Any]:
+    latest = next(reversed(state.tool_results.values()), None)
     return {
+        "final_business_result": latest.data if latest and isinstance(latest.data, dict) and latest.data.get("search") else None,
         "intent": state.current_intent,
         "tool_results": {
             tool_name: result.model_dump(mode="json")

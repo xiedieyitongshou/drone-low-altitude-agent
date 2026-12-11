@@ -438,6 +438,9 @@ def _orchestrate_task_query_legacy(
         return _handle_agent_parse_error(query=query, session_id=session_id, user_id=normalized_user_id, error=exc)
 
     try:
+        if parsed_result.intent in {"recommend", "recommend_task"} and db is not None:
+            return _legacy_recommendation_search(parsed_result, query=query, session_id=session_id,
+                user_id=normalized_user_id, db=db, cached_context=cached_context)
         if parsed_result.intent == "evaluate":
             payload = CruiseEvaluateRequest.model_validate(parsed_result.parsed)
             artifacts = evaluate_cruise_request_with_artifacts(payload)
@@ -598,6 +601,45 @@ def _orchestrate_task_query_legacy(
         )
 
 
+def _legacy_recommendation_search(parsed_result, *, query, session_id, user_id, db, cached_context):
+    route = get_business_route(parsed_result.intent)
+    context = ToolExecutionContext(user_id=user_id, tenant_id="public", role="user", db=db,
+        task_version=_trusted_task_version(cached_context, parsed_result.parsed),
+        has_recommended_windows=_trusted_task_windows(cached_context, parsed_result.parsed))
+    values = parsed_result.parsed
+    if values.get("search_id"):
+        tool_name = "recommend_alternative_windows"
+        payload = {key: values[key] for key in ("search_id", "search_revision", "expected_version", "task_id", "allow_location_change", "candidate_locations") if key in values}
+    else:
+        tool_name = route.primary_tool
+        payload = {**build_route_tool_input(route, values), "search_enabled": True}
+    results = [default_tool_registry.call(tool_name, payload, context=context)]
+    data = results[-1].data if results[-1].success and isinstance(results[-1].data, dict) else {}
+    search = data.get("search") or {}
+    if search.get("flow_status") == "alternative_ready":
+        results.append(default_tool_registry.call("recommend_alternative_windows", {
+            "search_id": search["search_id"], "search_revision": search["search_revision"],
+            "task_id": search.get("task_id"), "expected_version": (data.get("request") or {}).get("task_version")}, context=context))
+        data = results[-1].data if results[-1].success and isinstance(results[-1].data, dict) else {}
+        search = data.get("search") or {}
+    parsed = _enrich_task_session_context_from_results(values, results)
+    clarification = bool(data.get("requires_clarification"))
+    response = OrchestratorResponse(success=results[-1].success and not clarification,
+        session_id=session_id, user_id=user_id, intent=parsed_result.intent, target_endpoint=parsed_result.target_endpoint,
+        parser_source=parsed_result.parser_source, semantic_validation=parsed_result.semantic_validation, parsed=parsed,
+        context_used=parsed_result.context_used, warnings=parsed_result.warnings,
+        message=data.get("message") or results[-1].message or "本次推荐未完成。", result=data or None,
+        agent_runtime={"mode": "legacy", "status": "needs_clarification" if clarification else "completed" if results[-1].success else "failed",
+            "tool_results": [result.tool_name for result in results], "fallback_used": False})
+    if clarification:
+        field = "allow_location_change" if search.get("flow_status") == "awaiting_permission" else "candidate_locations"
+        _save_pending_task(session_id=session_id, user_id=user_id, intent=parsed_result.intent, parsed=parsed,
+            missing_fields=[field], query=query)
+    elif response.success:
+        _save_completed_context(response, query=query)
+    return _with_conversation_record(query=query, user_id=user_id, response=response)
+
+
 def _orchestrate_task_query_with_agent_loop(
     query: str,
     *,
@@ -675,7 +717,7 @@ def _orchestrate_task_query_with_agent_loop(
         )
 
     if loop_result.requires_clarification:
-        pending_parsed = parsed_result.parsed
+        pending_parsed = _enrich_task_session_context(parsed_result.parsed, loop_result)
         if parsed_result.intent == "create_task":
             pending_parsed = {
                 key: value
@@ -910,6 +952,9 @@ def _clean_context_fields(values: dict[str, object]) -> dict[str, object]:
 def _build_agent_loop_message(loop_result) -> str:
     if loop_result.requires_clarification or not loop_result.success:
         return loop_result.message
+    latest = next(reversed(loop_result.final_state.tool_results.values()), None)
+    if latest and isinstance(latest.data, dict) and latest.data.get("search"):
+        return latest.data.get("message") or "已完成窗口推荐。"
     tool_names = list(loop_result.final_state.tool_results.keys())
     if tool_names:
         return f"Agent Runtime 已完成工具调用：{', '.join(tool_names)}。"
@@ -946,8 +991,17 @@ def _enrich_task_session_context_from_results(parsed: dict[str, object], tool_re
         if not result.success or not isinstance(result.data, dict):
             continue
         data: dict[str, Any] = result.data
+        search = data.get("search")
+        if search:
+            enriched.update(search_id=search["search_id"], search_revision=search["search_revision"])
+            if not search.get("task_id"):
+                for key in ("last_recommended_windows", "last_recommendation_task_id", "selected_window_rank", "current_task_version"):
+                    enriched.pop(key, None)
+            version = (data.get("request") or {}).get("task_version")
+            if version:
+                enriched.update(expected_version=version, current_task_version=version)
         if result.tool_name in {"create_mission_task", "select_mission_task_window", "evaluate_mission_task",
-                                "preflight_check_mission_task", "recommend_mission_task_windows"}:
+                                "preflight_check_mission_task", "recommend_mission_task_windows", "recommend_alternative_windows"}:
             result_task_id = data.get("id") or (data.get("request") or {}).get("task_id")
             if result_task_id and result_task_id != enriched.get("last_recommendation_task_id"):
                 enriched.pop("last_recommended_windows", None)
@@ -969,7 +1023,7 @@ def _enrich_task_session_context_from_results(parsed: dict[str, object], tool_re
             selected_window = data.get("selected_window")
             if isinstance(selected_window, dict) and selected_window.get("rank"):
                 enriched["selected_window_rank"] = selected_window["rank"]
-        if result.tool_name == "recommend_mission_task_windows":
+        if result.tool_name in {"recommend_mission_task_windows", "recommend_alternative_windows"} and (data.get("request") or {}).get("task_id"):
             enriched["last_recommendation_task_id"] = (data.get("request") or {}).get("task_id")
             recommendation = data.get("recommendation")
             if isinstance(recommendation, dict):
@@ -1059,6 +1113,43 @@ def _save_context(
 
 @timed_stage("parser")
 def _parse_task_query(
+    query: str, *, context: dict[str, object] | None = None, defer_context_merge: bool = False
+) -> ParsedTaskRequest:
+    from app.services.recommendation_language import search_options, without_candidates, parse_search_followup, DURATION_PATTERN
+    followup = parse_search_followup(query, context)
+    if followup:
+        return followup
+    # A new intent/request must not inherit a stale search identity.
+    clean_context = {key: value for key, value in (context or {}).items() if key not in {"search_id", "search_revision", "expected_version"}}
+    options = search_options(query)
+    parse_query = without_candidates(query) if options.get("candidate_locations") else query
+    if options and "推荐" in parse_query and "任务" not in parse_query:
+        import re
+        parse_query = re.sub(r"[，,]?\s*" + DURATION_PATTERN, "", parse_query)
+        parse_query = re.sub(r"[，,]?\s*(?:只要适飞|仅适飞|不要慎飞|只接受适飞).*", "", parse_query)
+        parse_query = re.sub(r"[，,]?\s*(?:不能换地点|不能更换地点|不换地点|不允许换地点|不要换地点|地点不能[变换]|允许换地点|可以换地点)", "", parse_query)
+        parse_query = parse_query.replace("只能在", "在").replace("只在", "在")
+        parse_query = re.sub(r"(?:的)?(?:飞行|执行)?窗口\s*[，,。]*$", "", parse_query)
+    result = _parse_task_query_base(parse_query, context=clean_context or None, defer_context_merge=defer_context_merge)
+    if result.intent in {"recommend", "recommend_task", "create_task"}:
+        result.parsed.update(options)
+        if result.intent == "recommend":
+            from app.services.nl_parser import _detect_time_range, _detect_period_window
+            start, end = _detect_time_range(query)
+            if not (start and end):
+                start, end = _detect_period_window(query)
+            if start and end:
+                result.parsed.update(start_time=start, end_time=end)
+    if result.intent == "select_task_window" and context:
+        windows = context.get("last_recommended_windows") or []
+        rank = result.parsed.get("window_rank")
+        window = next((w for w in windows if w.get("rank") == rank), {})
+        if window.get("window_id"):
+            result.parsed.update(search_id=context.get("search_id"), window_id=window["window_id"], recommendation_id=window["recommendation_id"])
+    return result
+
+
+def _parse_task_query_base(
     query: str, *, context: dict[str, object] | None = None, defer_context_merge: bool = False
 ) -> ParsedTaskRequest:
     check_execution_budget()

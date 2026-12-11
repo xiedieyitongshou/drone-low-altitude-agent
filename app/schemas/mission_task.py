@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.rules.mission_profiles import is_supported_task_type, normalize_task_type
@@ -15,6 +16,8 @@ class MissionTaskBase(BaseModel):
     end_time: str | None = None
     task_type: str | None = None
     candidate_locations: list[str] = Field(default_factory=list)
+    allow_location_change: bool | None = None
+    risk_policy: Literal["non_prohibited", "suitable_only"] = "non_prohibited"
     metadata: dict[str, object] = Field(default_factory=dict)
 
     @field_validator("task_type")
@@ -48,6 +51,8 @@ class MissionTaskUpdateRequest(BaseModel):
     end_time: str | None = None
     task_type: str | None = None
     candidate_locations: list[str] | None = None
+    allow_location_change: bool | None = None
+    risk_policy: Literal["non_prohibited", "suitable_only"] | None = None
     metadata: dict[str, object] | None = None
 
     @field_validator("task_type")
@@ -78,18 +83,28 @@ class SelectedMissionWindow(BaseModel):
     decision: str | None = None
     reason: str | None = None
     source_request_id: str | None = None
+    location: str | None = None
+    location_id: str | None = None
+    window_id: str | None = None
 
 
 class MissionTaskRecommendRequest(BaseModel):
     expected_version: int | None = Field(default=None, ge=1)
     scan_hours: int = Field(default=72, ge=1, le=168)
     min_window_hours: int = Field(default=2, ge=1, le=24)
+    search_enabled: bool = False
+    allow_location_change: bool | None = None
+    candidate_locations: list[str] | None = Field(default=None, max_length=3)
+    risk_policy: Literal["non_prohibited", "suitable_only"] | None = None
 
 
 class MissionTaskSelectWindowRequest(BaseModel):
     expected_version: int | None = Field(default=None, ge=1)
     rank: int | None = Field(default=None, ge=1)
     window: SelectedMissionWindow | None = None
+    search_id: str | None = None
+    recommendation_id: str | None = None
+    window_id: str | None = None
 
 
 class MissionTaskResponse(BaseModel):
@@ -107,6 +122,8 @@ class MissionTaskResponse(BaseModel):
     end_time: str | None = None
     task_type: str | None = None
     candidate_locations: list[str] = Field(default_factory=list)
+    allow_location_change: bool | None = None
+    risk_policy: str = "non_prohibited"
     selected_window: dict[str, object] | None = None
     latest_decision: str | None = None
     latest_request_id: str | None = None

@@ -30,7 +30,6 @@ from app.services.mission_task_state import (
     ensure_mission_task_status_transition,
     normalize_mission_task_status,
 )
-from app.services.recommendation_executor import build_recommendation_response
 from app.services.mission_task_versioning import MissionTaskVersionConflictError, check_task_version, task_write_transaction
 
 
@@ -44,6 +43,12 @@ class MissionTaskWindowSelectionError(ValueError):
     pass
 
 
+def build_recommendation_response(payload):
+    # Keep one injectable provider boundary for both legacy tasks and search workflows.
+    from app.services.recommendation_search import build_recommendation_response as recommend
+    return recommend(payload)
+
+
 def evaluate_mission_task(
     *, db: Session, current_user: User, task_id: str, expected_version: int | None = None,
 ) -> CruiseAssessmentResponse:
@@ -52,7 +57,20 @@ def evaluate_mission_task(
 
 def recommend_mission_task_windows(
     *, db: Session, current_user: User, task_id: str, payload: MissionTaskRecommendRequest,
+    operation_key: str | None = None, auto_continue: bool = True,
 ) -> RecommendationResponse:
+    if payload.search_enabled:
+        from app.schemas.recommendation import RecommendationSearchRequest
+        from app.services.recommendation_search import start_search
+        task = _get_owned_active_task(db=db, current_user=current_user, task_id=task_id)
+        request = _build_recommendation_request(task, payload)
+        preferences = (task.metadata_json or {}).get("recommendation_preferences", {})
+        permission = payload.allow_location_change if "allow_location_change" in payload.model_fields_set else preferences.get("allow_location_change")
+        candidates = payload.candidate_locations if payload.candidate_locations is not None else task.candidate_locations_json or []
+        search_request = RecommendationSearchRequest(**request.model_dump(), allow_location_change=permission, candidate_locations=candidates)
+        return start_search(db=db, user_id=current_user.id, payload=search_request,
+            operation_key=operation_key or uuid4().hex, task_id=task_id,
+            expected_version=payload.expected_version, auto_continue=auto_continue, primary_recommender=build_recommendation_response)
     with task_write_transaction(db):
         task = _get_owned_active_task(db=db, current_user=current_user, task_id=task_id, expected_version=payload.expected_version)
         request = _build_recommendation_request(task, payload)
@@ -70,12 +88,22 @@ def recommend_mission_task_windows(
 
 def select_mission_task_window(
     *, db: Session, current_user: User, task_id: str, payload: MissionTaskSelectWindowRequest,
+    operation_key: str | None = None,
 ) -> MissionTaskResponse:
     with task_write_transaction(db):
+        receipt = None
+        if operation_key:
+            from app.services.idempotency import claim_operation
+            receipt = claim_operation(db=db, user_id=current_user.id, operation="recommendation.select", key=operation_key,
+                payload={"task_id": task_id, **payload.model_dump(mode="json")})
+            if receipt.response_json:
+                return MissionTaskResponse.model_validate(receipt.response_json)
         if payload.expected_version is None:
             raise MissionTaskVersionConflictError("选择窗口需要对应的任务版本，请重新获取推荐结果。")
         task = _get_owned_active_task(db=db, current_user=current_user, task_id=task_id, expected_version=payload.expected_version)
         selected_window = _resolve_selected_window(task=task, payload=payload)
+        if selected_window.get("location"):
+            task.location_text = str(selected_window["location"])
         task.selected_window_json = selected_window
         task.status = ensure_mission_task_status_transition(task.status, MissionTaskStatus.SCHEDULED).value
         task.latest_request_id = None
@@ -87,7 +115,10 @@ def select_mission_task_window(
         task.metadata_json = metadata
         task.updated_at = datetime.utcnow()
         db.flush()
-        return to_mission_task_response(task)
+        response = to_mission_task_response(task)
+        if receipt is not None:
+            receipt.response_json = response.model_dump(mode="json")
+        return response
 
 
 def preflight_check_mission_task(
@@ -116,6 +147,11 @@ def _assess_mission_task(
         ) if preflight else None
         db.rollback()
         artifacts = evaluate_cruise_request_with_artifacts(payload)
+        selected = task.selected_window_json or {}
+        if preflight and selected.get("location_id"):
+            actual = artifacts.response.weather.location.location_id if artifacts.response.weather else None
+            if actual != selected["location_id"]:
+                raise MissionTaskWindowSelectionError("飞前检查解析的地点与选中窗口不一致，请重新推荐。")
         task = _get_owned_active_task(db=db, current_user=current_user, task_id=task_id, expected_version=input_version)
         request_id = _new_request_id()
         result = artifacts.response
@@ -218,12 +254,17 @@ def _build_recommendation_request(
         purpose=task.purpose,
         scan_hours=payload.scan_hours,
         min_window_hours=payload.min_window_hours,
+        start_time=task.start_time if payload.search_enabled else None,
+        end_time=task.end_time if payload.search_enabled else None,
+        risk_policy=payload.risk_policy or (task.metadata_json or {}).get("recommendation_preferences", {}).get("risk_policy", "non_prohibited"),
     )
 
 
 def _build_preflight_request(task: MissionTask) -> CruiseEvaluateRequest:
     selected_window = task.selected_window_json if isinstance(task.selected_window_json, dict) else None
     if selected_window:
+        if selected_window.get("location") and selected_window["location"] != task.location_text:
+            raise MissionTaskWindowSelectionError("选中窗口地点与当前任务不一致，请重新选窗。")
         start_time = selected_window.get("start_time")
         end_time = selected_window.get("end_time")
         if isinstance(start_time, str) and isinstance(end_time, str):
@@ -244,6 +285,21 @@ def _build_preflight_request(task: MissionTask) -> CruiseEvaluateRequest:
 
 
 def _resolve_selected_window(*, task: MissionTask, payload: MissionTaskSelectWindowRequest) -> dict[str, object]:
+    latest = (task.metadata_json or {}).get("latest_recommendation") or {}
+    search = latest.get("search")
+    if search:
+        from datetime import timezone
+        if datetime.now(timezone.utc) >= datetime.fromisoformat(search["expires_at"]):
+            raise MissionTaskWindowSelectionError("推荐结果已过期，请重新推荐。")
+        if payload.window is not None or not payload.window_id or payload.search_id != search["search_id"] or payload.recommendation_id != latest["request"].get("recommendation_id"):
+            raise MissionTaskWindowSelectionError("请选择当前有效推荐批次中的窗口。")
+        for window in latest["recommendation"]["recommended_windows"]:
+            if window.get("window_id") == payload.window_id and window.get("recommendation_id") == payload.recommendation_id:
+                from app.services.weather.validation import weather_datetime
+                if weather_datetime(window["start_time"]) <= datetime.now(timezone.utc):
+                    raise MissionTaskWindowSelectionError("窗口开始时间已失效，请重新推荐。")
+                return dict(window)
+        raise MissionTaskWindowSelectionError("窗口不属于当前推荐批次。")
     if payload.window is not None:
         return payload.window.model_dump(mode="json")
 

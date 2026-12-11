@@ -70,7 +70,7 @@ def test_agent_task_five_steps_have_bidirectional_links_without_extra_versions(t
     traces, conversations = [], []
     task_id = None
     for version, query in enumerate([
-        f"创建一个深圳{day}下午2点到3点巡检任务", "评估一下这个任务", "给这个任务推荐窗口",
+        f"创建一个深圳{day}下午2点到3点巡检任务", "评估一下这个任务", "给这个任务推荐窗口，至少连续1小时",
         "选择第一个窗口", "执行前复核这个任务",
     ], start=1):
         payload = client.post("/agent/query", json={"query": query, "session_id": "five-steps"}, headers=headers).json()

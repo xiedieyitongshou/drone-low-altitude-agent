@@ -123,6 +123,10 @@ def create_mission_task(
 
 
 def _insert_mission_task(*, db: Session, current_user: User, payload: MissionTaskCreateRequest) -> MissionTaskResponse:
+    metadata = {key: value for key, value in payload.metadata.items()
+        if key not in {"latest_recommendation", "latest_preflight_check", "recommendation_search", "recommendation_preferences"}}
+    if {"allow_location_change", "risk_policy"} & payload.model_fields_set:
+        metadata["recommendation_preferences"] = {"allow_location_change": payload.allow_location_change, "risk_policy": payload.risk_policy}
     task = MissionTask(
         user_id=current_user.id,
         title=payload.title,
@@ -135,7 +139,7 @@ def _insert_mission_task(*, db: Session, current_user: User, payload: MissionTas
         task_type=payload.task_type,
         candidate_locations_json=list(payload.candidate_locations),
         profile_context_json=dict(payload.profile_context),
-        metadata_json=dict(payload.metadata),
+        metadata_json=metadata,
     )
     db.add(task)
     db.flush()
@@ -164,16 +168,25 @@ def update_mission_task(
         check_task_version(task, payload.expected_version)
         _ensure_not_terminal(task)
         values = payload.model_dump(exclude_unset=True, exclude={"expected_version"})
+        preferences = dict((task.metadata_json or {}).get("recommendation_preferences", {}))
+        preference_changed = False
+        for field in ("allow_location_change", "risk_policy"):
+            if field in values:
+                value = values.pop(field)
+                if field == "risk_policy" and value is None:
+                    value = "non_prohibited"
+                preference_changed |= preferences.get(field) != value
+                preferences[field] = value
         reserved_metadata = {
             key: value for key, value in dict(task.metadata_json or {}).items()
-            if key in {"latest_recommendation", "latest_preflight_check"}
+            if key in {"latest_recommendation", "latest_preflight_check", "recommendation_search"}
         }
         field_map = {
             "location": "location_text", "date": "task_date",
             "candidate_locations": "candidate_locations_json", "metadata": "metadata_json",
         }
         critical_fields = {"location", "date", "start_time", "end_time", "task_type", "purpose", "candidate_locations"}
-        invalidates_results = any(
+        invalidates_results = preference_changed or any(
             name in critical_fields and value != getattr(task, field_map.get(name, name))
             for name, value in values.items()
         )
@@ -185,11 +198,16 @@ def update_mission_task(
         # These are server-owned artifacts, not writable user metadata.
         if invalidates_results or "metadata" in values:
             metadata = dict(task.metadata_json or {})
-            for key in ("latest_recommendation", "latest_preflight_check"):
+            for key in ("latest_recommendation", "latest_preflight_check", "recommendation_search"):
                 metadata.pop(key, None)
             if not invalidates_results:
                 metadata.update(reserved_metadata)
             task.metadata_json = metadata
+        metadata = dict(task.metadata_json or {})
+        metadata.pop("recommendation_preferences", None)
+        if preferences or preference_changed:
+            metadata["recommendation_preferences"] = preferences
+        task.metadata_json = metadata
         task.updated_at = datetime.utcnow()
         db.flush()
         return to_mission_task_response(task)
@@ -226,6 +244,7 @@ def invalidate_current_task_results(task: MissionTask) -> None:
     metadata = dict(task.metadata_json or {})
     metadata.pop("latest_recommendation", None)
     metadata.pop("latest_preflight_check", None)
+    metadata.pop("recommendation_search", None)
     task.metadata_json = metadata
 
 
@@ -243,6 +262,8 @@ def to_mission_task_response(task: MissionTask) -> MissionTaskResponse:
         end_time=task.end_time,
         task_type=task.task_type,
         candidate_locations=list(task.candidate_locations_json or []),
+        allow_location_change=(task.metadata_json or {}).get("recommendation_preferences", {}).get("allow_location_change"),
+        risk_policy=(task.metadata_json or {}).get("recommendation_preferences", {}).get("risk_policy", "non_prohibited"),
         selected_window=task.selected_window_json,
         latest_decision=task.latest_decision,
         latest_request_id=task.latest_request_id,

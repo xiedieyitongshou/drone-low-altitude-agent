@@ -680,7 +680,8 @@ def _is_retry_input(text: str) -> bool:
 def _detect_locations(text: str) -> list[str]:
     if _is_retry_input(text):
         return []
-    cleaned = text
+    from app.services.recommendation_language import DURATION_PATTERN
+    cleaned = re.sub(DURATION_PATTERN, "", text)
 
     for task_keywords in TASK_TYPE_KEYWORDS.values():
         for keyword in task_keywords:
@@ -790,6 +791,10 @@ def _detect_locations(text: str) -> list[str]:
     ]
     for word in stop_words:
         cleaned = cleaned.replace(word, "")
+
+    if "推荐" in text:
+        cleaned = cleaned.replace("推荐", "").replace("飞行窗口", "").replace("执行窗口", "").replace("窗口", "")
+        cleaned = cleaned.strip("的，,。 ")
 
     cleaned = cleaned.strip("在去到从把给问请看一下，。！？,.!?")
     if not cleaned:

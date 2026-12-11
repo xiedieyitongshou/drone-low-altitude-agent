@@ -11,6 +11,8 @@ from app.agent.tools import ToolResult
 
 
 FIELD_DISPLAY_NAMES = {
+    "allow_location_change": "是否允许换地点",
+    "candidate_locations": "候选地点",
     "city": "适用城市",
     "as_of": "适用日期",
     "location": "任务地点",

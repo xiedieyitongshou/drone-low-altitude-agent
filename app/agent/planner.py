@@ -50,6 +50,18 @@ def plan_next_step(
         )
 
     if state.status == AgentStatus.TOOL_COMPLETED:
+        latest = next(reversed(state.tool_results.values()), None)
+        data = latest.data if latest and isinstance(latest.data, dict) else {}
+        search = data.get("search") or {}
+        if search.get("flow_status", "").startswith("awaiting_"):
+            field = "allow_location_change" if search["flow_status"] == "awaiting_permission" else "candidate_locations"
+            return AgentPlan(action=AgentPlanAction.ASK_CLARIFICATION, reason=data.get("message") or "需要补充推荐条件。",
+                missing_fields=[field], metadata={"clarification_message": data.get("message"), "search": search})
+        if search.get("flow_status") == "alternative_ready" and search.get("alternative_search_count") == 0:
+            return AgentPlan(action=AgentPlanAction.CALL_TOOL, tool_name="recommend_alternative_windows",
+                reason="原地点正常完成但无可行窗口，用户已授权一次备选地点搜索。",
+                tool_input={"search_id": search["search_id"], "search_revision": search["search_revision"],
+                    "task_id": search.get("task_id"), "expected_version": (data.get("request") or {}).get("task_version")})
         return AgentPlan(
             action=AgentPlanAction.RESPOND_DIRECTLY,
             reason="tool result exists and final response can be composed",
@@ -79,6 +91,9 @@ def plan_next_step(
             metadata={"intent": intent},
         )
     tool_name = route.primary_tool
+    if intent in {"recommend", "recommend_task"} and state.task_draft.get("search_id"):
+        return AgentPlan(action=AgentPlanAction.CALL_TOOL, tool_name="recommend_alternative_windows", reason="继续当前推荐链路，不重复查询原地点。",
+            tool_input={key: state.task_draft[key] for key in ("search_id", "search_revision", "task_id", "expected_version", "allow_location_change", "candidate_locations") if key in state.task_draft})
     rag_policy = decide_rag_tool_policy(intent=intent, query=state.query)
 
     if tool_name in state.tool_results:
@@ -100,7 +115,8 @@ def plan_next_step(
     return AgentPlan(
         action=AgentPlanAction.CALL_TOOL,
         tool_name=tool_name,
-        tool_input=build_route_tool_input(route, state.task_draft),
+        tool_input={**build_route_tool_input(route, state.task_draft),
+            **({"search_enabled": True} if state.user_id and intent in {"recommend", "recommend_task"} else {})},
         reason=f"intent={intent} is ready and maps to tool={tool_name}",
         metadata={
             "intent": intent,

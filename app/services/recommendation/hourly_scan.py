@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 from app.schemas.assessment import CruiseAssessmentAdvice
 from app.schemas.recommendation import RecommendationResult
@@ -8,7 +8,7 @@ from app.schemas.weather import WeatherDataBundle
 from app.rules import assess_cruise_window
 from app.services.recommendation.window_recommender import RecommendationConfig, build_recommendation_result
 from app.services.weather.exceptions import WeatherDataError
-from app.services.weather.validation import forecast_datetime, weather_datetime
+from app.services.weather.validation import forecast_datetime, weather_datetime, validate_window_coverage
 
 
 def build_recommendation_from_weather(
@@ -20,12 +20,21 @@ def build_recommendation_from_weather(
     warnings: WarningDataBundle,
     scan_hours: int = 72,
     min_window_hours: int = 2,
+    range_start: str | None = None,
+    range_end: str | None = None,
+    risk_policy: str = "non_prohibited",
 ) -> tuple[list, CruiseAssessmentAdvice, RecommendationResult]:
     filtered_weather = filter_weather_from_date(
         weather_data=weather_data,
         start_date_text=date_text,
         max_hours=scan_hours,
     )
+    if range_start and range_end:
+        start, end = weather_datetime(range_start), weather_datetime(range_end)
+        validate_window_coverage(weather_data.hourly_weather, start, end)
+        filtered_weather = sorted([hour for hour in weather_data.hourly_weather
+            if weather_datetime(hour.fx_time) >= start and weather_datetime(hour.fx_time) + timedelta(hours=1) <= end],
+            key=lambda hour: weather_datetime(hour.fx_time))
     if not filtered_weather and weather_data.hourly_weather:
         raise WeatherDataError(
             "当前预报未覆盖所选日期，无法推荐执行窗口，请调整日期。",
@@ -42,6 +51,7 @@ def build_recommendation_from_weather(
         advice.hourly_assessment,
         RecommendationConfig(
             min_window_hours=min_window_hours,
+            suitable_only=risk_policy == "suitable_only",
         ),
     )
     return filtered_weather, advice, recommendation

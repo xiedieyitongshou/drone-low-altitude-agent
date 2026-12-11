@@ -262,6 +262,7 @@ def build_session_context(
         "end_time": parsed.get("end_time"),
         "city": knowledge_city,
         "scan_hours": parsed.get("scan_hours"),
+        **{key: parsed[key] for key in ("search_id", "search_revision", "expected_version", "min_window_hours", "risk_policy", "allow_location_change", "candidate_locations") if key in parsed},
         "current_task_id": parsed.get("task_id") or parsed.get("current_task_id"),
         "current_task_title": parsed.get("task_title") or parsed.get("current_task_title"),
         "current_task_version": parsed.get("current_task_version"),

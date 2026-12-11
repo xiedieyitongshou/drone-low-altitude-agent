@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "backend_full_sqlite": {
+    "tests": 681,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 676,
+    "duration_seconds": 334.438
+  },
+  "postgres_final": {
+    "tests": 84,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 84,
+    "duration_seconds": 150.288
+  },
+  "postgres_image": "postgres:16-alpine",
+  "frontend": {
+    "unit_tests_passed": 6,
+    "related_browser_tests_passed": 12,
+    "final_browser_flow_recheck_passed": 2,
+    "build": "passed",
+    "lint": "passed"
+  },
+  "scope": [
+    "single-location recommendation",
+    "one alternative batch, at most three locations",
+    "Agent clarification and second plan",
+    "task location/window atomic selection",
+    "version conflicts, duplicate continuations and interrupted claims",
+    "preflight location identity"
+  ],
+  "live_weather_validation": false,
+  "live_model_validation": false,
+  "deployment_performed": false,
+  "notes": [
+    "The final PostgreSQL run includes the extra mixed-conversation selection guard added after the full SQLite run.",
+    "Five full-suite skips are opt-in real DeepSeek regression cases.",
+    "No raw test database, user paths, or credentials are included."
+  ],
+  "final_feature_smoke": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 38,
+    "duration_seconds": 21.693
+  }
+}

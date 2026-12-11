@@ -129,6 +129,8 @@ function getToolResultEntries(response: AgentQueryResponse) {
 }
 
 function getPrimaryBusinessPayload(response: AgentQueryResponse) {
+  const finalResult = getRecordField(response.result, 'final_business_result')
+  if (finalResult) return {toolName: 'recommend_flight_windows', payload: finalResult}
   const entries = getToolResultEntries(response)
   const runtimeToolName = response.agent_runtime?.tool_results?.[0]
   const selected = runtimeToolName
@@ -275,7 +277,7 @@ function AgentReadableAnswer({ response }: { response: AgentQueryResponse }) {
     return <EvaluationAnswer response={response} payload={payload} explanation={explanation} />
   }
 
-  if (response.intent === 'recommend' || toolName === 'recommend_flight_windows') {
+  if (response.intent === 'recommend' || response.intent === 'recommend_task' || toolName === 'recommend_flight_windows') {
     return <RecommendationAnswer response={response} payload={payload} explanation={explanation} />
   }
 
@@ -406,7 +408,7 @@ function RecommendationAnswer({
           <div className="agent-answer-grid">
             <div>
               <small>地点</small>
-              <strong>{formatUnknownValue(response.parsed.location)}</strong>
+              <strong>{formatUnknownValue(topWindow.location ?? response.parsed.location)}</strong>
             </div>
             <div>
               <small>结论</small>

@@ -5,6 +5,8 @@ import type { RecommendationResponse, RecommendationWindow } from './recommendat
 export type MissionTaskStatus = 'draft' | 'evaluated' | 'scheduled' | 'recheck' | 'completed' | 'cancelled'
 
 export type MissionTaskCreateRequest = {
+  allow_location_change?: boolean | null
+  risk_policy?: 'non_prohibited' | 'suitable_only'
   title: string
   purpose?: string | null
   location?: string | null
@@ -20,17 +22,25 @@ export type MissionTaskCreateRequest = {
 export type MissionTaskUpdateRequest = Partial<Omit<MissionTaskCreateRequest, 'profile_context'>> & { expected_version: number }
 
 export type MissionTaskRecommendRequest = {
+  search_enabled?: boolean
+  allow_location_change?: boolean | null
+  candidate_locations?: string[]
   scan_hours?: number
   min_window_hours?: number
 }
 
 export type MissionTaskSelectWindowRequest = {
+  search_id?: string
+  recommendation_id?: string
+  window_id?: string
   expected_version: number
   rank?: number
   window?: RecommendationWindow
 }
 
 export type MissionTaskResponse = {
+  allow_location_change?: boolean | null
+  risk_policy?: string
   id: string
   version: number | null
   user_id: string

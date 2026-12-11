@@ -8,6 +8,7 @@ import {
   listMissionTasks,
   preflightCheckMissionTask,
   recommendMissionTaskWindows,
+  continueTaskRecommendation,
   selectMissionTaskWindow,
   updateMissionTaskStatus,
 } from '../api/missionTasks'
@@ -28,6 +29,7 @@ import { useAuth } from '../auth/useAuth'
 import { taskResultVersion, canApplyTaskResult } from '../utils/taskVersion'
 import { beginSubmission, completeSubmission, latestPendingSubmission } from '../utils/idempotency'
 import type { RecommendationResponse } from '../types/recommendation'
+import { RecommendationContinuation } from '../components/RecommendationSearchControls'
 
 const PAGE_SIZE = 10
 
@@ -49,6 +51,8 @@ const taskTypeOptions: Array<{ value: TaskType; label: string }> = [
 ]
 
 type CreateTaskForm = {
+  allow_location_change: boolean | null
+  risk_policy: 'non_prohibited' | 'suitable_only'
   title: string
   purpose: string
   location: string
@@ -66,6 +70,8 @@ type LastAction =
   | null
 
 const initialForm: CreateTaskForm = {
+  allow_location_change: null,
+  risk_policy: 'non_prohibited',
   title: '',
   purpose: '',
   location: '',
@@ -77,6 +83,7 @@ const initialForm: CreateTaskForm = {
 }
 
 export function MissionTasksPage() {
+  const [recommendationMinHours, setRecommendationMinHours] = useState(2)
   const { user } = useAuth()
   const [tasks, setTasks] = useState<MissionTaskResponse[]>([])
   const [selectedTask, setSelectedTask] = useState<MissionTaskDetailResponse | null>(null)
@@ -90,6 +97,7 @@ export function MissionTasksPage() {
     if (!pending) return initialForm
     const payload = pending.payload
     return {
+      allow_location_change: payload.allow_location_change ?? null, risk_policy: payload.risk_policy ?? 'non_prohibited',
       title: payload.title, purpose: payload.purpose ?? '', location: payload.location ?? '',
       date: payload.date ?? '', start_time: payload.start_time ?? '', end_time: payload.end_time ?? '',
       task_type: payload.task_type ?? 'inspection', candidate_locations: (payload.candidate_locations ?? []).join(', '),
@@ -223,6 +231,8 @@ export function MissionTasksPage() {
         end_time: cleanText(form.end_time),
         task_type: form.task_type,
         candidate_locations: splitCsv(form.candidate_locations),
+        allow_location_change: form.allow_location_change,
+        risk_policy: form.risk_policy,
       })
       const created = await createMissionTask(submission.payload, submission.key)
       completeSubmission('task.create', user.id, submission.key)
@@ -488,6 +498,8 @@ export function MissionTasksPage() {
                   placeholder="广州塔, 佛山"
                 />
               </label>
+              <label><span>原地点无窗口时</span><select value={form.allow_location_change === null ? '' : String(form.allow_location_change)} onChange={e => setForm(current => ({...current, allow_location_change: e.target.value === '' ? null : e.target.value === 'true'}))}><option value="">届时询问我</option><option value="true">允许搜索候选地点</option><option value="false">不允许换地点</option></select></label>
+              <label><span>可接受风险</span><select value={form.risk_policy} onChange={e => setForm(current => ({...current, risk_policy: e.target.value as CreateTaskForm['risk_policy']}))}><option value="non_prohibited">适飞与慎飞（标明风险）</option><option value="suitable_only">只接受适飞</option></select></label>
             </div>
             <label>
               <span>目的</span>
@@ -561,12 +573,13 @@ export function MissionTasksPage() {
                 onClick={() =>
                   void runTaskAction('recommend', async () => ({
                     kind: 'recommendation',
-                    result: await recommendMissionTaskWindows(selectedTask.id, currentTaskVersion(selectedTask)),
+                    result: await recommendMissionTaskWindows(selectedTask.id, currentTaskVersion(selectedTask), {min_window_hours: recommendationMinHours}),
                   }))
                 }
               >
                 {runningActions.has('recommend') ? '推荐中...' : '推荐窗口'}
               </button>
+              <label>最短连续小时数 <input aria-label="任务推荐最短连续小时数" type="number" min={1} max={24} value={recommendationMinHours} onChange={e => setRecommendationMinHours(Number(e.target.value))} /></label>
               <button
                 type="button"
                 disabled={!canRunSchedulingAction(selectedTask) || runningActions.has('preflight')}
@@ -622,6 +635,11 @@ export function MissionTasksPage() {
                 <div className="empty-panel">当前任务尚未选择执行窗口。</div>
               )}
 
+              {latestRecommendation && <RecommendationContinuation key={latestRecommendation.search?.search_id} result={latestRecommendation} onContinue={async payload => {
+                if (!selectedTask || !latestRecommendation.search) return
+                await runTaskAction('recommend', async () => ({kind: 'recommendation', result: await continueTaskRecommendation(
+                  selectedTask.id, latestRecommendation.search!.search_id, {...payload, expected_version: currentTaskVersion(selectedTask)})}))
+              }} />}
               {recommendedWindows.length ? (
                 <div className="window-list">
                   {recommendedWindows.map((window) => (
@@ -630,7 +648,7 @@ export function MissionTasksPage() {
                         <span className="rank-badge">#{window.rank}</span>
                         <div>
                           <strong>
-                            {window.start_time} - {window.end_time}
+                            {window.location ?? selectedTask.location}：{window.start_time} - {window.end_time}
                           </strong>
                           <p>
                             {window.overall_decision} / {window.duration_hours}h / score {window.risk_score}
@@ -642,7 +660,8 @@ export function MissionTasksPage() {
                           onClick={() =>
                             void runTaskAction(`select-${window.rank}`, async () => ({
                               kind: 'task',
-                              result: await selectMissionTaskWindow(selectedTask.id, { rank: window.rank, expected_version: currentTaskVersion(selectedTask) }),
+                              result: await selectMissionTaskWindow(selectedTask.id, { rank: window.rank, expected_version: currentTaskVersion(selectedTask),
+                                search_id: latestRecommendation?.search?.search_id, recommendation_id: window.recommendation_id ?? undefined, window_id: window.window_id ?? undefined }),
                             }))
                           }
                         >

@@ -1,6 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { recommendExecutionWindows } from '../api/recommendation'
+import { startRecommendationSearch, continueRecommendationSearch, readRecommendationSearch } from '../api/recommendation'
+import { RecommendationSearchFields, RecommendationContinuation } from '../components/RecommendationSearchControls'
+import { beginSubmission, completeSubmission } from '../utils/idempotency'
+import { useAuth } from '../auth/useAuth'
 import { JsonDetails } from '../components/JsonDetails'
 import type { TaskType } from '../types/evaluation'
 import type {
@@ -32,6 +35,7 @@ function getDecisionClass(decision?: string) {
 }
 
 export function RecommendPage() {
+  const {user} = useAuth()
   const [form, setForm] = useState<RecommendationRequest>({
     location: 'Shenzhen',
     date: getTodayDate(),
@@ -43,6 +47,11 @@ export function RecommendPage() {
   const [result, setResult] = useState<RecommendationResponse | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const savedSearchKey = `recommendation-search:${user?.id ?? ''}`
+  useEffect(() => {
+    const id = sessionStorage.getItem(savedSearchKey)
+    if (id) readRecommendationSearch(id).then(setResult).catch(() => sessionStorage.removeItem(savedSearchKey))
+  }, [savedSearchKey])
 
   const windows = result?.recommendation.recommended_windows ?? []
   const topWindow = windows[0]
@@ -51,8 +60,8 @@ export function RecommendPage() {
       return ''
     }
 
-    return `未来 ${result.request.scan_hours ?? form.scan_hours} 小时内，未发现满足最小时长 ${result.recommendation.strategy.min_window_hours} 小时的低风险窗口。`
-  }, [form.scan_hours, result, windows.length])
+    return result.message || `本次实际评估范围内，未发现满足最小时长 ${result.recommendation.strategy.min_window_hours} 小时的窗口。`
+  }, [result, windows.length])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -61,13 +70,16 @@ export function RecommendPage() {
     setResult(null)
 
     try {
-      const response = await recommendExecutionWindows({
+      const submission = beginSubmission('recommendation.start', user?.id ?? '', {
         ...form,
         scan_hours: Number(form.scan_hours),
         min_window_hours: Number(form.min_window_hours),
         purpose: form.purpose?.trim() || null,
       })
+      const response = await startRecommendationSearch(submission.payload, submission.key)
+      completeSubmission('recommendation.start', user?.id ?? '', submission.key)
       setResult(response)
+      if (response.search) sessionStorage.setItem(savedSearchKey, response.search.search_id)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : '请求失败')
     } finally {
@@ -169,6 +181,7 @@ export function RecommendPage() {
               }
             />
           </label>
+          <RecommendationSearchFields value={form} onChange={setForm} />
         </div>
 
         <div className="form-actions">
@@ -195,6 +208,13 @@ export function RecommendPage() {
 
       {result ? (
         <div className="recommendation-result">
+          <RecommendationContinuation key={result.search?.search_id} result={result} onContinue={async payload => {
+            if (!result.search) return
+            const submission = beginSubmission(`recommendation.continue.${result.search.search_id}`, user?.id ?? '', payload)
+            const next = await continueRecommendationSearch(result.search.search_id, payload, submission.key)
+            completeSubmission(`recommendation.continue.${result.search.search_id}`, user?.id ?? '', submission.key)
+            setResult(next)
+          }} />
           <div className="summary-grid">
             <div>
               <span>候选窗口数</span>
@@ -216,7 +236,7 @@ export function RecommendPage() {
                 <span>第一推荐窗口</span>
                 <strong>{topWindow.overall_decision}</strong>
                 <p>
-                  {topWindow.start_time} 至 {topWindow.end_time}，连续{' '}
+                  {topWindow.location ?? result.request.location}：{topWindow.start_time} 至 {topWindow.end_time}，连续{' '}
                   {topWindow.duration_hours} 小时
                 </p>
               </div>
@@ -239,7 +259,7 @@ export function RecommendPage() {
                       <span className="rank-badge">#{window.rank}</span>
                       <div>
                         <strong>
-                          {window.start_time} 至 {window.end_time}
+                          {window.location ?? result.request.location}：{window.start_time} 至 {window.end_time}
                         </strong>
                         <p>
                           {window.duration_hours} 小时 / 风险分数 {window.risk_score}

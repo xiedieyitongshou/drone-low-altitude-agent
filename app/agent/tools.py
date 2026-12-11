@@ -223,13 +223,15 @@ def create_default_tool_registry() -> ToolRegistry:
         ToolSpec(
             name="recommend_flight_windows",
             description="Recommend available flight windows for a drone task.",
-            side_effect="compute_only",
+            side_effect="write",
             risk_level="high",
             input_schema_name="RecommendationRequest",
             output_schema_name="RecommendationResponse",
         ),
         _recommend_flight_windows,
     )
+    registry.register(ToolSpec(name="recommend_alternative_windows", description="Search one authorized batch of alternative locations.",
+        side_effect="write", risk_level="high"), _recommend_alternative_windows)
     registry.register(
         ToolSpec(
             name="compare_flight_locations",
@@ -360,8 +362,29 @@ def _evaluate_flight_risk(payload: dict[str, Any], context: ToolExecutionContext
 
 
 def _recommend_flight_windows(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
+    if payload.get("search_enabled"):
+        from app.schemas.recommendation import RecommendationSearchRequest
+        from app.services.recommendation_search import start_search
+        return _with_tool_db(context, lambda db: start_search(db=db, user_id=str(context.user_id),
+            payload=RecommendationSearchRequest.model_validate(payload), operation_key=_search_operation_key("primary"), auto_continue=False))
     request = RecommendationRequest.model_validate(payload)
     return build_recommendation_response(request)
+
+
+def _search_operation_key(stage: str) -> str:
+    from hashlib import sha256
+    from uuid import uuid4
+    from app.services.idempotency import current_agent_operation_id
+    return sha256(f"{current_agent_operation_id() or uuid4().hex}:{stage}".encode()).hexdigest()
+
+
+def _recommend_alternative_windows(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
+    from app.schemas.recommendation import RecommendationSearchContinue
+    from app.services.recommendation_search import continue_search
+    values = {key: payload[key] for key in ("search_revision", "expected_version", "allow_location_change", "candidate_locations") if key in payload}
+    return _with_tool_db(context, lambda db: continue_search(db=db, user_id=str(context.user_id), search_id=str(payload["search_id"]),
+        payload=RecommendationSearchContinue.model_validate(values), operation_key=_search_operation_key(f"alternative:{payload['search_id']}"),
+        task_id=payload.get("task_id")))
 
 
 def _compare_flight_locations(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
@@ -426,6 +449,7 @@ def _create_mission_task(payload: dict[str, Any], context: ToolExecutionContext)
             "end_time": payload.get("end_time"),
             "task_type": payload.get("task_type"),
             "candidate_locations": payload.get("candidate_locations") or [],
+            **{key: payload[key] for key in ("allow_location_change", "risk_policy") if key in payload},
             "profile_context": payload.get("profile_context") or {},
             "metadata": payload.get("metadata") or {},
         }
@@ -455,9 +479,11 @@ def _recommend_mission_task_windows(payload: dict[str, Any], context: ToolExecut
                 "expected_version": _task_operation_version(db, current_user, context, payload, "recommend_task"),
                 "scan_hours": payload.get("scan_hours") or 72,
                 "min_window_hours": payload.get("min_window_hours") or 2,
+                **{key: payload[key] for key in ("search_enabled", "allow_location_change", "candidate_locations", "risk_policy") if key in payload},
             }
         )
-        return recommend_mission_task_windows(db=db, current_user=current_user, task_id=task_id, payload=request)
+        return recommend_mission_task_windows(db=db, current_user=current_user, task_id=task_id, payload=request,
+            operation_key=_search_operation_key("primary"), auto_continue=False)
 
     return _with_tool_db(context, call)
 
@@ -473,9 +499,11 @@ def _select_mission_task_window(payload: dict[str, Any], context: ToolExecutionC
                 "expected_version": _task_operation_version(db, current_user, context, payload, "select_task_window"),
                 "rank": payload.get("rank") or payload.get("window_rank"),
                 "window": payload.get("window"),
+                **{key: payload[key] for key in ("search_id", "recommendation_id", "window_id") if key in payload},
             }
         )
-        return select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=request)
+        return select_mission_task_window(db=db, current_user=current_user, task_id=task_id, payload=request,
+            operation_key=_search_operation_key("select"))
 
     return _with_tool_db(context, call)
 

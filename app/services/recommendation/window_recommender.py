@@ -9,6 +9,7 @@ from app.schemas.recommendation import RecommendationResult, RecommendationStrat
 class RecommendationConfig:
     min_window_hours: int = 2
     max_recommendations: int = 5
+    suitable_only: bool = False
 
 
 def recommend_execution_windows(
@@ -56,7 +57,7 @@ def _generate_candidate_windows(
     current_segment: list[HourlyAssessment] = []
 
     for hour in sorted_hours:
-        if hour.decision == RiskDecision.PROHIBITED:
+        if hour.decision == RiskDecision.PROHIBITED or (config.suitable_only and hour.decision != RiskDecision.SUITABLE):
             _append_segment_candidate(candidates, current_segment, config)
             current_segment = []
             continue
