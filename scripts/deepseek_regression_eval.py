@@ -6,18 +6,25 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from hashlib import sha256
 from statistics import median
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SUITES = {
+    "regression": (["tests/test_deepseek_regression.py"], 5),
+    "recommendation": (["tests/test_deepseek_recommendation_live.py"], 6),
+    "all": (["tests/test_deepseek_regression.py", "tests/test_deepseek_recommendation_live.py"], 11),
+}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--env-file", type=Path, help="Optional local credentials file; never copied to reports.")
     parser.add_argument("--model", help="DeepSeek model to test, otherwise use LLM_MODEL.")
+    parser.add_argument("--suite", choices=SUITES, default="regression", help="Select the original or recommendation-focused live suite.")
     parser.add_argument("--report-dir", type=Path, default=ROOT / "data/eval-reports/deepseek")
     args = parser.parse_args()
     if args.env_file:
@@ -32,7 +39,8 @@ def main() -> int:
     run_id = uuid4().hex
     output = args.report_dir.resolve() / run_id
     output.mkdir(parents=True)
-    with TemporaryDirectory(prefix="drone-deepseek-") as isolation:
+    test_files, expected_cases = SUITES[args.suite]
+    with TemporaryDirectory(prefix="drone-deepseek-", dir=ROOT / "data") as isolation:
         isolated_root = Path(isolation).resolve()
         env = {
             **os.environ,
@@ -49,17 +57,23 @@ def main() -> int:
             "PYTHONUNBUFFERED": "1",
         }
         result = subprocess.run([
-            sys.executable, "-m", "pytest", "tests/test_deepseek_regression.py", "-q",
+            sys.executable, "-m", "pytest", *test_files, "-q",
             f"--junitxml={output / 'junit.xml'}",
         ], cwd=ROOT, env=env)
     reports = [json.loads(path.read_text(encoding="utf-8")) for path in output.glob("case-*.json")]
-    passed = result.returncode == 0 and len(reports) == 5 and all(
+    passed = result.returncode == 0 and len(reports) == expected_cases and all(
         row["passed"] and row.get("model_transport") == "deepseek" for row in reports
     )
     attempts = [attempt for row in reports for attempt in row.get("model_attempts", [])]
     latencies = [attempt["latency_ms"] for attempt in attempts]
     metadata = {
         "run_id": run_id, "model": model, "provider": "deepseek",
+        "suite": args.suite, "expected_cases": expected_cases,
+        "test_sources_sha256": {path: sha256((ROOT / path).read_bytes()).hexdigest()
+            for path in sorted(set(test_files + ["tests/test_deepseek_regression.py", "scripts/deepseek_regression_eval.py"]))},
+        "production_sources_sha256": {path: sha256((ROOT / path).read_bytes()).hexdigest() for path in (
+            "app/services/llm_task_parser.py", "app/services/task_orchestrator.py",
+            "app/services/recommendation_search.py", "app/services/recommendation_language.py", "app/agent/planner.py")},
         "base_url": env.get("LLM_BASE_URL") or "https://api.deepseek.com",
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "working_tree_changed": bool(subprocess.check_output(["git", "diff", "--name-only"], cwd=ROOT, text=True).strip()),
@@ -77,7 +91,7 @@ def main() -> int:
         "passed": passed,
     }
     (output / "summary.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"DeepSeek regression: {metadata['passed_cases']}/5; reports: {output}")
+    print(f"DeepSeek {args.suite}: {metadata['passed_cases']}/{expected_cases}; reports: {output}")
     return 0 if passed else 1
 
 

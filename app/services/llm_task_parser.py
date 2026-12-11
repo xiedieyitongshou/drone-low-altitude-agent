@@ -97,6 +97,15 @@ TASK_PARSER_RETRY_SYSTEM_PROMPT = (
     "\"comparison_mode\":\"default\",\"purpose\":\"string\",\"window_rank\":1,\"missing_fields\":[]}.\n"
     "For recommend, start_time and end_time are not required. For compare, infer afternoon as 13:00-18:00."
 )
+MISSION_WINDOW_INTENT_INSTRUCTION = (
+    "\nFor an existing mission task: asking to recommend, find or list execution windows means recommend_task. "
+    "It never means select_task_window. Only an explicit user choice of a window/rank means select_task_window. "
+    "For example, '给这个任务推荐窗口' means recommend_task; '选择第一个窗口' means select_task_window. "
+    "Candidate locations are not selected windows. Preserve the existing task_id from context. "
+    "For recommend, preserve explicitly stated start_time and end_time; optional does not mean discard them.\n"
+)
+TASK_PARSER_SYSTEM_PROMPT += MISSION_WINDOW_INTENT_INSTRUCTION
+TASK_PARSER_RETRY_SYSTEM_PROMPT += MISSION_WINDOW_INTENT_INSTRUCTION
 KNOWLEDGE_PARSER_INSTRUCTION = (
     "\nknowledge means asking for policy, SOP, FAQ, or risk guidance. "
     "For knowledge, extract city, as_of (YYYY-MM-DD), and task_type only when supported by the current query. "
@@ -444,6 +453,8 @@ def build_parsed_task_request_from_llm_payload(
             "purpose": payload.purpose or query,
             "scan_hours": int(scan_hours),
             "min_window_hours": int(min_window_hours),
+            "start_time": payload.start_time,
+            "end_time": payload.end_time,
         }
         target_endpoint = "/cruise/recommend"
         if missing_fields:

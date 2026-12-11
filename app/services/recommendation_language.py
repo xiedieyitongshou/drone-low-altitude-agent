@@ -15,7 +15,7 @@ def search_options(query: str, *, followup=False):
     tail = query[marker.end():] if marker else query if followup else ""
     if tail:
         tail = re.split(r"[，,。；;]\s*(?:只要|只接受|仅适飞|不要慎飞|时间|至少|连续|地点不能)", tail)[0]
-        tail = re.sub(r"^(?:可以|允许|同意|好的|行)[，,\s]*", "", tail)
+        tail = re.sub(r"^(?:可以|允许|同意|好的|行)(?:(?:更换|换)(?:个)?(?:地点|地方))?[，,。\s]*", "", tail)
         locations = _detect_locations(tail)
         if locations:
             values["candidate_locations"] = list(dict.fromkeys(locations))

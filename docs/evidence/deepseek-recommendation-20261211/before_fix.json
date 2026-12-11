@@ -1,0 +1,1473 @@
+{
+  "phase": "before_fix",
+  "local_raw_directory": "data/eval-reports/deepseek-recommendation-20261211-before-fix/d7a77773bbfd40d0a30ff00dbf019ba8",
+  "metadata": {
+    "run_id": "d7a77773bbfd40d0a30ff00dbf019ba8",
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "suite": "recommendation",
+    "expected_cases": 6,
+    "test_sources_sha256": {
+      "scripts/deepseek_regression_eval.py": "b4f8a5a403e990faac71bd770af0a782d6ad18779b00e9efc7e558cc8848a3b4",
+      "tests/test_deepseek_recommendation_live.py": "29ecd2ee048074840618533fa8a8dca706820afcb911fc718945e1b283782044",
+      "tests/test_deepseek_regression.py": "ad8080063bf629b5ecc0d3ffffa68cfb053832d0d69d308d5a804c23a20395ab"
+    },
+    "base_url": "https://api.deepseek.com",
+    "source_commit": "5eeab4d9f211c28b12b5088b11b150f5f59305a5",
+    "working_tree_changed": true,
+    "weather": "fixed local provider responses",
+    "database": "disposable SQLite",
+    "model_scope": "task parser only; explanation and relevance-review LLM calls disabled",
+    "total_cases": 6,
+    "passed_cases": 1,
+    "real_model_responses": 11,
+    "model_request_attempts": 11,
+    "model_attempt_latency_ms": {
+      "count": 11,
+      "includes_failed_attempts": true,
+      "min": 1519.395,
+      "median": 2643.383,
+      "max": 6639.576
+    },
+    "passed": false
+  },
+  "pytest_seconds": 37.464,
+  "raw_files_sha256": {
+    "case-test_deepseek_alternatives_exhausted.json": "6db24e9566d7a04dc7522bb9f8717677f2afffea5b916f057178fdc9925486ca",
+    "case-test_deepseek_no_window_clarification.json": "452bb8e1672acd3a9080d1bc7107245a9a3c0c394e8fd8d88c1a1f77e4b84cb0",
+    "case-test_deepseek_no_window_decline.json": "3bd20f235929f0ab40670225912cb02667ead44a60662c03017a189e93db1caf",
+    "case-test_deepseek_one_alternative_batch.json": "aaa35a20a7064f797d83eeaedc30d3794122254936747694d4ef37f157f47f5a",
+    "case-test_deepseek_task_no_window_select_and_preflight[legacy].json": "e68cb3e8630142debfe62b57e9cdafe7659400181c8fda28f78c3394e04929c7",
+    "case-test_deepseek_task_no_window_select_and_preflight[loop].json": "e7298362bfa8c6b3285bf21b0562a3f79025dfcbe428a92b1673c78ee9cf02ad",
+    "junit.xml": "9b92db3ad6be6979bf8d3ccba5b911e5982084e2785745747b4274c864ceae58",
+    "summary.json": "7f60c552b0d0df6e5c2ba45a9f1a667e73cabe17522b43c816cad6bea7511a4e"
+  },
+  "cases": [
+    {
+      "case_id": "test_deepseek_alternatives_exhausted",
+      "passed": false,
+      "runtime_mode": "loop",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": false
+        }
+      ],
+      "real_model_responses": 1,
+      "model_calls": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 1519.395,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"confidence\":0.95}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 1519.395,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100",
+        "广州": "100",
+        "佛山": "100"
+      },
+      "hourly_weather_calls": {},
+      "turns": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检窗口，至少连续2小时，没窗口可以去广州和佛山",
+          "success": false,
+          "intent": "recommend",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "location": "深圳",
+            "date": "2026-12-12",
+            "task_type": "inspection",
+            "purpose": "推荐深圳2026年12月12日14:00到18:00的巡检"
+          },
+          "message": "解析结果需要核对：开始时间、结束时间。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "8174d846-32a0-44a6-8a3a-6417b19ee201",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_deepseek_no_window_clarification",
+      "passed": false,
+      "runtime_mode": "loop",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "primary_request_used_real_model",
+          "passed": true
+        },
+        {
+          "name": "clarifies_after_successful_empty_result",
+          "passed": true
+        },
+        {
+          "name": "only_primary_location_queried_before_permission",
+          "passed": false
+        }
+      ],
+      "real_model_responses": 1,
+      "model_calls": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2526.328,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.95}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2526.328,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100",
+        "佛山": "100"
+      },
+      "hourly_weather_calls": {},
+      "turns": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检窗口，至少连续2小时，只要适飞",
+          "success": false,
+          "intent": "recommend",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "location": "深圳",
+            "date": "2026-12-12",
+            "task_type": "inspection",
+            "purpose": "推荐深圳2026年12月12日14:00到18:00的巡检"
+          },
+          "message": "解析结果需要核对：开始时间、结束时间。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "def16edb-563d-4c25-9a4e-472149a94075",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_deepseek_no_window_decline",
+      "passed": false,
+      "runtime_mode": "loop",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "real_model_then_permission_question",
+          "passed": true
+        },
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": false
+        }
+      ],
+      "real_model_responses": 2,
+      "model_calls": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2670.502,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.98}",
+          "format_fault_injected": false
+        },
+        {
+          "query": "不能换地点",
+          "latency_ms": 5719.582,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"purpose\":\"推荐深圳2026年12月12日14:00到18:00的巡检\",\"missing_fields\":[],\"confidence\":0.9}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2670.502,
+          "response_received": true,
+          "format_fault": null
+        },
+        {
+          "query": "不能换地点",
+          "latency_ms": 5719.582,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100"
+      },
+      "hourly_weather_calls": {},
+      "turns": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检窗口，至少连续2小时",
+          "success": false,
+          "intent": "recommend",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "location": "深圳",
+            "date": "2026-12-12",
+            "task_type": "inspection",
+            "purpose": "推荐深圳2026年12月12日14:00到18:00的巡检"
+          },
+          "message": "解析结果需要核对：开始时间、结束时间。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "22523c03-0235-4720-ab29-48a340fcf431",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        },
+        {
+          "query": "不能换地点",
+          "success": false,
+          "intent": "recommend",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "date": "2026-12-12",
+            "task_type": "inspection",
+            "purpose": "不能换地点"
+          },
+          "message": "解析结果需要核对：开始时间、结束时间。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "a6c23afd-8b37-4d38-a025-293a5788cca8",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_deepseek_one_alternative_batch",
+      "passed": false,
+      "runtime_mode": "loop",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": false
+        }
+      ],
+      "real_model_responses": 1,
+      "model_calls": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2643.383,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.95}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检",
+          "latency_ms": 2643.383,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100",
+        "佛山": "100"
+      },
+      "hourly_weather_calls": {},
+      "turns": [
+        {
+          "query": "推荐深圳2026年12月12日14:00到18:00的巡检窗口，至少连续2小时，没窗口可以去广州和佛山，只要适飞",
+          "success": false,
+          "intent": "recommend",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "location": "深圳",
+            "date": "2026-12-12",
+            "task_type": "inspection",
+            "purpose": "推荐深圳2026年12月12日14:00到18:00的巡检"
+          },
+          "message": "解析结果需要核对：开始时间、结束时间。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "7d8003a5-cbe8-4d0c-ae4d-c02efde84dd2",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_deepseek_task_no_window_select_and_preflight[legacy]",
+      "passed": true,
+      "runtime_mode": "legacy",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": true
+        },
+        {
+          "name": "real_model_parser_used",
+          "passed": true
+        },
+        {
+          "name": "model_called_for_this_turn",
+          "passed": true
+        },
+        {
+          "name": "expected_tool_called",
+          "passed": true
+        },
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "task_empty_result_asks_permission",
+          "passed": true
+        },
+        {
+          "name": "task_recommendation_used_real_model",
+          "passed": true
+        },
+        {
+          "name": "no_unauthorized_candidate_read",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": true
+        },
+        {
+          "name": "task_has_one_alternative_batch",
+          "passed": true
+        },
+        {
+          "name": "has_alternative_windows",
+          "passed": true
+        },
+        {
+          "name": "window_belongs_to_authorized_location",
+          "passed": true
+        },
+        {
+          "name": "date_and_time_constraints_preserved",
+          "passed": true
+        },
+        {
+          "name": "minimum_duration_preserved",
+          "passed": true
+        },
+        {
+          "name": "window_is_suitable",
+          "passed": true
+        },
+        {
+          "name": "server_window_identity_present",
+          "passed": true
+        },
+        {
+          "name": "recommendation_does_not_apply_location_or_window",
+          "passed": true
+        },
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": true
+        },
+        {
+          "name": "real_model_parser_used",
+          "passed": true
+        },
+        {
+          "name": "model_called_for_this_turn",
+          "passed": true
+        },
+        {
+          "name": "expected_tool_called",
+          "passed": true
+        },
+        {
+          "name": "location_and_window_applied_together",
+          "passed": true
+        },
+        {
+          "name": "task_version_advanced",
+          "passed": true
+        },
+        {
+          "name": "rank_resolved_to_server_window_id",
+          "passed": true
+        },
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": true
+        },
+        {
+          "name": "real_model_parser_used",
+          "passed": true
+        },
+        {
+          "name": "model_called_for_this_turn",
+          "passed": true
+        },
+        {
+          "name": "expected_tool_called",
+          "passed": true
+        },
+        {
+          "name": "preflight_uses_chosen_location",
+          "passed": true
+        },
+        {
+          "name": "preflight_uses_chosen_window",
+          "passed": true
+        },
+        {
+          "name": "weather_count_confirms_no_primary_rerun",
+          "passed": true
+        },
+        {
+          "name": "final_task_state_consistent",
+          "passed": true
+        }
+      ],
+      "real_model_responses": 4,
+      "model_calls": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+          "latency_ms": 1795.729,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"create_task\",\"location\":\"深圳\",\"city\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.98}",
+          "format_fault_injected": false
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "latency_ms": 3070.081,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"recommend_task\",\"task_id\":\"fb65b7ac06804ffd90fb602b2696631f\",\"task_title\":\"深圳inspection任务\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.95}",
+          "format_fault_injected": false
+        },
+        {
+          "query": "选择第一个窗口",
+          "latency_ms": 2896.655,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"select_task_window\",\"task_id\":\"fb65b7ac06804ffd90fb602b2696631f\",\"task_title\":\"深圳inspection任务\",\"location\":\"广州\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"cruise\",\"window_rank\":1,\"missing_fields\":[],\"confidence\":0.98}",
+          "format_fault_injected": false
+        },
+        {
+          "query": "执行前复核这个任务",
+          "latency_ms": 2201.387,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"preflight_check_task\",\"task_id\":\"fb65b7ac06804ffd90fb602b2696631f\",\"task_title\":\"深圳inspection任务\",\"location\":\"深圳\",\"task_type\":\"cruise\",\"missing_fields\":[],\"confidence\":0.98}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+          "latency_ms": 1795.729,
+          "response_received": true,
+          "format_fault": null
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "latency_ms": 3070.081,
+          "response_received": true,
+          "format_fault": null
+        },
+        {
+          "query": "选择第一个窗口",
+          "latency_ms": 2896.655,
+          "response_received": true,
+          "format_fault": null
+        },
+        {
+          "query": "执行前复核这个任务",
+          "latency_ms": 2201.387,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100",
+        "佛山": "100"
+      },
+      "hourly_weather_calls": {
+        "深圳": 1,
+        "广州": 2,
+        "佛山": 1
+      },
+      "turns": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务，候选地点有广州和佛山",
+          "success": true,
+          "intent": "create_task",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_title": "深圳inspection任务",
+            "location": "深圳",
+            "date": "2026-12-12",
+            "start_time": "14:00",
+            "end_time": "18:00",
+            "task_type": "inspection",
+            "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+            "candidate_locations": [
+              "广州",
+              "佛山"
+            ],
+            "current_task_version": 1,
+            "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "current_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "current_task_title": "深圳inspection任务"
+          },
+          "message": "已创建任务单。",
+          "runtime_status": null,
+          "plan_actions": null,
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "create_mission_task",
+              "input": {
+                "location": "深圳",
+                "start_time": "14:00",
+                "task_title": "深圳inspection任务",
+                "task_type": "inspection",
+                "candidate_locations": [
+                  "广州",
+                  "佛山"
+                ],
+                "date": "2026-12-12",
+                "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+                "end_time": "18:00"
+              }
+            }
+          ],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {
+            "id": "fb65b7ac06804ffd90fb602b2696631f",
+            "location": "深圳",
+            "status": "draft",
+            "version": 1,
+            "selected_window": null
+          },
+          "windows": [],
+          "trace": {
+            "trace_id": "1b0d15f3-31d1-48a1-ab3f-b8ffc325630c",
+            "event_count": 9,
+            "task_ids": [
+              "fb65b7ac06804ffd90fb602b2696631f"
+            ],
+            "outcome": "success"
+          }
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "success": false,
+          "intent": "recommend_task",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "task_title": "深圳inspection任务",
+            "purpose": "给这个任务推荐窗口",
+            "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+            "search_revision": 1,
+            "expected_version": 2,
+            "current_task_version": 2,
+            "last_recommendation_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "last_recommended_windows": [],
+            "current_task_id": "fb65b7ac06804ffd90fb602b2696631f"
+          },
+          "message": "本次评估范围内的小时均被风险规则阻断。 原地点没有满足条件的窗口。是否允许换地点？如允许，请提供最多 3 个候选地点。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": null,
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "recommend_mission_task_windows",
+              "input": {
+                "purpose": "给这个任务推荐窗口",
+                "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "task_title": "深圳inspection任务",
+                "search_enabled": true
+              }
+            }
+          ],
+          "weather_calls": [
+            {
+              "operation": "lookup",
+              "location": "深圳"
+            },
+            {
+              "operation": "hourly",
+              "location": "深圳"
+            }
+          ],
+          "persisted_pending_task": null,
+          "business": {
+            "search": {
+              "schema_version": 1,
+              "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+              "search_revision": 1,
+              "original_location": "深圳",
+              "allow_location_change": null,
+              "candidate_locations": [
+                "广州",
+                "佛山"
+              ],
+              "flow_status": "awaiting_permission",
+              "outcome": "needs_clarification",
+              "alternative_search_count": 0,
+              "expires_at": "2026-12-11T07:44:48.683352+00:00",
+              "constraints_fingerprint": "acd131c94d8bcc02182e6253dcaca1c5e03e287a47a981a96101293ce62d6c8f",
+              "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+              "range_start": "2026-12-12T14:00:00+08:00",
+              "range_end": "2026-12-12T18:00:00+08:00"
+            },
+            "request": {
+              "location": "深圳",
+              "date": "2026-12-12",
+              "task_type": "inspection",
+              "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+              "scan_hours": 72,
+              "min_window_hours": 2,
+              "start_time": "14:00",
+              "end_time": "18:00",
+              "risk_policy": "non_prohibited",
+              "range_start": "2026-12-12T14:00:00+08:00",
+              "range_end": "2026-12-12T18:00:00+08:00",
+              "recommendation_id": "ba98d4372c974d238cac9ea402d40f49",
+              "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+              "task_version": 2
+            }
+          },
+          "windows": [],
+          "trace": {
+            "trace_id": "2564f86a-d0b3-4372-aebe-5d9c8aca9e0e",
+            "event_count": 10,
+            "task_ids": [
+              "fb65b7ac06804ffd90fb602b2696631f"
+            ],
+            "outcome": "clarification"
+          }
+        },
+        {
+          "query": "可以，试试广州和佛山，时间不变",
+          "success": true,
+          "intent": "recommend_task",
+          "parser_source": "rule",
+          "model_attempt_count": 0,
+          "parsed": {
+            "location": "深圳",
+            "task_type": "cruise",
+            "pending_task": {
+              "intent": "recommend_task",
+              "parsed": {
+                "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "task_title": "深圳inspection任务",
+                "purpose": "给这个任务推荐窗口",
+                "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+                "search_revision": 1,
+                "expected_version": 2,
+                "current_task_version": 2,
+                "last_recommendation_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "last_recommended_windows": [],
+                "current_task_id": "fb65b7ac06804ffd90fb602b2696631f"
+              },
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "query": "给这个任务推荐窗口"
+            },
+            "intent": "recommend_task",
+            "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "task_title": "深圳inspection任务",
+            "purpose": "给这个任务推荐窗口",
+            "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+            "search_revision": 3,
+            "expected_version": 4,
+            "last_recommendation_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "current_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "allow_location_change": true,
+            "candidate_locations": [
+              "广州",
+              "佛山"
+            ],
+            "current_task_version": 4,
+            "last_recommended_windows": [
+              {
+                "window_id": "2d759c46951c4cc9a66a56e643054bb1",
+                "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+                "location": "广州",
+                "location_id": "广州",
+                "source_stage": "alternative",
+                "rank": 1,
+                "start_time": "2026-12-12T14:00:00",
+                "end_time": "2026-12-12T18:00:00",
+                "duration_hours": 4,
+                "overall_decision": "适飞",
+                "risk_score": 0,
+                "reasons": [
+                  "窗口内小时结果均为适飞"
+                ],
+                "hourly_assessment": [
+                  {
+                    "fx_time": "2026-12-12T14:00:00",
+                    "decision": "适飞",
+                    "risk_factors": [],
+                    "rule_hits": [],
+                    "weather": {
+                      "fx_time": "2026-12-12T14:00:00",
+                      "temp": "20",
+                      "text": "晴",
+                      "wind_scale": "1-2",
+                      "wind_speed": "5",
+                      "humidity": "50",
+                      "precip": "0",
+                      "pop": "0",
+                      "pressure": null,
+                      "cloud": null
+                    }
+                  },
+                  {
+                    "fx_time": "2026-12-12T15:00:00",
+                    "decision": "适飞",
+                    "risk_factors": [],
+                    "rule_hits": [],
+                    "weather": {
+                      "fx_time": "2026-12-12T15:00:00",
+                      "temp": "20",
+                      "text": "晴",
+                      "wind_scale": "1-2",
+                      "wind_speed": "5",
+                      "humidity": "50",
+                      "precip": "0",
+                      "pop": "0",
+                      "pressure": null,
+                      "cloud": null
+                    }
+                  },
+                  {
+                    "fx_time": "2026-12-12T16:00:00",
+                    "decision": "适飞",
+                    "risk_factors": [],
+                    "rule_hits": [],
+                    "weather": {
+                      "fx_time": "2026-12-12T16:00:00",
+                      "temp": "20",
+                      "text": "晴",
+                      "wind_scale": "1-2",
+                      "wind_speed": "5",
+                      "humidity": "50",
+                      "precip": "0",
+                      "pop": "0",
+                      "pressure": null,
+                      "cloud": null
+                    }
+                  },
+                  {
+                    "fx_time": "2026-12-12T17:00:00",
+                    "decision": "适飞",
+                    "risk_factors": [],
+                    "rule_hits": [],
+                    "weather": {
+                      "fx_time": "2026-12-12T17:00:00",
+                      "temp": "20",
+                      "text": "晴",
+                      "wind_scale": "1-2",
+                      "wind_speed": "5",
+                      "humidity": "50",
+                      "precip": "0",
+                      "pop": "0",
+                      "pressure": null,
+                      "cloud": null
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "message": "已找到备选地点满足条件的窗口。",
+          "runtime_status": "completed",
+          "plan_actions": null,
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "recommend_alternative_windows",
+              "input": {
+                "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+                "search_revision": 1,
+                "expected_version": 2,
+                "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "allow_location_change": true,
+                "candidate_locations": [
+                  "广州",
+                  "佛山"
+                ]
+              }
+            }
+          ],
+          "weather_calls": [
+            {
+              "operation": "lookup",
+              "location": "广州"
+            },
+            {
+              "operation": "hourly",
+              "location": "广州"
+            },
+            {
+              "operation": "lookup",
+              "location": "佛山"
+            },
+            {
+              "operation": "hourly",
+              "location": "佛山"
+            }
+          ],
+          "persisted_pending_task": null,
+          "business": {
+            "search": {
+              "schema_version": 1,
+              "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+              "search_revision": 3,
+              "original_location": "深圳",
+              "allow_location_change": true,
+              "candidate_locations": [
+                "广州",
+                "佛山"
+              ],
+              "flow_status": "finished",
+              "outcome": "found_alternative",
+              "alternative_search_count": 1,
+              "expires_at": "2026-12-11T07:44:48.683352+00:00",
+              "constraints_fingerprint": "acd131c94d8bcc02182e6253dcaca1c5e03e287a47a981a96101293ce62d6c8f",
+              "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+              "range_start": "2026-12-12T14:00:00+08:00",
+              "range_end": "2026-12-12T18:00:00+08:00"
+            },
+            "request": {
+              "location": "深圳",
+              "date": "2026-12-12",
+              "task_type": "inspection",
+              "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+              "scan_hours": 72,
+              "min_window_hours": 2,
+              "start_time": "14:00",
+              "end_time": "18:00",
+              "risk_policy": "non_prohibited",
+              "range_start": "2026-12-12T14:00:00+08:00",
+              "range_end": "2026-12-12T18:00:00+08:00",
+              "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+              "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+              "task_version": 4
+            }
+          },
+          "windows": [
+            {
+              "window_id": "2d759c46951c4cc9a66a56e643054bb1",
+              "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+              "location": "广州",
+              "location_id": "广州",
+              "source_stage": "alternative",
+              "rank": 1,
+              "start_time": "2026-12-12T14:00:00",
+              "end_time": "2026-12-12T18:00:00",
+              "duration_hours": 4,
+              "overall_decision": "适飞",
+              "risk_score": 0,
+              "reasons": [
+                "窗口内小时结果均为适飞"
+              ],
+              "hourly_assessment": [
+                {
+                  "fx_time": "2026-12-12T14:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T14:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T15:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T15:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T16:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T16:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T17:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T17:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                }
+              ]
+            }
+          ],
+          "trace": {
+            "trace_id": "48c69039-364b-492a-8739-21bde3a92087",
+            "event_count": 9,
+            "task_ids": [
+              "fb65b7ac06804ffd90fb602b2696631f"
+            ],
+            "outcome": "success"
+          }
+        },
+        {
+          "query": "选择第一个窗口",
+          "success": true,
+          "intent": "select_task_window",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "task_title": "深圳inspection任务",
+            "window_rank": 1,
+            "purpose": "选择第一个窗口",
+            "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+            "window_id": "2d759c46951c4cc9a66a56e643054bb1",
+            "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+            "current_task_version": 5,
+            "current_task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "current_task_title": "深圳inspection任务",
+            "selected_window_rank": 1
+          },
+          "message": "已选择任务单执行窗口。",
+          "runtime_status": null,
+          "plan_actions": null,
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "select_mission_task_window",
+              "input": {
+                "window_rank": 1,
+                "window_id": "2d759c46951c4cc9a66a56e643054bb1",
+                "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+                "task_title": "深圳inspection任务",
+                "search_id": "211d0ce30db54485922ae54a2f36ee1a",
+                "purpose": "选择第一个窗口"
+              }
+            }
+          ],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {
+            "id": "fb65b7ac06804ffd90fb602b2696631f",
+            "location": "广州",
+            "status": "scheduled",
+            "version": 5,
+            "selected_window": {
+              "window_id": "2d759c46951c4cc9a66a56e643054bb1",
+              "recommendation_id": "6022d3dc6c5441f29a565ef70f1ee141",
+              "location": "广州",
+              "location_id": "广州",
+              "source_stage": "alternative",
+              "rank": 1,
+              "start_time": "2026-12-12T14:00:00",
+              "end_time": "2026-12-12T18:00:00",
+              "duration_hours": 4,
+              "overall_decision": "适飞",
+              "risk_score": 0,
+              "reasons": [
+                "窗口内小时结果均为适飞"
+              ],
+              "hourly_assessment": [
+                {
+                  "fx_time": "2026-12-12T14:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T14:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T15:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T15:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T16:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T16:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                },
+                {
+                  "fx_time": "2026-12-12T17:00:00",
+                  "decision": "适飞",
+                  "risk_factors": [],
+                  "rule_hits": [],
+                  "weather": {
+                    "fx_time": "2026-12-12T17:00:00",
+                    "temp": "20",
+                    "text": "晴",
+                    "wind_scale": "1-2",
+                    "wind_speed": "5",
+                    "humidity": "50",
+                    "precip": "0",
+                    "pop": "0",
+                    "pressure": null,
+                    "cloud": null
+                  }
+                }
+              ]
+            }
+          },
+          "windows": [],
+          "trace": {
+            "trace_id": "8ea48b43-c78e-42a3-917f-d8d257d7bc79",
+            "event_count": 9,
+            "task_ids": [
+              "fb65b7ac06804ffd90fb602b2696631f"
+            ],
+            "outcome": "success"
+          }
+        },
+        {
+          "query": "执行前复核这个任务",
+          "success": true,
+          "intent": "preflight_check_task",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+            "task_title": "深圳inspection任务",
+            "purpose": "执行前复核这个任务",
+            "current_task_version": 6,
+            "current_task_id": "fb65b7ac06804ffd90fb602b2696631f"
+          },
+          "message": "已完成任务单执行前复核。",
+          "runtime_status": null,
+          "plan_actions": null,
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "preflight_check_mission_task",
+              "input": {
+                "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+                "purpose": "执行前复核这个任务",
+                "task_title": "深圳inspection任务"
+              }
+            }
+          ],
+          "weather_calls": [
+            {
+              "operation": "lookup",
+              "location": "广州"
+            },
+            {
+              "operation": "hourly",
+              "location": "广州"
+            }
+          ],
+          "persisted_pending_task": null,
+          "business": {
+            "request": {
+              "location": "广州",
+              "date": "2026-12-12",
+              "start_time": "14:00",
+              "end_time": "18:00",
+              "task_type": "inspection",
+              "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+              "spans_next_day": false,
+              "start_datetime": "2026-12-12T14:00:00",
+              "end_datetime": "2026-12-12T18:00:00",
+              "request_id": "fbdcb14d624149bf989e50c175837bfe",
+              "task_id": "fb65b7ac06804ffd90fb602b2696631f",
+              "input_task_version": 5,
+              "trace_id": "fb6807b7-8af5-495e-8f3b-da8d96e42864",
+              "request_type": "preflight_check",
+              "task_version": 6
+            }
+          },
+          "windows": [],
+          "trace": {
+            "trace_id": "fb6807b7-8af5-495e-8f3b-da8d96e42864",
+            "event_count": 11,
+            "task_ids": [
+              "fb65b7ac06804ffd90fb602b2696631f"
+            ],
+            "outcome": "success"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_deepseek_task_no_window_select_and_preflight[loop]",
+      "passed": false,
+      "runtime_mode": "loop",
+      "model_transport": "deepseek",
+      "checks": [
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "request_succeeded",
+          "passed": true
+        },
+        {
+          "name": "real_model_parser_used",
+          "passed": true
+        },
+        {
+          "name": "model_called_for_this_turn",
+          "passed": true
+        },
+        {
+          "name": "expected_tool_succeeded",
+          "passed": true
+        },
+        {
+          "name": "received_nonempty_real_model_response",
+          "passed": true
+        },
+        {
+          "name": "task_empty_result_asks_permission",
+          "passed": true
+        },
+        {
+          "name": "task_recommendation_used_real_model",
+          "passed": true
+        },
+        {
+          "name": "no_unauthorized_candidate_read",
+          "passed": false
+        }
+      ],
+      "real_model_responses": 2,
+      "model_calls": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+          "latency_ms": 1989.497,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"create_task\",\"task_title\":\"深圳巡检任务\",\"location\":\"深圳\",\"city\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.98}",
+          "format_fault_injected": false
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "latency_ms": 6639.576,
+          "response_received": true,
+          "format_fault": null,
+          "response": "{\"intent\":\"select_task_window\",\"task_id\":\"dfde626e685e4d8683959eeab4b71f6f\",\"task_title\":\"深圳巡检任务\",\"location\":\"深圳\",\"date\":\"2026-12-12\",\"start_time\":\"14:00\",\"end_time\":\"18:00\",\"task_type\":\"inspection\",\"missing_fields\":[],\"confidence\":0.97}",
+          "format_fault_injected": false
+        }
+      ],
+      "model_attempts": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+          "latency_ms": 1989.497,
+          "response_received": true,
+          "format_fault": null
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "latency_ms": 6639.576,
+          "response_received": true,
+          "format_fault": null
+        }
+      ],
+      "weather_wind_by_location": {
+        "深圳": "100",
+        "佛山": "100"
+      },
+      "hourly_weather_calls": {},
+      "turns": [
+        {
+          "query": "创建一个深圳2026年12月12日14:00到18:00的巡检任务，候选地点有广州和佛山",
+          "success": true,
+          "intent": "create_task",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_type": "inspection",
+            "task_title": "深圳巡检任务",
+            "location": "深圳",
+            "date": "2026-12-12",
+            "start_time": "14:00",
+            "end_time": "18:00",
+            "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+            "candidate_locations": [
+              "广州",
+              "佛山"
+            ],
+            "current_task_version": 1,
+            "task_id": "dfde626e685e4d8683959eeab4b71f6f",
+            "current_task_id": "dfde626e685e4d8683959eeab4b71f6f",
+            "current_task_title": "深圳巡检任务"
+          },
+          "message": "Agent Runtime 已完成工具调用：create_mission_task。",
+          "runtime_status": "completed",
+          "plan_actions": [
+            "call_tool",
+            "respond_directly"
+          ],
+          "fallback_code": null,
+          "tool_inputs": [
+            {
+              "tool": "create_mission_task",
+              "input": {
+                "location": "深圳",
+                "start_time": "14:00",
+                "task_title": "深圳巡检任务",
+                "task_type": "inspection",
+                "candidate_locations": [
+                  "广州",
+                  "佛山"
+                ],
+                "date": "2026-12-12",
+                "purpose": "创建一个深圳2026年12月12日14:00到18:00的巡检任务",
+                "end_time": "18:00"
+              }
+            }
+          ],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {
+            "id": "dfde626e685e4d8683959eeab4b71f6f",
+            "location": "深圳",
+            "status": "draft",
+            "version": 1,
+            "selected_window": null
+          },
+          "windows": [],
+          "trace": {
+            "trace_id": "4aeaf523-1654-4083-b87d-dea3a89c9f3b",
+            "event_count": 22,
+            "task_ids": [
+              "dfde626e685e4d8683959eeab4b71f6f"
+            ],
+            "outcome": "success"
+          }
+        },
+        {
+          "query": "给这个任务推荐窗口",
+          "success": false,
+          "intent": "unknown",
+          "parser_source": "llm",
+          "model_attempt_count": 1,
+          "parsed": {
+            "task_id": "dfde626e685e4d8683959eeab4b71f6f",
+            "purpose": "给这个任务推荐窗口"
+          },
+          "message": "解析结果需要核对：操作。请重新明确这些条件。",
+          "runtime_status": "needs_clarification",
+          "plan_actions": [
+            "ask_clarification"
+          ],
+          "fallback_code": "SEMANTIC_VALIDATION_REQUIRED",
+          "tool_inputs": [],
+          "weather_calls": [],
+          "persisted_pending_task": null,
+          "business": {},
+          "windows": [],
+          "trace": {
+            "trace_id": "33357fae-7b9d-44f9-bc49-4832f26bc3d3",
+            "event_count": 13,
+            "task_ids": [],
+            "outcome": "clarification"
+          }
+        }
+      ]
+    }
+  ]
+}

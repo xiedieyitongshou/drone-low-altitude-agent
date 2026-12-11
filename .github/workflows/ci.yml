@@ -292,7 +292,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Run isolated real DeepSeek regression
-        run: python scripts/deepseek_regression_eval.py --report-dir data/eval-reports/deepseek
+        run: python scripts/deepseek_regression_eval.py --suite all --report-dir data/eval-reports/deepseek
 
       - name: Upload DeepSeek evidence
         if: always()

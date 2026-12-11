@@ -9,6 +9,18 @@ from test_task_creation_idempotency import operation_factory, operation_client, 
 from test_recommendation_search import result
 
 
+@pytest.mark.parametrize("text", ["可以换地点", "允许更换地点", "同意换个地方", "可以", "好的。"])
+def test_permission_reply_is_not_a_candidate_location(text):
+    from app.services.recommendation_language import search_options
+    assert search_options(text, followup=True) == {"allow_location_change": True}
+
+
+def test_permission_prefix_preserves_actual_candidate_locations():
+    from app.services.recommendation_language import search_options
+    assert search_options("可以换地点，广州和佛山", followup=True) == {
+        "allow_location_change": True, "candidate_locations": ["广州", "佛山"]}
+
+
 @pytest.mark.parametrize("mode", ["loop", "legacy"])
 def test_agent_observes_empty_result_and_resumes_only_alternatives(operation_factory, monkeypatch, mode):
     monkeypatch.setenv("AGENT_RUNTIME_MODE", mode)

@@ -222,6 +222,7 @@ docker-compose.yml      本地 Docker Compose 联调入口
 | 系统架构与 Agent Runtime | [docs/架构设计说明.md](docs/架构设计说明.md) |
 | 天气数据检查、报错与重试 | [docs/天气数据有效性检查说明.md](docs/天气数据有效性检查说明.md) |
 | 无窗口时一次备选搜索与任务选窗 | [docs/窗口推荐一次备选地点搜索-功能与验证.md](docs/窗口推荐一次备选地点搜索-功能与验证.md) |
+| 无窗口追问、一次备选和任务选窗的真实 DeepSeek 实测 | [docs/evidence/deepseek-recommendation-20261211/README.md](docs/evidence/deepseek-recommendation-20261211/README.md) |
 | 当前 RAG 链路与 11 月 20 日验收 | [docs/RAG检索与无答案处理说明.md](docs/RAG检索与无答案处理说明.md) |
 | RAG 指标与报告维护 | [docs/RAG Eval 测试指标设计.md](docs/RAG%20Eval%20测试指标设计.md) |
 | 本地开发、测试与 Eval | [docs/本地开发与测试说明.md](docs/本地开发与测试说明.md) |

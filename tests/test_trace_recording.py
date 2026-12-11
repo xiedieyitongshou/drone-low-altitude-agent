@@ -1,7 +1,7 @@
 """Fixed execution paths checked only for truthful, discoverable Trace records."""
 
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 import pytest
@@ -117,7 +117,17 @@ def test_direct_task_entries_and_failures_expose_queryable_traces(traced_agent):
     assert client.get(f"/agent/traces/{created.headers['X-Trace-Id']}", headers=stranger).status_code == 404
 
 
-def test_dependency_attempts_and_actual_occurrence_survive_batch_save(traced_agent):
+def test_dependency_attempts_and_actual_occurrence_survive_batch_save(traced_agent, monkeypatch):
+    occurred_at = datetime(2020, 1, 2, 3, 4, 5, 123456, tzinfo=timezone.utc)
+
+    class EventClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return occurred_at.astimezone(tz) if tz else occurred_at.replace(tzinfo=None)
+
+    # Verify the captured instant survives persistence without depending on
+    # Windows wall-clock resolution separating capture and INSERT timestamps.
+    monkeypatch.setattr("app.agent.trace.datetime", EventClock)
     client, _, evaluation, state = traced_agent
     state["fault"] = "timeout"
     headers = login(client, "trace-attempts")
@@ -129,7 +139,8 @@ def test_dependency_attempts_and_actual_occurrence_survive_batch_save(traced_age
     assert [event["metadata"]["attempt"] for event in starts] == [1, 1, 2]
     assert [event["input_summary"]["endpoint"] for event in starts] == state["calls"]
     assert any(event["metadata"].get("error_type") == "ReadTimeout" for event in trace["events"])
-    assert datetime.fromisoformat(starts[0]["occurred_at"]).replace(tzinfo=None) < datetime.fromisoformat(starts[0]["created_at"]).replace(tzinfo=None)
+    assert datetime.fromisoformat(starts[0]["occurred_at"]) == occurred_at
+    assert occurred_at.replace(tzinfo=None) < datetime.fromisoformat(starts[0]["created_at"]).replace(tzinfo=None)
 
 
 def test_post_processing_exception_still_saves_a_single_terminal_event(traced_agent):

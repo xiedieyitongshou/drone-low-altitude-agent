@@ -28,7 +28,11 @@ class RecordingCase:
 
     def check(self, name, condition):
         self.checks.append({"name": name, "passed": bool(condition)})
-        assert condition, name
+        response = self.turns[-1]["response"] if self.turns else {}
+        assert condition, json.dumps({"check": name, "intent": response.get("intent"),
+            "parsed": response.get("parsed"), "message": response.get("message"),
+            "fallback_code": (response.get("fallback") or {}).get("error_code"),
+            "weather_calls": getattr(self, "weather_calls", [])}, ensure_ascii=True)
 
 
 @pytest.fixture
@@ -56,6 +60,7 @@ def live_case(request, monkeypatch, tmp_path):
     case.date = (today + timedelta(days=1)).date().isoformat()
     case.day_text = (today + timedelta(days=1)).strftime("%Y年%m月%d日")
     case.weather_calls = []
+    case.weather_wind_by_location = {}
 
     class FixedWeather(QWeatherService):
         def __init__(self):
@@ -69,7 +74,7 @@ def live_case(request, monkeypatch, tmp_path):
             case.weather_calls.append({"operation": "hourly", "location": location_id})
             return {"code": "200", "updateTime": today.isoformat(), "hourly": [
                 {"fxTime": (today + timedelta(hours=index)).isoformat(), "temp": "20", "text": "晴",
-                 "windSpeed": "5", "windScale": "1-2", "humidity": "50", "precip": "0", "pop": "0"}
+                 "windSpeed": case.weather_wind_by_location.get(location_id, "5"), "windScale": "1-2", "humidity": "50", "precip": "0", "pop": "0"}
                 for index in range(121)
             ]}
 
@@ -115,6 +120,8 @@ def live_case(request, monkeypatch, tmp_path):
             "checks": case.checks, "model_calls": case.model_calls, "turns": case.turns,
             "model_attempts": case.model_attempts,
             "weather_calls": case.weather_calls,
+            "runtime_mode": os.getenv("AGENT_RUNTIME_MODE", "loop"),
+            "weather_wind_by_location": case.weather_wind_by_location,
         }
         (Path(os.environ["DEEPSEEK_EVAL_REPORT_DIR"]) / f"case-{case.name}.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8",
@@ -128,6 +135,8 @@ def query(case, text, *, operation_id=None):
     from unittest.mock import patch
 
     inputs = []
+    before_models = len(case.model_attempts)
+    before_weather = len(case.weather_calls)
     original = default_tool_registry.call
 
     def call(name, payload=None, **kwargs):
@@ -141,10 +150,13 @@ def query(case, text, *, operation_id=None):
         from trace_assertions import assert_trace_complete
 
         trace = get_user_trace_detail(db=db, trace_id=response.trace_id, user_id=case.user_id)
+        case.turns.append({"query": text, "tool_inputs": inputs, "response": response.model_dump(mode="json"),
+            "model_attempt_count": len(case.model_attempts) - before_models,
+            "weather_calls": case.weather_calls[before_weather:],
+            "trace": trace.model_dump(mode="json") if trace is not None else None})
         assert trace is not None
         assert_trace_complete(trace.model_dump(mode="json"), user_id=case.user_id,
                               task_id=response.parsed.get("task_id") if response.success else None)
-    case.turns.append({"query": text, "tool_inputs": inputs, "response": response.model_dump(mode="json")})
     return response
 
 

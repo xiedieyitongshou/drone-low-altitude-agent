@@ -12,6 +12,30 @@ from app.services.llm_task_parser import LLMParsedTaskPayload, build_parsed_task
 from app.services.nl_parser import NaturalLanguageParseError
 
 
+@pytest.mark.parametrize("start,end", [("14:00", "18:00"), ("23:00", "02:00"), (None, None)])
+def test_recommend_model_preserves_explicit_optional_clock_range(start, end):
+    payload = LLMParsedTaskPayload(intent="recommend", location="深圳", date="2099-08-18", task_type="inspection",
+        start_time=start, end_time=end)
+    result = build_parsed_task_request_from_llm_payload(payload, query="推荐深圳的巡检窗口", defer_context_merge=True)
+    assert result.parsed.get("start_time") == start
+    assert result.parsed.get("end_time") == end
+
+
+def test_recommend_model_time_is_validated_before_any_rule_supplement():
+    from datetime import datetime
+    from app.services.semantic_validation import validate_model_candidate, SemanticConflictError
+    query = "推荐深圳2099年8月18日14:00到18:00的巡检窗口"
+    for start, end, wrong in [("14:00", "18:00", False), ("15:00", "19:00", True)]:
+        result = build_parsed_task_request_from_llm_payload(LLMParsedTaskPayload(intent="recommend", location="深圳",
+            date="2099-08-18", task_type="inspection", start_time=start, end_time=end), query=query, defer_context_merge=True)
+        if wrong:
+            with pytest.raises(SemanticConflictError):
+                validate_model_candidate(query, result, context=None, reference_time=datetime(2099, 8, 17, 10))
+        else:
+            checked = validate_model_candidate(query, result, context=None, reference_time=datetime(2099, 8, 17, 10))
+            assert checked.parsed["start_time"] == start and checked.parsed["end_time"] == end
+
+
 @pytest.mark.parametrize("intent,fields,missing", [
     ("evaluate", {"date": "2026-11-28", "start_time": "14:00", "end_time": "16:00", "task_type": "inspection"}, "location"),
     ("recommend", {"date": "2026-11-28", "task_type": "survey"}, "location"),

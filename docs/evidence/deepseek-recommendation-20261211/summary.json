@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "model": "deepseek-v4-flash",
+  "base_commit": "5eeab4d9f211c28b12b5088b11b150f5f59305a5",
+  "tested_state": "Uncommitted parser fix and harness additions on base commit; exact source SHA-256 in post-fix run metadata.",
+  "before_fix": {
+    "passed_cases": 1,
+    "total_cases": 6,
+    "real_model_responses": 11,
+    "model_request_attempts": 11
+  },
+  "intermediate_after_parser_fix": {
+    "passed_cases": 17,
+    "total_cases": 17,
+    "note": "Before adding split permission/candidate coverage and its language fix; retained as intermediate results."
+  },
+  "final_version": {
+    "passed_cases": 16,
+    "total_cases": 17,
+    "focused_cases": "5/6 in combined run, then 6/6 in unchanged-source repeat (11/12 executions, six fixed cases)",
+    "original_baseline": "5/5 in combined run",
+    "real_model_responses": 33,
+    "model_request_attempts": 33,
+    "explicit_checks": 301,
+    "turns": 49,
+    "zero_model_turns": 16,
+    "latency_ms": {
+      "min": 1567.088,
+      "median": 2189.544,
+      "max": 6010.765
+    },
+    "remaining_model_failure": "One create_task response supplied city but omitted location; application asked for location before creating any task or querying weather. Preserved as a strict scenario failure, not counted as passed."
+  },
+  "runs": [
+    {
+      "phase": "before_fix",
+      "run_id": "d7a77773bbfd40d0a30ff00dbf019ba8",
+      "result": "1/6",
+      "pytest_seconds": 37.464,
+      "evidence": "before_fix.json"
+    },
+    {
+      "phase": "after_fix_focused",
+      "run_id": "7fa4a4a0bf6b4899a6ac8b5834f9a384",
+      "result": "6/6",
+      "pytest_seconds": 37.317,
+      "evidence": "after_fix_focused.json"
+    },
+    {
+      "phase": "after_fix_all",
+      "run_id": "fa2662333e774e29ba970c9be0467975",
+      "result": "11/11",
+      "pytest_seconds": 62.346,
+      "evidence": "after_fix_all.json"
+    },
+    {
+      "phase": "final_combined",
+      "run_id": "454f3ab56cab4a629013fc636f491451",
+      "result": "10/11",
+      "pytest_seconds": 53.278,
+      "evidence": "final_combined.json"
+    },
+    {
+      "phase": "final_repeat",
+      "run_id": "88ca068c04f449b08d884b4b5eecd4f3",
+      "result": "6/6",
+      "pytest_seconds": 36.184,
+      "evidence": "final_repeat.json"
+    }
+  ],
+  "scope": "Actual DeepSeek parsing and application tools, fixed weather, disposable SQLite. Permission/continue replies use the explicit rule path; no extra model call is claimed. Original baseline includes controlled JSON/schema fault injection after real responses.",
+  "not_measured": [
+    "general language accuracy",
+    "long-term model stability",
+    "live weather",
+    "production deployment",
+    "token usage and cost"
+  ],
+  "offline_validation": {
+    "initial_full": {
+      "tests": 694,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 11,
+      "seconds": 311.739,
+      "junit_sha256": "4187955749ce6e379112a28af9cd3b9b3bf7872ec42bc5852f0b55af0215b14a",
+      "note": "Trace test required strictly different wall-clock instants; observed equal capture/insert times. Replaced with a fixed captured instant and exact persistence equality assertion."
+    },
+    "final_full": {
+      "tests": 700,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11,
+      "seconds": 307.845,
+      "junit_sha256": "b36e1a4fc4dec4b3ee6e463cf6085626e645d2dcd5e5df79001c4fa20d133f77"
+    },
+    "targeted": {
+      "passed": 103,
+      "seconds": 22.16,
+      "scope": "offline harness, recommendation search/integration/boundaries, parser, semantic validation"
+    }
+  }
+}
