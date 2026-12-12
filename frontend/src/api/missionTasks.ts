@@ -102,3 +102,11 @@ export async function preflightCheckMissionTask(taskId: string, expectedVersion:
   )
   return response.data
 }
+
+export async function compareMissionTaskLocations(taskId: string, expectedVersion: number, minHours: number) {
+  const submission = beginSubmission('task.compare', taskId, {expected_version: expectedVersion, min_window_hours: minHours})
+  const response = await apiClient.post<RecommendationResponse>(`/tasks/${encodeURIComponent(taskId)}/compare`,
+    submission.payload, {headers: {'Idempotency-Key': submission.key}})
+  completeSubmission('task.compare', taskId, submission.key)
+  return response.data
+}

@@ -16,7 +16,7 @@ TASK_TYPE_KEYWORDS = {
     "cruise": ["低空巡航", "巡航", "巡视"],
 }
 
-COMPARE_HINTS = ["哪个", "哪里", "先去哪", "先去哪一个", "排序", "比较", "对比"]
+COMPARE_HINTS = ["比选", "哪个", "哪里", "先去哪", "先去哪一个", "排序", "比较", "对比"]
 RECOMMEND_HINTS = ["什么时候", "何时", "推荐", "最佳时间", "最适合"]
 EVALUATE_HINTS = ["可以飞吗", "能飞吗", "适合飞吗", "适合吗", "可以执行吗"]
 HISTORY_HINTS = ["历史", "历史记录", "上次", "之前", "以前", "查记录", "查询记录", "任务记录", "会话记录"]
@@ -31,7 +31,7 @@ EXPLICIT_CITY_PATTERN = re.compile(
 EXPLAIN_HINTS = ["为什么", "为何", "依据是什么", "规则来源", "判定依据", "为什么判", "为什么不能飞", "为什么高风险", "解释一下"]
 MODIFY_HINTS = ["改成", "换成", "改为", "换为", "还是", "不变"]
 RETRY_INPUTS = {"重试", "再试一次", "再试一下", "重新试一下", "retry", "try again"}
-WEATHER_RETRY_INTENTS = {"evaluate", "recommend", "compare", "evaluate_task", "recommend_task", "preflight_check_task"}
+WEATHER_RETRY_INTENTS = {"evaluate", "recommend", "compare", "evaluate_task", "recommend_task", "compare_task", "preflight_check_task"}
 CREATE_TASK_HINTS = ["创建任务", "新建任务", "建个任务", "建立任务", "创建一个", "新建一个"]
 EVALUATE_TASK_HINTS = ["评估这个任务", "评估一下这个任务", "评估任务", "这个任务能飞吗", "这个任务可以飞吗"]
 RECOMMEND_TASK_HINTS = ["推荐窗口", "推荐一下窗口", "推荐任务窗口", "给这个任务推荐", "这个任务什么时候"]
@@ -408,7 +408,7 @@ def _parse_mission_task_intent(
 ) -> ParsedTaskRequest | None:
     intent = _detect_mission_task_intent(text)
     if intent is None and _is_retry_input(text) and context.get("intent") in {
-        "evaluate_task", "recommend_task", "preflight_check_task",
+        "evaluate_task", "recommend_task", "compare_task", "preflight_check_task",
     }:
         intent = str(context["intent"])
     continuing_create = (
@@ -464,7 +464,8 @@ def _parse_mission_task_intent(
     }
     if intent == "recommend_task":
         parsed["scan_hours"] = scan_hours or _context_value(context, "scan_hours", 72)
-        parsed["min_window_hours"] = _context_value(context, "min_window_hours", 2)
+        if context.get("min_window_hours") is not None:
+            parsed["min_window_hours"] = context["min_window_hours"]
     if intent == "select_task_window":
         parsed["window_rank"] = window_rank or _context_value(context, "selected_window_rank")
 
@@ -473,6 +474,7 @@ def _parse_mission_task_intent(
     target_endpoint = {
         "evaluate_task": "/tasks/{task_id}/evaluate",
         "recommend_task": "/tasks/{task_id}/recommend",
+        "compare_task": "/tasks/{task_id}/compare",
         "select_task_window": "/tasks/{task_id}/select-window",
         "preflight_check_task": "/tasks/{task_id}/preflight-check",
     }[intent]
@@ -496,6 +498,8 @@ def _parse_mission_task_intent(
 def _detect_mission_task_intent(text: str) -> str | None:
     if any(word in text for word in CREATE_TASK_HINTS):
         return "create_task"
+    if re.search(r"(?:比选|比较|对比).*任务|任务.*(?:比选|比较|对比)", text):
+        return "compare_task"
     if any(word in text for word in PREFLIGHT_TASK_HINTS):
         return "preflight_check_task"
     if any(word in text for word in SELECT_WINDOW_HINTS):

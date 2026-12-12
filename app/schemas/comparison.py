@@ -1,4 +1,5 @@
-from pydantic import BaseModel, Field, field_validator
+from typing import Literal
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.rules.mission_profiles import is_supported_task_type, normalize_task_type
 from app.schemas.assessment import CruiseAssessmentAdvice, RiskDecision
@@ -14,6 +15,15 @@ class MultiLocationComparisonRequest(BaseModel):
     purpose: str | None = None
     top_k: int = 3
     comparison_mode: str = "default"
+    min_window_hours: int = Field(default=1, ge=1, le=24)
+    risk_policy: Literal["non_prohibited", "suitable_only"] = "non_prohibited"
+
+    @model_validator(mode="after")
+    def validate_range(self):
+        from app.schemas.request import CruiseEvaluateRequest
+        CruiseEvaluateRequest(location=self.locations[0], date=self.date, start_time=self.start_time,
+            end_time=self.end_time, task_type=self.task_type)
+        return self
 
     @field_validator("task_type")
     @classmethod
@@ -42,6 +52,8 @@ class ComparedLocationResult(BaseModel):
     summary_risk_factors: list[str] = Field(default_factory=list)
     error_message: str | None = None
     advice: CruiseAssessmentAdvice | None = None
+    feasible: bool = False
+    feasible_windows: list[RecommendationWindow] = Field(default_factory=list)
 
 
 class MultiLocationComparisonResponse(BaseModel):

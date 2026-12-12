@@ -43,6 +43,7 @@ REQUIRED_FIELDS_BY_INTENT = {
     "create_task": {"location", "date", "start_time", "end_time", "task_type"},
     "evaluate_task": {"task_id"},
     "recommend_task": {"task_id"},
+    "compare_task": {"task_id"},
     "select_task_window": {"task_id", "window_rank"},
     "preflight_check_task": {"task_id"},
 }
@@ -56,7 +57,7 @@ TASK_PARSER_SYSTEM_PROMPT = (
     "\u89c4\u5219\uff1a\n"
     "1. \u53ea\u8f93\u51fa\u4e00\u4e2a JSON object\uff0c\u4e0d\u8981\u8f93\u51fa Markdown\u3001"
     "\u89e3\u91ca\u3001\u4ee3\u7801\u5757\u6216\u989d\u5916\u6587\u672c\u3002\n"
-    "2. intent must be knowledge, evaluate, recommend, compare, create_task, evaluate_task, recommend_task, select_task_window, or preflight_check_task.\n"
+    "2. intent must be knowledge, evaluate, recommend, compare, create_task, evaluate_task, recommend_task, compare_task, select_task_window, or preflight_check_task.\n"
     "3. task_type \u53ea\u80fd\u662f cruise\u3001inspection\u3001hover\u3001survey\u3002\n"
     "4. date \u5fc5\u987b\u8f93\u51fa YYYY-MM-DD\u3002\n"
     "5. start_time \u548c end_time \u5fc5\u987b\u8f93\u51fa HH:MM\uff0cend_time \u5141\u8bb8 24:00\u3002\n"
@@ -89,7 +90,7 @@ TASK_PARSER_SYSTEM_PROMPT = (
 )
 TASK_PARSER_RETRY_SYSTEM_PROMPT = (
     "Return only valid JSON. No analysis. No markdown. No reasoning text.\n"
-    "Schema: {\"intent\":\"knowledge|evaluate|recommend|compare|create_task|evaluate_task|recommend_task|select_task_window|preflight_check_task\","
+    "Schema: {\"intent\":\"knowledge|evaluate|recommend|compare|create_task|evaluate_task|recommend_task|compare_task|select_task_window|preflight_check_task\","
     "\"task_id\":\"string\",\"task_title\":\"string\",\"location\":\"string\","
     "\"locations\":[\"string\"],\"candidate_locations\":[\"string\"],\"date\":\"YYYY-MM-DD\",\"start_time\":\"HH:MM\","
     "\"end_time\":\"HH:MM\",\"task_type\":\"cruise|inspection|hover|survey\","
@@ -115,6 +116,9 @@ CREATE_TASK_LOCATION_INSTRUCTION = (
 )
 TASK_PARSER_SYSTEM_PROMPT += CREATE_TASK_LOCATION_INSTRUCTION
 TASK_PARSER_RETRY_SYSTEM_PROMPT += CREATE_TASK_LOCATION_INSTRUCTION
+TASK_COMPARISON_INSTRUCTION = "\nUse compare_task when comparing locations for an existing task (e.g. 比选这个任务的候选地点). Use compare for an independent location comparison. compare_task needs task_id from context; task conditions are read by the tool.\n"
+TASK_PARSER_SYSTEM_PROMPT += TASK_COMPARISON_INSTRUCTION
+TASK_PARSER_RETRY_SYSTEM_PROMPT += TASK_COMPARISON_INSTRUCTION
 KNOWLEDGE_PARSER_INSTRUCTION = (
     "\nknowledge means asking for policy, SOP, FAQ, or risk guidance. "
     "For knowledge, extract city, as_of (YYYY-MM-DD), and task_type only when supported by the current query. "
@@ -141,6 +145,7 @@ class LLMParsedTaskPayload(BaseModel):
         "create_task",
         "evaluate_task",
         "recommend_task",
+        "compare_task",
         "select_task_window",
         "preflight_check_task",
     ] | None = None
@@ -378,6 +383,7 @@ def build_parsed_task_request_from_llm_payload(
         "create_task",
         "evaluate_task",
         "recommend_task",
+        "compare_task",
         "select_task_window",
         "preflight_check_task",
     }:
@@ -582,10 +588,16 @@ def _build_mission_task_payload(
         suffix = {
             "evaluate_task": "evaluate",
             "recommend_task": "recommend",
+            "compare_task": "compare",
             "preflight_check_task": "preflight-check",
         }[payload.intent]
         target_endpoint = f"/tasks/{{task_id}}/{suffix}"
 
+    if payload.intent == "compare_task":
+        if len(payload.locations) >= 2 and all(place in query for place in payload.locations):
+            parsed["locations"] = list(payload.locations)
+        if payload.comparison_mode:
+            parsed["comparison_mode"] = payload.comparison_mode
     return {key: value for key, value in parsed.items() if value not in (None, "", [])}, target_endpoint, context_used
 
 

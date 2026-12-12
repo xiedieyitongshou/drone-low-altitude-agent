@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import pytest
 
 
-@pytest.mark.parametrize("suite,expected", [("regression", 5), ("recommendation", 7)])
+@pytest.mark.parametrize("suite,expected", [("regression", 5), ("recommendation", 7), ("task-comparison", 2)])
 def test_deepseek_scenarios_with_fixture_model_and_real_tools(suite, expected):
     root = Path(__file__).resolve().parents[1]
     # A subprocess ensures every SessionLocal import binds to the temporary DB.
@@ -71,7 +71,7 @@ raise SystemExit(pytest.main([os.environ["DEEPSEEK_FIXTURE_TEST_FILE"], "-q", "-
             "DEEPSEEK_EVAL_ISOLATED_ROOT": str(isolation), "DEEPSEEK_EVAL_REPORT_DIR": str(output),
             "DEEPSEEK_EVAL_RUN_ID": "fixture-validation-only", "PYTHONIOENCODING": "utf-8",
             "DEEPSEEK_EVAL_MODEL_TRANSPORT": "fixture",
-            "DEEPSEEK_FIXTURE_TEST_FILE": "tests/test_deepseek_regression.py" if suite == "regression" else "tests/test_deepseek_recommendation_live.py",
+            "DEEPSEEK_FIXTURE_TEST_FILE": {"regression": "tests/test_deepseek_regression.py", "recommendation": "tests/test_deepseek_recommendation_live.py", "task-comparison": "tests/test_deepseek_task_comparison_live.py"}[suite],
         })
         assert result.returncode == 0, result.stdout + result.stderr
         reports = [json.loads(path.read_text(encoding="utf-8")) for path in output.glob("case-*.json")]

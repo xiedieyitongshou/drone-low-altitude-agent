@@ -72,6 +72,7 @@ class RecommendationRequest(BaseModel):
 
 
 class RecommendationResponse(BaseModel):
+    comparison: dict[str, Any] | None = None
     request: dict[str, Any]
     weather: WeatherDataBundle | None = None
     warnings: WarningDataBundle | None = None

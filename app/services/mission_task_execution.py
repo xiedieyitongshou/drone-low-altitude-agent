@@ -242,21 +242,33 @@ def _build_evaluation_request(task: MissionTask) -> CruiseEvaluateRequest:
     )
 
 
+def task_window_constraints(task, min_window_hours=None, risk_policy=None):
+    preferences = (task.metadata_json or {}).get("recommendation_preferences", {})
+    minimum = preferences.get("min_window_hours")
+    policy = preferences.get("risk_policy", "non_prohibited")
+    if minimum is not None and min_window_hours is not None and min_window_hours < minimum:
+        raise ValueError("本次连续时长低于任务已保存要求，请先修改任务条件。")
+    if policy == "suitable_only" and risk_policy == "non_prohibited":
+        raise ValueError("任务要求只接受适飞，请先修改任务条件再放宽风险。")
+    return min_window_hours or minimum or 2, risk_policy or policy
+
+
 def _build_recommendation_request(
     task: MissionTask,
     payload: MissionTaskRecommendRequest,
 ) -> RecommendationRequest:
     _ensure_task_fields(task, required_fields=["location_text", "task_date", "task_type"])
+    minimum, policy = task_window_constraints(task, payload.min_window_hours, payload.risk_policy)
     return RecommendationRequest(
         location=str(task.location_text),
         date=str(task.task_date),
         task_type=str(task.task_type),
         purpose=task.purpose,
         scan_hours=payload.scan_hours,
-        min_window_hours=payload.min_window_hours,
+        min_window_hours=minimum,
         start_time=task.start_time if payload.search_enabled else None,
         end_time=task.end_time if payload.search_enabled else None,
-        risk_policy=payload.risk_policy or (task.metadata_json or {}).get("recommendation_preferences", {}).get("risk_policy", "non_prohibited"),
+        risk_policy=policy,
     )
 
 

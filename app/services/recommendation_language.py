@@ -53,7 +53,13 @@ def parse_search_followup(query, context):
         return None
     if not options and not re.fullmatch(r"继续[。！!\s]*", query):
         return None
+    source_intent = context.get("pending_task_intent") or context.get("intent")
+    task_id = (context.get("task_id") or context.get("current_task_id")) if source_intent in {"recommend_task", "compare_task"} else None
     parsed = {**context, **options}
-    intent = "recommend_task" if context.get("task_id") else "recommend"
+    if task_id:
+        parsed["task_id"] = task_id
+    else:
+        parsed.pop("task_id", None)
+    intent = "compare_task" if source_intent == "compare_task" else "recommend_task" if task_id else "recommend"
     return ParsedTaskRequest(intent=intent, target_endpoint="/tasks/{task_id}/recommend" if intent == "recommend_task" else "/cruise/recommend",
         parsed=parsed, warnings=[], context_used=True)

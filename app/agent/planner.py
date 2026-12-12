@@ -91,7 +91,7 @@ def plan_next_step(
             metadata={"intent": intent},
         )
     tool_name = route.primary_tool
-    if intent in {"recommend", "recommend_task"} and state.task_draft.get("search_id"):
+    if intent in {"recommend", "recommend_task", "compare_task"} and state.task_draft.get("search_id"):
         return AgentPlan(action=AgentPlanAction.CALL_TOOL, tool_name="recommend_alternative_windows", reason="继续当前推荐链路，不重复查询原地点。",
             tool_input={key: state.task_draft[key] for key in ("search_id", "search_revision", "task_id", "expected_version", "allow_location_change", "candidate_locations") if key in state.task_draft})
     rag_policy = decide_rag_tool_policy(intent=intent, query=state.query)
@@ -116,7 +116,7 @@ def plan_next_step(
         action=AgentPlanAction.CALL_TOOL,
         tool_name=tool_name,
         tool_input={**build_route_tool_input(route, state.task_draft),
-            **({"search_enabled": True} if state.user_id and intent in {"recommend", "recommend_task"} else {})},
+            **({"search_enabled": True} if state.user_id and intent in {"recommend", "recommend_task", "compare_task"} else {})},
         reason=f"intent={intent} is ready and maps to tool={tool_name}",
         metadata={
             "intent": intent,

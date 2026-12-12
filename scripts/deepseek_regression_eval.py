@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "regression": (["tests/test_deepseek_regression.py"], 5),
     "recommendation": (["tests/test_deepseek_recommendation_live.py"], 7),
-    "all": (["tests/test_deepseek_regression.py", "tests/test_deepseek_recommendation_live.py"], 12),
+    "task-comparison": (["tests/test_deepseek_task_comparison_live.py"], 2),
+    "all": (["tests/test_deepseek_regression.py", "tests/test_deepseek_recommendation_live.py", "tests/test_deepseek_task_comparison_live.py"], 14),
 }
 
 
@@ -73,6 +74,8 @@ def main() -> int:
             for path in sorted(set(test_files + ["tests/test_deepseek_regression.py", "scripts/deepseek_regression_eval.py"]))},
         "production_sources_sha256": {path: sha256((ROOT / path).read_bytes()).hexdigest() for path in (
             "app/services/llm_task_parser.py", "app/services/task_orchestrator.py", "app/services/semantic_validation.py",
+            "app/services/mission_task_comparison.py", "app/services/comparison/location_comparison.py", "app/agent/tools.py",
+            "app/services/mission_task_execution.py", "app/schemas/mission_task.py", "app/schemas/comparison.py", "main.py",
             "app/services/recommendation_search.py", "app/services/recommendation_language.py", "app/agent/planner.py")},
         "base_url": env.get("LLM_BASE_URL") or "https://api.deepseek.com",
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),

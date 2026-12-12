@@ -21,7 +21,8 @@ from app.core.config import load_environment
 from app.services.business_trace import business_result, business_trace
 from app.services.idempotency import IdempotencyError
 from app.services.mission_task_versioning import MissionTaskVersionConflictError, require_task_version
-from app.schemas.mission_task import MissionTaskVersionRequest
+from app.schemas.mission_task import MissionTaskVersionRequest, MissionTaskCompareRequest
+from app.services.mission_task_comparison import compare_mission_task_locations
 from app.db.models import User
 from app.db.migrations import upgrade_database_to_head
 from app.dependencies import get_current_user, get_db
@@ -580,6 +581,22 @@ def recommend_my_mission_task_windows(
                 payload=payload or MissionTaskRecommendRequest(),
                 operation_key=idempotency_key,
             )))
+        except Exception as exc:
+            handle_mission_task_error(exc)
+
+
+@app.post("/tasks/{task_id}/compare", response_model=RecommendationResponse)
+def compare_my_mission_task_locations(response: Response, task_id: str, payload: MissionTaskCompareRequest,
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")):
+    with business_trace(user_id=current_user.id, operation="tasks.compare", db=db, response=response,
+        payload={"task_id": task_id, "parameters": payload.model_dump(mode="json")}):
+        try:
+            require_task_version(payload.expected_version)
+            if not idempotency_key:
+                raise HTTPException(status_code=428, detail="本次比选需要 Idempotency-Key")
+            return business_result(_search_result(lambda: compare_mission_task_locations(db=db, current_user=current_user,
+                task_id=task_id, payload=payload, operation_key=idempotency_key)))
         except Exception as exc:
             handle_mission_task_error(exc)
 

@@ -18,6 +18,7 @@ class MissionTaskBase(BaseModel):
     candidate_locations: list[str] = Field(default_factory=list)
     allow_location_change: bool | None = None
     risk_policy: Literal["non_prohibited", "suitable_only"] = "non_prohibited"
+    min_window_hours: int = Field(default=2, ge=1, le=24)
     metadata: dict[str, object] = Field(default_factory=dict)
 
     @field_validator("task_type")
@@ -53,6 +54,7 @@ class MissionTaskUpdateRequest(BaseModel):
     candidate_locations: list[str] | None = None
     allow_location_change: bool | None = None
     risk_policy: Literal["non_prohibited", "suitable_only"] | None = None
+    min_window_hours: int | None = Field(default=None, ge=1, le=24)
     metadata: dict[str, object] | None = None
 
     @field_validator("task_type")
@@ -91,11 +93,20 @@ class SelectedMissionWindow(BaseModel):
 class MissionTaskRecommendRequest(BaseModel):
     expected_version: int | None = Field(default=None, ge=1)
     scan_hours: int = Field(default=72, ge=1, le=168)
-    min_window_hours: int = Field(default=2, ge=1, le=24)
+    min_window_hours: int | None = Field(default=None, ge=1, le=24)
     search_enabled: bool = False
     allow_location_change: bool | None = None
     candidate_locations: list[str] | None = Field(default=None, max_length=3)
     risk_policy: Literal["non_prohibited", "suitable_only"] | None = None
+
+
+class MissionTaskCompareRequest(MissionTaskVersionRequest):
+    min_window_hours: int | None = Field(default=None, ge=1, le=24)
+    risk_policy: Literal["non_prohibited", "suitable_only"] | None = None
+    locations: list[str] | None = Field(default=None, min_length=2, max_length=4)
+    allow_location_change: bool | None = None
+    candidate_locations: list[str] = Field(default_factory=list, max_length=3)
+    comparison_mode: str = "default"
 
 
 class MissionTaskSelectWindowRequest(BaseModel):
@@ -124,6 +135,7 @@ class MissionTaskResponse(BaseModel):
     candidate_locations: list[str] = Field(default_factory=list)
     allow_location_change: bool | None = None
     risk_policy: str = "non_prohibited"
+    min_window_hours: int = 2
     selected_window: dict[str, object] | None = None
     latest_decision: str | None = None
     latest_request_id: str | None = None

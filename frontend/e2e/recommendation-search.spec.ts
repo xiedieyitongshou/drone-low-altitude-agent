@@ -27,7 +27,7 @@ test('recommendation asks once, preserves search identity, and restores final lo
   })
   await page.goto('/recommend')
   await page.getByRole('button', {name: '生成推荐', exact: true}).click()
-  const continuation = page.locator('section.result-section').filter({has: page.getByRole('button', {name: '继续本次推荐'})})
+  const continuation = page.locator('section.result-section').filter({has: page.getByRole('button', {name: '继续本次推荐'})}).last()
   await continuation.getByRole('combobox').selectOption('true')
   await continuation.getByRole('textbox').fill('广州, 佛山')
   await continuation.getByRole('button', {name: '继续本次推荐'}).click()
@@ -77,3 +77,69 @@ test('task selection sends the final batch and window identities and displays th
   await expect.poll(() => selection).toEqual({rank: 1, expected_version: 8, search_id: 'one-search', recommendation_id: 'alternative-batch', window_id: 'b-window'})
   await expect(page.locator('.mission-detail-panel')).toContainText('广州')
 })
+
+for (const found of [true, false]) {
+  test(`task comparison ${found ? 'returns a feasible window directly' : 'continues once with a new location'}`, async ({page}) => {
+    let task = {id: 'search-task', version: 5, user_id: 'search-owner', title: '任务比选演示', status: 'draft', location: '深圳',
+      min_window_hours: 2, risk_policy: 'suitable_only', date: '2099-08-18', start_time: '14:00', end_time: '18:00',
+      task_type: 'inspection', candidate_locations: ['广州'], selected_window: null as Record<string, unknown> | null,
+      latest_request_id: null, latest_trace_id: null, created_at: '2099-08-17T00:00:00Z', updated_at: '2099-08-17T00:00:00Z',
+      profile_context: {}, metadata: {} as Record<string, unknown>, conversation_ids: [], request_ids: [], trace_ids: []}
+    const comparison = {request: {}, comparisons: [
+      {rank: 1, location: '广州', available: true, feasible: found, overall_decision: found ? '适飞' : '禁飞'},
+      {rank: 2, location: '深圳', available: true, feasible: false, overall_decision: '禁飞'},
+    ], top_k_locations: [], recommended_location: null}
+    let compareCalls = 0, continueCalls = 0
+    let selection: Record<string, unknown> | null = null
+    await page.addInitScript(() => localStorage.setItem('drone_agent_access_token', 'isolated-compare'))
+    await page.route('**/test-api/**', async route => {
+      const req = route.request(), path = new URL(req.url()).pathname.replace('/test-api', '')
+      if (path === '/auth/me') return route.fulfill({json: {id: 'search-owner', username: 'owner', role: 'user', is_active: true}})
+      if (path === '/tasks' && req.method() === 'GET') return route.fulfill({json: {items: [task], total: 1, page: 1, page_size: 10}})
+      if (path === '/tasks/search-task' && req.method() === 'GET') return route.fulfill({json: task})
+      if (path.endsWith('/compare')) {
+        compareCalls++
+        expect(req.postDataJSON()).toEqual({expected_version: 5, min_window_hours: 2})
+        expect(req.headers()['idempotency-key']).toBeTruthy()
+        const result = {...recommendation(found, 6), comparison,
+          search: {...recommendation(found, 6).search, search_kind: 'comparison', primary_locations: ['深圳', '广州'], alternative_search_count: 0}}
+        task = {...task, version: 6, metadata: {latest_recommendation: result}}
+        return route.fulfill({json: result})
+      }
+      if (path.endsWith('/recommend/continue')) {
+        continueCalls++
+        expect(req.postDataJSON().candidate_locations).toEqual(['中山'])
+        expect(req.postDataJSON().expected_version).toBe(6)
+        const result = {...recommendation(true, 7), comparison,
+          recommendation: {...recommendation(true, 7).recommendation, recommended_windows: [{...window, location: '中山'}]}}
+        task = {...task, version: 7, metadata: {latest_recommendation: result}}
+        return route.fulfill({json: result})
+      }
+      if (path.endsWith('/select-window')) {
+        selection = req.postDataJSON()
+        task = {...task, version: task.version+1, status: 'scheduled', location: found ? '广州' : '中山', selected_window: {...window, location: found ? '广州' : '中山'}}
+        return route.fulfill({json: task})
+      }
+      return route.abort()
+    })
+    await page.goto('/tasks')
+    await page.getByRole('button', {name: /任务比选演示/}).click()
+    await page.getByRole('button', {name: '比选任务地点', exact: true}).click()
+    await expect(page.getByRole('heading', {name: '首轮任务地点比选结果'})).toBeVisible()
+    if (!found) {
+      const continuation = page.locator('section.result-section').filter({has: page.getByRole('button', {name: '继续本次推荐'})}).last()
+      await expect(continuation).toContainText('本轮已检查：深圳、广州')
+      await continuation.getByRole('combobox').selectOption('true')
+      await continuation.getByRole('textbox').fill('中山')
+      await continuation.getByRole('button', {name: '继续本次推荐'}).click()
+    } else {
+      await expect(page.getByRole('button', {name: '继续本次推荐'})).toHaveCount(0)
+    }
+    const chosen = found ? '广州' : '中山'
+    await page.locator('article.window-card').filter({hasText: chosen}).getByRole('button', {name: '选择', exact: true}).click()
+    await expect.poll(() => selection?.expected_version).toBe(found ? 6 : 7)
+    await expect(page.locator('.mission-detail-panel')).toContainText(chosen)
+    expect(compareCalls).toBe(1)
+    expect(continueCalls).toBe(found ? 0 : 1)
+  })
+}

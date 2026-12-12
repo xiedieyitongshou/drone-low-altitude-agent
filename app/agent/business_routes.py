@@ -109,13 +109,17 @@ INTENT_ALIASES: dict[str, str] = {
 
 BUSINESS_ROUTES.update(
     {
+        "compare_task": AgentBusinessRoute(intent="compare_task", route_kind=AgentRouteKind.MISSION_TASK,
+            target_endpoint="/tasks/{task_id}/compare", primary_tool="compare_mission_task_locations",
+            required_fields=["task_id"], optional_fields=["task_title", "purpose", "locations", "comparison_mode", "allow_location_change", "candidate_locations", "min_window_hours", "risk_policy"],
+            description="Compare an existing task's locations and continue only when no feasible window exists."),
         "create_task": AgentBusinessRoute(
             intent="create_task",
             route_kind=AgentRouteKind.MISSION_TASK,
             target_endpoint="/tasks",
             primary_tool="create_mission_task",
             required_fields=["task_title", "location", "date", "start_time", "end_time", "task_type"],
-            optional_fields=["purpose", "candidate_locations", "profile_context", "metadata", "allow_location_change", "risk_policy"],
+            optional_fields=["purpose", "candidate_locations", "profile_context", "metadata", "allow_location_change", "risk_policy", "min_window_hours"],
             description="Create a mission task owned by the current user.",
         ),
         "evaluate_task": AgentBusinessRoute(

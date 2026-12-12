@@ -1,3 +1,4 @@
+import type { MultiLocationComparisonResponse } from './comparison'
 import type {
   HourlyAssessment,
   TaskType,
@@ -36,6 +37,7 @@ export type RecommendationWindow = {
 }
 
 export type RecommendationResponse = {
+  comparison?: MultiLocationComparisonResponse | null
   search?: RecommendationSearch | null
   message?: string
   requires_clarification?: boolean
@@ -58,6 +60,8 @@ export type RecommendationResponse = {
 }
 
 export type RecommendationSearch = {
+  search_kind?: string
+  primary_locations?: string[]
   search_id: string
   search_revision: number
   flow_status: string

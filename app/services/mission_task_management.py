@@ -125,8 +125,9 @@ def create_mission_task(
 def _insert_mission_task(*, db: Session, current_user: User, payload: MissionTaskCreateRequest) -> MissionTaskResponse:
     metadata = {key: value for key, value in payload.metadata.items()
         if key not in {"latest_recommendation", "latest_preflight_check", "recommendation_search", "recommendation_preferences"}}
-    if {"allow_location_change", "risk_policy"} & payload.model_fields_set:
-        metadata["recommendation_preferences"] = {"allow_location_change": payload.allow_location_change, "risk_policy": payload.risk_policy}
+    if {"allow_location_change", "risk_policy", "min_window_hours"} & payload.model_fields_set:
+        metadata["recommendation_preferences"] = {"allow_location_change": payload.allow_location_change,
+            "risk_policy": payload.risk_policy, "min_window_hours": payload.min_window_hours}
     task = MissionTask(
         user_id=current_user.id,
         title=payload.title,
@@ -170,11 +171,13 @@ def update_mission_task(
         values = payload.model_dump(exclude_unset=True, exclude={"expected_version"})
         preferences = dict((task.metadata_json or {}).get("recommendation_preferences", {}))
         preference_changed = False
-        for field in ("allow_location_change", "risk_policy"):
+        for field in ("allow_location_change", "risk_policy", "min_window_hours"):
             if field in values:
                 value = values.pop(field)
                 if field == "risk_policy" and value is None:
                     value = "non_prohibited"
+                if field == "min_window_hours" and value is None:
+                    value = 2
                 preference_changed |= preferences.get(field) != value
                 preferences[field] = value
         reserved_metadata = {
@@ -264,6 +267,7 @@ def to_mission_task_response(task: MissionTask) -> MissionTaskResponse:
         candidate_locations=list(task.candidate_locations_json or []),
         allow_location_change=(task.metadata_json or {}).get("recommendation_preferences", {}).get("allow_location_change"),
         risk_policy=(task.metadata_json or {}).get("recommendation_preferences", {}).get("risk_policy", "non_prohibited"),
+        min_window_hours=(task.metadata_json or {}).get("recommendation_preferences", {}).get("min_window_hours", 2),
         selected_window=task.selected_window_json,
         latest_decision=task.latest_decision,
         latest_request_id=task.latest_request_id,

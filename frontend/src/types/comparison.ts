@@ -13,6 +13,8 @@ export type MultiLocationComparisonRequest = {
 }
 
 export type ComparedLocationResult = {
+  feasible?: boolean
+  feasible_windows?: RecommendationWindow[]
   rank: number
   location: string
   available: boolean

@@ -57,12 +57,27 @@ def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationC
                 future.cancel()
 
     weight_profile = get_comparison_weight_profile(payload.comparison_mode)
+    from app.services.recommendation.window_recommender import RecommendationConfig, recommend_execution_windows
+    from app.schemas.request import CruiseEvaluateRequest
+    from app.services.weather.validation import weather_datetime
+    bounds = CruiseEvaluateRequest(location=payload.locations[0], date=payload.date,
+        start_time=payload.start_time, end_time=payload.end_time, task_type=payload.task_type)
+    lower, upper = weather_datetime(bounds.start_datetime), weather_datetime(bounds.end_datetime)
+    for item in comparisons:
+        if item.available and item.advice:
+            hours = [hour for hour in item.advice.hourly_assessment
+                if lower <= weather_datetime(hour.fx_time) and weather_datetime(hour.fx_time) + timedelta(hours=1) <= upper]
+            item.feasible_windows = recommend_execution_windows(hours, RecommendationConfig(
+                min_window_hours=payload.min_window_hours, suitable_only=payload.risk_policy == "suitable_only"))
+            item.feasible = bool(item.feasible_windows)
+            for window in item.feasible_windows:
+                window.location, window.location_id = item.location, item.location_id
     _apply_comparison_scores(comparisons, weight_profile)
 
     ranked = sorted(
         comparisons,
         key=lambda item: (
-            1 if not item.available else 0,
+            0 if item.feasible else 1 if item.available else 2,
             _decision_priority(item.overall_decision),
             -(item.score if item.score is not None else -1),
             item.location,
@@ -72,7 +87,7 @@ def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationC
     for index, item in enumerate(ranked, start=1):
         item.rank = index
 
-    top_k_locations = [item for item in ranked if item.available][: payload.top_k]
+    top_k_locations = [item for item in ranked if item.feasible][: payload.top_k]
     return MultiLocationComparisonResponse(
         request={
             "locations": payload.locations,
@@ -83,6 +98,8 @@ def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationC
             "purpose": payload.purpose,
             "top_k": payload.top_k,
             "comparison_mode": payload.comparison_mode,
+            "min_window_hours": payload.min_window_hours,
+            "risk_policy": payload.risk_policy,
         },
         comparisons=ranked,
         top_k_locations=top_k_locations,

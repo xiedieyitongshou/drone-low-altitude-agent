@@ -106,7 +106,7 @@ def merge_agent_context(
     if "search_id" not in parsed:
         for key in ("search_id", "search_revision", "expected_version"):
             merged.pop(key, None)
-        if intent in {"recommend", "recommend_task"}:
+        if intent in {"recommend", "recommend_task", "compare_task"}:
             for key in ("allow_location_change", "candidate_locations"):
                 if key not in parsed:
                     merged.pop(key, None)
@@ -166,7 +166,7 @@ def _resolve_missing_fields(
     parsed: dict[str, object],
     explicit_missing_fields: list[str] | None,
 ) -> list[str]:
-    if parsed.get("search_id") and intent in {"recommend", "recommend_task"}:
+    if parsed.get("search_id") and intent in {"recommend", "recommend_task", "compare_task"}:
         return []
     route = get_business_route(intent)
     if route is None:

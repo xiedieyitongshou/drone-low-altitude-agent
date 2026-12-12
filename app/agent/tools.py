@@ -232,6 +232,8 @@ def create_default_tool_registry() -> ToolRegistry:
     )
     registry.register(ToolSpec(name="recommend_alternative_windows", description="Search one authorized batch of alternative locations.",
         side_effect="write", risk_level="high"), _recommend_alternative_windows)
+    registry.register(ToolSpec(name="compare_mission_task_locations", description="Compare task locations against saved task constraints.",
+        side_effect="write", risk_level="high"), _compare_mission_task_locations)
     registry.register(
         ToolSpec(
             name="compare_flight_locations",
@@ -387,6 +389,18 @@ def _recommend_alternative_windows(payload: dict[str, Any], context: ToolExecuti
         task_id=payload.get("task_id")))
 
 
+def _compare_mission_task_locations(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
+    from app.schemas.mission_task import MissionTaskCompareRequest
+    from app.services.mission_task_comparison import compare_mission_task_locations
+    def call(db):
+        user = _get_current_tool_user(db, context)
+        request = MissionTaskCompareRequest(expected_version=_task_operation_version(db, user, context, payload, "compare_task"),
+            **{key: payload[key] for key in ("locations", "allow_location_change", "candidate_locations", "comparison_mode", "min_window_hours", "risk_policy") if key in payload})
+        return compare_mission_task_locations(db=db, current_user=user, task_id=_require_task_id(payload), payload=request,
+            operation_key=_search_operation_key("comparison"), auto_continue=False)
+    return _with_tool_db(context, call)
+
+
 def _compare_flight_locations(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
     request = MultiLocationComparisonRequest.model_validate(payload)
     return compare_locations(request)
@@ -449,7 +463,7 @@ def _create_mission_task(payload: dict[str, Any], context: ToolExecutionContext)
             "end_time": payload.get("end_time"),
             "task_type": payload.get("task_type"),
             "candidate_locations": payload.get("candidate_locations") or [],
-            **{key: payload[key] for key in ("allow_location_change", "risk_policy") if key in payload},
+            **{key: payload[key] for key in ("allow_location_change", "risk_policy", "min_window_hours") if key in payload},
             "profile_context": payload.get("profile_context") or {},
             "metadata": payload.get("metadata") or {},
         }
@@ -478,7 +492,7 @@ def _recommend_mission_task_windows(payload: dict[str, Any], context: ToolExecut
             {
                 "expected_version": _task_operation_version(db, current_user, context, payload, "recommend_task"),
                 "scan_hours": payload.get("scan_hours") or 72,
-                "min_window_hours": payload.get("min_window_hours") or 2,
+                "min_window_hours": payload.get("min_window_hours"),
                 **{key: payload[key] for key in ("search_enabled", "allow_location_change", "candidate_locations", "risk_policy") if key in payload},
             }
         )

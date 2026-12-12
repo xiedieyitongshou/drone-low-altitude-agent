@@ -110,6 +110,8 @@ def response_for(state, version=None):
     result.search = {key: deepcopy(state.get(key)) for key in ("schema_version", "search_id", "search_revision",
         "original_location", "allow_location_change", "candidate_locations", "flow_status", "outcome",
         "alternative_search_count", "expires_at", "constraints_fingerprint", "task_id", "range_start", "range_end")}
+    if state.get("primary_locations"):
+        result.search.update(search_kind="comparison", primary_locations=deepcopy(state["primary_locations"]))
     result.primary_result = deepcopy(state.get("primary_result"))
     result.location_results = deepcopy(state.get("location_results", []))
     result.message = state.get("message", "")
@@ -120,6 +122,7 @@ def response_for(state, version=None):
 
 
 def _decide(state):
+    comparison = bool(state.get("primary_locations"))
     if state["allow_location_change"] is False:
         state.update(flow_status="finished", outcome="no_feasible_window", message="原地点在本次评估范围内没有满足条件的窗口；按你的要求不更换地点。")
     elif state["allow_location_change"] is None:
@@ -129,12 +132,14 @@ def _decide(state):
     else:
         state.update(flow_status="alternative_ready", outcome=None, message="原地点无可行窗口，准备在相同条件下搜索一次备选地点。")
     reason = (state.get("primary_result") or {}).get("empty_reason")
+    if comparison:
+        state["message"] = state["message"].replace("原地点", "本轮比选的地点").replace("候选地点", "尚未检查的备选地点")
     if reason:
         state["message"] = f"{reason} {state['message']}"
 
 
-def _candidates(values, original):
-    seen = {original.strip().casefold()}
+def _candidates(values, original, excluded=()):
+    seen = {str(value).strip().casefold() for value in (original, *excluded)}
     result = []
     for value in values:
         value = value.strip()
@@ -151,18 +156,21 @@ def _identify(result, location, stage):
     location_id = result.weather.location.location_id if result.weather else None
     for window in result.recommendation.recommended_windows:
         window.window_id, window.recommendation_id = uuid4().hex, batch
-        window.location, window.location_id, window.source_stage = location, location_id, stage
+        window.location = window.location or location
+        window.location_id = window.location_id or location_id
+        window.source_stage = stage
     result.request["recommendation_id"] = batch
 
 
 def start_search(*, db, user_id, payload: RecommendationSearchRequest, operation_key: str,
-                 task_id=None, expected_version=None, auto_continue=True, primary_recommender=None):
+                 task_id=None, expected_version=None, auto_continue=True, primary_recommender=None, primary_locations=None):
     operation = "recommendation.start"
     with operation_execution_guard(user_id=user_id, operation=operation, key=operation_key, db=db) as admitted:
         if not admitted:
             raise RecommendationSearchError("本次推荐正在执行，请稍后刷新。")
         receipt = claim_operation(db=db, user_id=user_id, operation=operation, key=operation_key,
-            payload={"request": payload.model_dump(mode="json"), "task_id": task_id, "expected_version": expected_version})
+            payload={"request": payload.model_dump(mode="json"), "task_id": task_id, "expected_version": expected_version,
+                **({"primary_locations": primary_locations} if primary_locations else {})})
         binding = receipt.response_json
         if binding:
             search_id = binding["search_id"]
@@ -185,6 +193,10 @@ def start_search(*, db, user_id, payload: RecommendationSearchRequest, operation
             flow_status="primary_running", outcome=None, created_at=_now().isoformat(),
             expires_at=(_now() + timedelta(minutes=15)).isoformat(), location_results=[], result=None,
             constraints_fingerprint=sha256(json.dumps(request, sort_keys=True).encode()).hexdigest())
+        if primary_locations:
+            state["primary_locations"] = list(primary_locations)
+            state["candidate_locations"] = _candidates(payload.candidate_locations, payload.location, primary_locations)
+            state["constraints_fingerprint"] = sha256(json.dumps({"request": request, "primary_locations": primary_locations}, sort_keys=True).encode()).hexdigest()
         _deadline(state)
         receipt = db.get(OperationRequest, search_id)
         receipt.response_json = {"search_id": search_id, "initial_state": deepcopy(state)}
@@ -197,12 +209,17 @@ def start_search(*, db, user_id, payload: RecommendationSearchRequest, operation
         try:
             result = (primary_recommender or build_recommendation_response)(RecommendationRequest.model_validate(request))
             check_execution_budget()
-            _identify(result, payload.location, "primary")
+            _identify(result, payload.location, "comparison" if primary_locations else "primary")
             state["primary_result"] = result.model_dump(mode="json")
             state["result"] = result.model_dump(mode="json")
             state["range_start"], state["range_end"] = result.request.get("range_start"), result.request.get("range_end")
-            if result.recommendation.recommended_windows:
+            if result.request.get("comparison_incomplete"):
+                state.update(flow_status="finished", outcome="data_unavailable" if result.request.get("comparison_all_unavailable") else "partial_result",
+                    message="比选地点存在数据不足，不能认定全部无可行方案。请查看已完成结果或主动重新比选。")
+            elif result.recommendation.recommended_windows:
                 state.update(flow_status="finished", outcome="found_primary", message="已找到原地点满足条件的窗口。")
+                if primary_locations:
+                    state["message"] = "已找到满足任务要求的比选方案，请确认执行地点和窗口。"
             else:
                 _decide(state)
         except Exception as exc:
@@ -262,7 +279,7 @@ def continue_search(*, db, user_id, search_id, payload: RecommendationSearchCont
         if "allow_location_change" in payload.model_fields_set:
             state["allow_location_change"] = payload.allow_location_change
         if payload.candidate_locations is not None:
-            state["candidate_locations"] = _candidates(payload.candidate_locations, state["original_location"])
+            state["candidate_locations"] = _candidates(payload.candidate_locations, state["original_location"], state.get("primary_locations", []))
         _decide(state)
         if state["flow_status"] == "alternative_ready" and auto_continue:
             state.update(alternative_search_count=1, flow_status="alternative_running")
@@ -282,7 +299,9 @@ def continue_search(*, db, user_id, search_id, payload: RecommendationSearchCont
 def _search_alternatives(state):
     windows, details = [], []
     primary = RecommendationResponse.model_validate(state["primary_result"])
-    seen = {primary.weather.location.location_id} if primary.weather else set()
+    seen = set(primary.request.get("checked_location_ids", []))
+    if primary.weather:
+        seen.add(primary.weather.location.location_id)
     fixed_range = (state["range_start"], state["range_end"]) if state.get("range_start") and state.get("range_end") else None
     for location in state["candidate_locations"]:
         try:

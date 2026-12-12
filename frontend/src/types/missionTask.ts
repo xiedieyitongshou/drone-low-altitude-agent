@@ -6,6 +6,7 @@ export type MissionTaskStatus = 'draft' | 'evaluated' | 'scheduled' | 'recheck' 
 
 export type MissionTaskCreateRequest = {
   allow_location_change?: boolean | null
+  min_window_hours?: number
   risk_policy?: 'non_prohibited' | 'suitable_only'
   title: string
   purpose?: string | null
@@ -40,6 +41,7 @@ export type MissionTaskSelectWindowRequest = {
 
 export type MissionTaskResponse = {
   allow_location_change?: boolean | null
+  min_window_hours?: number
   risk_policy?: string
   id: string
   version: number | null

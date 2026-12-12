@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { isAxiosError } from 'axios'
 import type { FormEvent } from 'react'
 import {
+  compareMissionTaskLocations,
   createMissionTask,
   evaluateMissionTask,
   getMissionTask,
@@ -53,6 +54,7 @@ const taskTypeOptions: Array<{ value: TaskType; label: string }> = [
 type CreateTaskForm = {
   allow_location_change: boolean | null
   risk_policy: 'non_prohibited' | 'suitable_only'
+  min_window_hours: number
   title: string
   purpose: string
   location: string
@@ -72,6 +74,7 @@ type LastAction =
 const initialForm: CreateTaskForm = {
   allow_location_change: null,
   risk_policy: 'non_prohibited',
+  min_window_hours: 2,
   title: '',
   purpose: '',
   location: '',
@@ -97,6 +100,7 @@ export function MissionTasksPage() {
     if (!pending) return initialForm
     const payload = pending.payload
     return {
+      min_window_hours: payload.min_window_hours ?? 2,
       allow_location_change: payload.allow_location_change ?? null, risk_policy: payload.risk_policy ?? 'non_prohibited',
       title: payload.title, purpose: payload.purpose ?? '', location: payload.location ?? '',
       date: payload.date ?? '', start_time: payload.start_time ?? '', end_time: payload.end_time ?? '',
@@ -125,6 +129,7 @@ export function MissionTasksPage() {
     () => readLatestRecommendation(selectedTask?.metadata),
     [selectedTask],
   )
+  useEffect(() => { setRecommendationMinHours(selectedTask?.min_window_hours ?? 2) }, [selectedTask?.id, selectedTask?.min_window_hours])
   const recommendedWindows = latestRecommendation?.recommendation.recommended_windows ?? []
   const totalPages = Math.max(Math.ceil(total / PAGE_SIZE), 1)
 
@@ -233,6 +238,7 @@ export function MissionTasksPage() {
         candidate_locations: splitCsv(form.candidate_locations),
         allow_location_change: form.allow_location_change,
         risk_policy: form.risk_policy,
+        min_window_hours: form.min_window_hours,
       })
       const created = await createMissionTask(submission.payload, submission.key)
       completeSubmission('task.create', user.id, submission.key)
@@ -499,6 +505,7 @@ export function MissionTasksPage() {
                 />
               </label>
               <label><span>原地点无窗口时</span><select value={form.allow_location_change === null ? '' : String(form.allow_location_change)} onChange={e => setForm(current => ({...current, allow_location_change: e.target.value === '' ? null : e.target.value === 'true'}))}><option value="">届时询问我</option><option value="true">允许搜索候选地点</option><option value="false">不允许换地点</option></select></label>
+              <label><span>任务最短连续小时数</span><input type="number" min={1} max={24} value={form.min_window_hours} onChange={e => setForm(current => ({...current, min_window_hours: Number(e.target.value)}))} /></label>
               <label><span>可接受风险</span><select value={form.risk_policy} onChange={e => setForm(current => ({...current, risk_policy: e.target.value as CreateTaskForm['risk_policy']}))}><option value="non_prohibited">适飞与慎飞（标明风险）</option><option value="suitable_only">只接受适飞</option></select></label>
             </div>
             <label>
@@ -579,7 +586,12 @@ export function MissionTasksPage() {
               >
                 {runningActions.has('recommend') ? '推荐中...' : '推荐窗口'}
               </button>
-              <label>最短连续小时数 <input aria-label="任务推荐最短连续小时数" type="number" min={1} max={24} value={recommendationMinHours} onChange={e => setRecommendationMinHours(Number(e.target.value))} /></label>
+              <button type="button" disabled={!canRunSchedulingAction(selectedTask) || runningActions.has('compare')}
+                onClick={() => { void runTaskAction('compare', async () => ({kind: 'recommendation',
+                  result: await compareMissionTaskLocations(selectedTask.id, currentTaskVersion(selectedTask), recommendationMinHours)})) }}>
+                {runningActions.has('compare') ? '比选中...' : '比选任务地点'}
+              </button>
+              <label>本次推荐/比选最短连续小时数 <input aria-label="任务推荐最短连续小时数" type="number" min={1} max={24} value={recommendationMinHours} onChange={e => setRecommendationMinHours(Number(e.target.value))} /></label>
               <button
                 type="button"
                 disabled={!canRunSchedulingAction(selectedTask) || runningActions.has('preflight')}
@@ -635,6 +647,13 @@ export function MissionTasksPage() {
                 <div className="empty-panel">当前任务尚未选择执行窗口。</div>
               )}
 
+              {latestRecommendation?.comparison && <section aria-label="任务地点比选结果">
+                <h3>首轮任务地点比选结果</h3>
+                {latestRecommendation.comparison.comparisons.map(item => <p key={item.location}>
+                  {item.location}：{!item.available ? '数据不足' : item.feasible ? '满足任务要求' : '不满足任务要求'}
+                  {item.overall_decision ? ` / ${item.overall_decision}` : ''}
+                </p>)}
+              </section>}
               {latestRecommendation && <RecommendationContinuation key={latestRecommendation.search?.search_id} result={latestRecommendation} onContinue={async payload => {
                 if (!selectedTask || !latestRecommendation.search) return
                 await runTaskAction('recommend', async () => ({kind: 'recommendation', result: await continueTaskRecommendation(
@@ -821,6 +840,7 @@ function actionSuccessText(action: string, failed = false) {
   const labels: Record<string, string> = {
     evaluate: `${prefix}完成评估`,
     recommend: `${prefix}完成窗口推荐`,
+    compare: `${prefix}完成地点比选`,
     preflight: `${prefix}完成执行前复核`,
     complete: `${prefix}标记完成`,
     cancel: `${prefix}取消任务`,

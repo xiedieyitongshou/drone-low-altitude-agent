@@ -438,7 +438,7 @@ def _orchestrate_task_query_legacy(
         return _handle_agent_parse_error(query=query, session_id=session_id, user_id=normalized_user_id, error=exc)
 
     try:
-        if parsed_result.intent in {"recommend", "recommend_task"} and db is not None:
+        if parsed_result.intent in {"recommend", "recommend_task", "compare_task"} and db is not None:
             return _legacy_recommendation_search(parsed_result, query=query, session_id=session_id,
                 user_id=normalized_user_id, db=db, cached_context=cached_context)
         if parsed_result.intent == "evaluate":
@@ -1001,7 +1001,7 @@ def _enrich_task_session_context_from_results(parsed: dict[str, object], tool_re
             if version:
                 enriched.update(expected_version=version, current_task_version=version)
         if result.tool_name in {"create_mission_task", "select_mission_task_window", "evaluate_mission_task",
-                                "preflight_check_mission_task", "recommend_mission_task_windows", "recommend_alternative_windows"}:
+                                "preflight_check_mission_task", "recommend_mission_task_windows", "compare_mission_task_locations", "recommend_alternative_windows"}:
             result_task_id = data.get("id") or (data.get("request") or {}).get("task_id")
             if result_task_id and result_task_id != enriched.get("last_recommendation_task_id"):
                 enriched.pop("last_recommended_windows", None)
@@ -1023,7 +1023,7 @@ def _enrich_task_session_context_from_results(parsed: dict[str, object], tool_re
             selected_window = data.get("selected_window")
             if isinstance(selected_window, dict) and selected_window.get("rank"):
                 enriched["selected_window_rank"] = selected_window["rank"]
-        if result.tool_name in {"recommend_mission_task_windows", "recommend_alternative_windows"} and (data.get("request") or {}).get("task_id"):
+        if result.tool_name in {"recommend_mission_task_windows", "compare_mission_task_locations", "recommend_alternative_windows"} and (data.get("request") or {}).get("task_id"):
             enriched["last_recommendation_task_id"] = (data.get("request") or {}).get("task_id")
             recommendation = data.get("recommendation")
             if isinstance(recommendation, dict):
@@ -1047,6 +1047,7 @@ def _is_mission_task_intent(intent: str | None) -> bool:
         "create_task",
         "evaluate_task",
         "recommend_task",
+        "compare_task",
         "select_task_window",
         "preflight_check_task",
     }
@@ -1059,6 +1060,7 @@ def _build_legacy_mission_task_message(intent: str, success: bool) -> str:
         "create_task": "已创建任务单。",
         "evaluate_task": "已完成任务单风险评估。",
         "recommend_task": "已完成任务单窗口推荐。",
+        "compare_task": "已完成任务单地点比选。",
         "select_task_window": "已选择任务单执行窗口。",
         "preflight_check_task": "已完成任务单执行前复核。",
     }
@@ -1131,8 +1133,13 @@ def _parse_task_query(
         parse_query = parse_query.replace("只能在", "在").replace("只在", "在")
         parse_query = re.sub(r"(?:的)?(?:飞行|执行)?窗口\s*[，,。]*$", "", parse_query)
     result = _parse_task_query_base(parse_query, context=clean_context or None, defer_context_merge=defer_context_merge)
-    if result.intent in {"recommend", "recommend_task", "create_task"}:
+    if result.intent in {"recommend", "recommend_task", "compare_task", "create_task"}:
         result.parsed.update(options)
+        if result.intent == "compare_task" and options.get("candidate_locations"):
+            import re
+            if not re.search(r"不行|没.{0,3}窗口|无窗口|可以去", query) and len(options["candidate_locations"]) >= 2:
+                result.parsed["locations"] = options["candidate_locations"]
+                result.parsed.pop("candidate_locations", None)
         if result.intent == "recommend":
             from app.services.nl_parser import _detect_time_range, _detect_period_window
             start, end = _detect_time_range(query)
