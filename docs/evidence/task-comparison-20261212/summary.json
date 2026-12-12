@@ -2268,5 +2268,30 @@
     "app/schemas/comparison.py": "1dad2a03299743137d84bce000efa536c7b64589a2655defdfeb9e324f61ac69",
     "tests/test_task_location_comparison.py": "e32588fb7a31ccb54351a39e31478fff9b3e51d87063f1f88b3c82b976702516",
     "tests/test_deepseek_task_comparison_live.py": "32793f16fdce7462f1c96ed77581ce7e09dc79cde95fccd94148e4fe00780542"
+  },
+  "presentation_followup": {
+    "pytest": {
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "16.222"
+    },
+    "junit_sha256": "53a20124e69b64752ffe6b8a4aded53453399002a13554910440de4120b163d7",
+    "browser_passed": 5,
+    "scope": "Correct compare_task business endpoint on continuation and legacy Agent readable window rendering; search algorithm unchanged.",
+    "sources_sha256": {
+      "app/services/recommendation_language.py": "a9d8093527242a35d322f11bedbbf7919eacd3fd7f5ac8fdd5b44e7027c532f7",
+      "frontend/src/pages/AgentPage.tsx": "4a3e3ad5a555866449e8837c3bd6e4556c4ec7ef48b0e5d2d054b359e2b1f901",
+      "frontend/src/components/ParsedRequestPanel.tsx": "f2e389970da10e16c1860ba90aca46f5f1335464cd9fb4f16bd8278fa51c0d60"
+    }
+  },
+  "core_ci": {
+    "commit": "07d172f2de046165e66eb4c8b9afc1428a7fc838",
+    "run_id": 48936096800,
+    "conclusion": "success",
+    "backend_passed": 733,
+    "backend_skipped": 14,
+    "fast_eval_passed": 4
   }
 }

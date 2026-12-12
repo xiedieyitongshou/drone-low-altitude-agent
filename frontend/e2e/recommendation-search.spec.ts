@@ -143,3 +143,21 @@ for (const found of [true, false]) {
     expect(continueCalls).toBe(found ? 0 : 1)
   })
 }
+
+test('Agent displays task-comparison windows for a legacy response', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('drone_agent_access_token', 'isolated-compare'))
+  await page.route('**/test-api/**', route => {
+    const path = new URL(route.request().url()).pathname.replace('/test-api', '')
+    if (path === '/auth/me') return route.fulfill({json: {id: 'search-owner', username: 'owner', role: 'user', is_active: true}})
+    if (path === '/agent/query') return route.fulfill({json: {
+      success: true, user_id: 'search-owner', session_id: 'compare-agent', intent: 'compare_task', parser_source: 'llm',
+      target_endpoint: '/tasks/{task_id}/compare', parsed: {task_id: 'search-task'}, warnings: [], message: '已找到满足任务要求的窗口。',
+      result: recommendation(true, 6), agent_runtime: {mode: 'legacy', status: 'completed'},
+    }})
+    return route.abort()
+  })
+  await page.goto('/agent')
+  await page.getByRole('button', {name: '发送请求', exact: true}).click()
+  await expect(page.getByRole('heading', {name: /首选窗口/})).toBeVisible()
+  await expect(page.getByRole('region', {name: '本次理解的条件'})).toContainText('比选任务地点')
+})

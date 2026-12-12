@@ -201,6 +201,14 @@ def test_comparison_cannot_silently_relax_saved_task_constraints(operation_facto
         assert not calls
 
 
+@pytest.mark.parametrize("intent,expected", [("compare_task", "/tasks/{task_id}/compare"), ("recommend", "/cruise/recommend")])
+def test_completed_search_continuation_keeps_its_business_route(intent, expected):
+    from app.services.recommendation_language import parse_search_followup
+    parsed = parse_search_followup("继续", {"search_id": "search", "intent": intent, "current_task_id": "task"})
+    assert parsed.target_endpoint == expected
+    assert parsed.parsed.get("task_id") == ("task" if intent == "compare_task" else None)
+
+
 def test_http_requires_identity_and_persists_constraints(operation_client, monkeypatch):
     provider(monkeypatch, {"广州": ["适飞"]*4})
     task = operation_client.post("/tasks", json={"title":"比选", "location":"深圳", "candidate_locations":["广州"],

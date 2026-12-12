@@ -61,5 +61,6 @@ def parse_search_followup(query, context):
     else:
         parsed.pop("task_id", None)
     intent = "compare_task" if source_intent == "compare_task" else "recommend_task" if task_id else "recommend"
-    return ParsedTaskRequest(intent=intent, target_endpoint="/tasks/{task_id}/recommend" if intent == "recommend_task" else "/cruise/recommend",
+    endpoint = "/tasks/{task_id}/compare" if intent == "compare_task" else "/tasks/{task_id}/recommend" if intent == "recommend_task" else "/cruise/recommend"
+    return ParsedTaskRequest(intent=intent, target_endpoint=endpoint,
         parsed=parsed, warnings=[], context_used=True)

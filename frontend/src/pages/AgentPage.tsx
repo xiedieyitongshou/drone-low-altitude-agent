@@ -277,7 +277,7 @@ function AgentReadableAnswer({ response }: { response: AgentQueryResponse }) {
     return <EvaluationAnswer response={response} payload={payload} explanation={explanation} />
   }
 
-  if (response.intent === 'recommend' || response.intent === 'recommend_task' || toolName === 'recommend_flight_windows') {
+  if (response.intent === 'recommend' || response.intent === 'recommend_task' || response.intent === 'compare_task' || toolName === 'recommend_flight_windows') {
     return <RecommendationAnswer response={response} payload={payload} explanation={explanation} />
   }
 

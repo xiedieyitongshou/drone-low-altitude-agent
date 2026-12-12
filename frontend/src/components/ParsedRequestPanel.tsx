@@ -7,7 +7,7 @@ const fields: Record<string, string> = {
 }
 const intents: Record<string, string> = {
   evaluate: '评估飞行条件', recommend: '推荐飞行窗口', compare: '比较候选地点',
-  create_task: '创建任务', evaluate_task: '评估任务', recommend_task: '推荐任务窗口',
+  create_task: '创建任务', evaluate_task: '评估任务', recommend_task: '推荐任务窗口', compare_task: '比选任务地点',
   select_task_window: '选择任务窗口', preflight_check_task: '执行前复核',
   knowledge: '查询知识', history: '查询历史', explain: '解释规则',
 }
