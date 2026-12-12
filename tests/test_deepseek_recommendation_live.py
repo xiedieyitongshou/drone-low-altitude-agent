@@ -55,6 +55,20 @@ def verify_windows(case, payload):
         case.check("server_window_identity_present", bool(window["window_id"]) and bool(window["recommendation_id"]))
 
 
+def test_deepseek_single_location_returns_primary_window(live_case):
+    case = live_case
+    response = query(case, f"推荐广州{case.day_text}14:00到18:00的巡检窗口，至少连续2小时，只要适飞")
+    tool_result(case, response, "recommend_flight_windows")
+    result = final_result(case, response)
+    case.check("standalone_recommendation_returns_directly", response.intent == "recommend"
+        and response.agent_runtime["plan_actions"] == ["call_tool", "respond_directly"]
+        and not result["requires_clarification"] and result["search"]["outcome"] == "found_primary"
+        and result["search"]["alternative_search_count"] == 0 and not result["search"]["task_id"])
+    case.check("standalone_recommendation_only_queries_requested_location", hourly_counts(case) == {"广州": 1})
+    verify_windows(case, result)
+    case.completed = True
+
+
 def test_deepseek_no_window_clarification(live_case):
     case = live_case
     case.weather_wind_by_location = {"深圳": "100", "佛山": "100"}

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import pytest
 
 
-@pytest.mark.parametrize("suite,expected", [("regression", 5), ("recommendation", 7), ("task-comparison", 2)])
+@pytest.mark.parametrize("suite,expected", [("regression", 5), ("recommendation", 8), ("task-comparison", 4)])
 def test_deepseek_scenarios_with_fixture_model_and_real_tools(suite, expected):
     root = Path(__file__).resolve().parents[1]
     # A subprocess ensures every SessionLocal import binds to the temporary DB.

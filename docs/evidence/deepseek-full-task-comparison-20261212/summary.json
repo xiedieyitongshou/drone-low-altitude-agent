@@ -1,0 +1,3236 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "runs": [
+    {
+      "metadata": {
+        "run_id": "3e57faf4f6b24541b2679e44edc74415",
+        "model": "deepseek-v4-flash",
+        "provider": "deepseek",
+        "suite": "all",
+        "expected_cases": 17,
+        "test_sources_sha256": {
+          "scripts/deepseek_regression_eval.py": "9bca964d737b820c5d2af6f2ff678c526c2ab865b6d324486900c9f01a3fa8f0",
+          "tests/test_deepseek_recommendation_live.py": "43676153d0d604a326e0e4ac93e4e5cd216fc7e5b3c995f3befda1dc70d5d66d",
+          "tests/test_deepseek_regression.py": "b4aab8a3651e028b967bc0afb9437e8d8f877d04db76130b2852b75709461e35",
+          "tests/test_deepseek_task_comparison_live.py": "5ad31c7cbb9c20327da9410dd6b0d2e68ac9d87ecf5ebfafe4dc261a803a6e89"
+        },
+        "production_sources_sha256": {
+          "app/services/llm_task_parser.py": "494b89a7833f1b1a64036ce0516b32056dd3dbf41c0e6e7c8697c1958dd78f49",
+          "app/services/task_orchestrator.py": "f0a7aa6441bc42edd7330967b4bf3d4fc259a41d6eee07558b90e8bd00ce0ae9",
+          "app/services/semantic_validation.py": "609a94caed615c21889d32579950c850006c7a19c4b0a8a7ac181765aee7c020",
+          "app/services/mission_task_comparison.py": "15103b545460c3d1f02a6cb036b63d1e9eab7c834cf3be9b62ba0edc38eb7c77",
+          "app/services/comparison/location_comparison.py": "110cfcd8124c0a5f30d9af9a016a01b109d775644a0ab168205b45b0e5d5bd7e",
+          "app/agent/tools.py": "0fae366001c469248cb53818d2476bedc66dac2d8b7779da77c9a080114d829f",
+          "app/services/mission_task_execution.py": "a884e56c7b7ab206d7e99bd4a45f7e48097f4d816b04e7a4661834b3bedcb375",
+          "app/schemas/mission_task.py": "93cc4ed45fe64a112696b9c0ba413641196c113c82d0b64b9020199bb8da14fa",
+          "app/schemas/comparison.py": "1dad2a03299743137d84bce000efa536c7b64589a2655defdfeb9e324f61ac69",
+          "main.py": "5d508398a9960617169393cc46b3f3651e6288bb0e91f21afcfb1e9a8cf91a15",
+          "app/services/recommendation_search.py": "feec4d7bcd30a3d5dc81427156eec70ffc548435fbb3e4a3bdd50fa605f2df3e",
+          "app/services/recommendation_language.py": "a9d8093527242a35d322f11bedbbf7919eacd3fd7f5ac8fdd5b44e7027c532f7",
+          "app/agent/planner.py": "47dad7b89d14cd2dc47eb02b44018752e309f061e1168d004013b52ac65813b1"
+        },
+        "base_url": "https://api.deepseek.com",
+        "source_commit": "f83e2cdec04001866f8e1eef4a6f458cfbdc8c98",
+        "working_tree_changed": true,
+        "weather": "fixed local provider responses",
+        "database": "disposable SQLite",
+        "model_scope": "task parser only; explanation and relevance-review LLM calls disabled",
+        "total_cases": 17,
+        "passed_cases": 17,
+        "real_model_responses": 40,
+        "model_request_attempts": 40,
+        "model_attempt_latency_ms": {
+          "count": 40,
+          "includes_failed_attempts": true,
+          "min": 1971.734,
+          "median": 3298.9795,
+          "max": 6676.289
+        },
+        "passed": true
+      },
+      "pytest_seconds": 155.89,
+      "scenario_assertions": 365,
+      "request_turns": 56,
+      "no_model_turns": 16,
+      "controlled_format_injections": 3,
+      "controlled_location_omissions": 1,
+      "local_raw_directory": "data/eval-reports/deepseek-full-task-comparison-20261212/3e57faf4f6b24541b2679e44edc74415",
+      "raw_file_sha256": {
+        "case-test_deepseek_alternatives_exhausted.json": "36e30105b20511dde4aecfcdf7d8a28150e5d42307de1823569a6cba32c63de1",
+        "case-test_deepseek_clarification_continuation.json": "57165c1477a8ee536dd9631838c7c30c5bb191f9d7f359657db55c996a5b172d",
+        "case-test_deepseek_create_task_location_omission_recovery.json": "9ee9217c259c9637ef2860e2579d619ee27174de29a42b71e1721bc08c19803d",
+        "case-test_deepseek_invalid_model_format.json": "423727820a5b6384fc8353bdb28aa5963b8187d40abac7ef5770ee9fdd776ae9",
+        "case-test_deepseek_modify_conditions.json": "a85617a352b33f3332da32bf9f493539c49c61842c37fd55d6ca1aad1f0f1f43",
+        "case-test_deepseek_no_window_clarification.json": "2925ada5687e07c7b796b74962a46bbd27e230735e1e0c76590cdfd014d25f2f",
+        "case-test_deepseek_no_window_decline.json": "3419bd3e42082ee1961a6e963025932fbdb1f57c9d3fad1886363b0b94b139cd",
+        "case-test_deepseek_one_alternative_batch.json": "01e38830a057c658b98fd9a73f320da4fcb9a373eadc6a5cd760c1456dddede9",
+        "case-test_deepseek_rule_fallback.json": "91bc4605126f4eba53a3002fdad9314728102a0d8289495c11769857397ceb8c",
+        "case-test_deepseek_single_location_returns_primary_window.json": "8e9f45a1af8de05b300fbc824f1ff0db569af1d7a757e1cb0554bbad5494b9f6",
+        "case-test_deepseek_task_comparison_returns_feasible_windows_directly[legacy].json": "c0f8d98d6f68cff3387e9b7388d0337be54553561c82eeccfd10cf76dfb45588",
+        "case-test_deepseek_task_comparison_returns_feasible_windows_directly[loop].json": "d26ffce9ac0e2711f56d67b0c8405e049e5b3dfde9f8e17c48e09c63b7875e8d",
+        "case-test_deepseek_task_comparison_then_once_alternatives[legacy].json": "4ba39d9e2d90f219c119b848c4804e7313a83f46b283b5e7011aaa24cd42044e",
+        "case-test_deepseek_task_comparison_then_once_alternatives[loop].json": "8172ccbd3f719d076059816aa43cfa6e9beed517af407e3380fbc090f345a33f",
+        "case-test_deepseek_task_no_window_select_and_preflight[legacy].json": "f8d0105bd9b2739a5ddbff88025d1f36b6f48521bfbae7e1ba73772d8e74024a",
+        "case-test_deepseek_task_no_window_select_and_preflight[loop].json": "fa3b905bc96a8945492fd36714e0a31c7b552da9c6dfa43c7ca13038e1ec1ed2",
+        "case-test_deepseek_task_operations.json": "c6a84c6b72bd465287bca5e9d85dd29f8095658e80aaa9d445c0a71167fc730c",
+        "junit.xml": "ef6dc9b69c0ec2913d368e8cfe736e5a5468578c172ba48040fede2def9ae9b3",
+        "summary.json": "7971e65cbdc1dec77aba56842e638ce033025994b7823c74f52b9e90beaf87ac"
+      },
+      "cases": [
+        {
+          "id": "test_deepseek_alternatives_exhausted",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_primary_request",
+              "passed": true
+            },
+            {
+              "name": "exhausted_scope_is_explicit",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "no_second_search_after_exhaustion",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "推荐深圳2026年12月13日14:00到18:00的巡检窗口，至少连续2小时，没窗口可以去广州和佛山",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_flight_windows",
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "no_feasible_window",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "继续",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "no_feasible_window",
+                "alternative_search_count": 1
+              }
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_clarification_continuation",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 2,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "asks_location",
+              "passed": true
+            },
+            {
+              "name": "does_not_execute_incomplete_request",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "inherited_tool_arguments",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "2026年12月13日下午14:00到16:00适合做无人机巡检吗？",
+              "success": false,
+              "intent": "evaluate",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "ask_clarification"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "地点是深圳，其他条件不变",
+              "success": true,
+              "intent": "evaluate",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "evaluate_flight_risk"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1
+          }
+        },
+        {
+          "id": "test_deepseek_create_task_location_omission_recovery",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "real_model_identified_creation_before_omission_injection",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "omitted_location_recovered_from_literal_primary",
+              "passed": true
+            },
+            {
+              "name": "one_model_response_without_extra_retry_or_question",
+              "passed": true
+            },
+            {
+              "name": "idempotent_replay_keeps_one_model_call",
+              "passed": true
+            },
+            {
+              "name": "one_task_with_primary_not_candidate",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 1,
+          "hourly_weather_counts": {}
+        },
+        {
+          "id": "test_deepseek_invalid_model_format",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 2,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "json_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "json_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "schema_output_not_executed",
+              "passed": true
+            },
+            {
+              "name": "schema_structured_clarification",
+              "passed": true
+            },
+            {
+              "name": "no_evaluation_write",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "深圳2026年12月13日14:00到16:00适合巡检吗？",
+              "success": false,
+              "intent": "unknown",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "ask_clarification"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "深圳2026年12月13日14:00到16:00适合巡检吗？",
+              "success": false,
+              "intent": "unknown",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "ask_clarification"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 2,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {}
+        },
+        {
+          "id": "test_deepseek_modify_conditions",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 2,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "parameters_overrode_prior_state",
+              "passed": true
+            },
+            {
+              "name": "evaluated_new_location",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "深圳2026年12月13日14:00到16:00适合做无人机巡检吗？",
+              "success": true,
+              "intent": "evaluate",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "evaluate_flight_risk"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "地点改成广州，时间改成15:00到17:00，任务改成测绘，日期不变",
+              "success": true,
+              "intent": "evaluate",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "evaluate_flight_risk"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1
+          }
+        },
+        {
+          "id": "test_deepseek_no_window_clarification",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "primary_request_used_real_model",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "only_primary_location_queried_before_permission",
+              "passed": true
+            },
+            {
+              "name": "primary_tool_completed_successfully",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "permission_alone_keeps_same_search",
+              "passed": true
+            },
+            {
+              "name": "no_weather_before_candidates",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "same_search_after_clarification",
+              "passed": true
+            },
+            {
+              "name": "one_alternative_batch",
+              "passed": true
+            },
+            {
+              "name": "primary_not_requeried",
+              "passed": true
+            },
+            {
+              "name": "continuation_is_explicit_rule_path",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "推荐深圳2026年12月13日14:00到18:00的巡检窗口，至少连续2小时，只要适飞",
+              "success": false,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "call_tool",
+                "ask_clarification"
+              ],
+              "tools": [
+                "recommend_flight_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {}
+            },
+            {
+              "query": "可以换地点",
+              "success": false,
+              "intent": "recommend",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "call_tool",
+                "ask_clarification"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [
+                "candidate_locations"
+              ],
+              "search": {}
+            },
+            {
+              "query": "试试广州和佛山，时间不变",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_no_window_decline",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "real_model_primary_request",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "decline_preserved",
+              "passed": true
+            },
+            {
+              "name": "no_alternative_batch",
+              "passed": true
+            },
+            {
+              "name": "no_feasible_window_in_original_scope",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "推荐深圳2026年12月13日14:00到18:00的巡检窗口，至少连续2小时",
+              "success": false,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "call_tool",
+                "ask_clarification"
+              ],
+              "tools": [
+                "recommend_flight_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {}
+            },
+            {
+              "query": "不能换地点",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "no_feasible_window",
+                "alternative_search_count": 0
+              }
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1
+          }
+        },
+        {
+          "id": "test_deepseek_one_alternative_batch",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "primary_used_real_model",
+              "passed": true
+            },
+            {
+              "name": "planner_emits_second_plan",
+              "passed": true
+            },
+            {
+              "name": "two_distinct_tools",
+              "passed": true
+            },
+            {
+              "name": "one_batch_three_locations",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            },
+            {
+              "name": "same_operation_replays_without_weather_or_model",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "new_operation_does_not_refund_search_count",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "推荐深圳2026年12月13日14:00到18:00的巡检窗口，至少连续2小时，没窗口可以去广州和佛山，只要适飞",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_flight_windows",
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "推荐深圳2026年12月13日14:00到18:00的巡检窗口，至少连续2小时，没窗口可以去广州和佛山，只要适飞",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "继续",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_rule_fallback",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_reported",
+              "passed": true
+            },
+            {
+              "name": "rule_fallback_succeeded",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "real_model_fault_was_injected",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "深圳2026年12月13日14:00到16:00适合巡检吗？",
+              "success": true,
+              "intent": "evaluate",
+              "parser_source": "llm_fallback_rule",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "evaluate_flight_risk"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 1,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1
+          }
+        },
+        {
+          "id": "test_deepseek_single_location_returns_primary_window",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 1,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "standalone_recommendation_returns_directly",
+              "passed": true
+            },
+            {
+              "name": "standalone_recommendation_only_queries_requested_location",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "推荐广州2026年12月13日14:00到18:00的巡检窗口，至少连续2小时，只要适飞",
+              "success": true,
+              "intent": "recommend",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_flight_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_primary",
+                "alternative_search_count": 0
+              }
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "广州": 1
+          }
+        },
+        {
+          "id": "test_deepseek_task_comparison_returns_feasible_windows_directly[legacy]",
+          "runtime": "legacy",
+          "passed": true,
+          "responses": 3,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "comparison_finishes_without_clarification",
+              "passed": true
+            },
+            {
+              "name": "only_comparison_tool_called",
+              "passed": true
+            },
+            {
+              "name": "feasible_comparison_never_starts_alternatives",
+              "passed": true
+            },
+            {
+              "name": "only_feasible_location_recommended",
+              "passed": true
+            },
+            {
+              "name": "each_initial_location_checked_once",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            },
+            {
+              "name": "comparison_does_not_apply_location_or_window",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "first_batch_window_can_be_selected",
+              "passed": true
+            },
+            {
+              "name": "selection_does_not_rerun_weather",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山，至少连续2小时，只要适飞",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "比选这个任务的候选地点",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": null,
+              "tools": [
+                "compare_mission_task_locations"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_primary",
+                "alternative_search_count": 0
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_task_comparison_returns_feasible_windows_directly[loop]",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 3,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "comparison_finishes_without_clarification",
+              "passed": true
+            },
+            {
+              "name": "only_comparison_tool_called",
+              "passed": true
+            },
+            {
+              "name": "feasible_comparison_never_starts_alternatives",
+              "passed": true
+            },
+            {
+              "name": "only_feasible_location_recommended",
+              "passed": true
+            },
+            {
+              "name": "each_initial_location_checked_once",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            },
+            {
+              "name": "comparison_does_not_apply_location_or_window",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "first_batch_window_can_be_selected",
+              "passed": true
+            },
+            {
+              "name": "selection_does_not_rerun_weather",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山，至少连续2小时，只要适飞",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "比选这个任务的候选地点",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "compare_mission_task_locations"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_primary",
+                "alternative_search_count": 0
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_task_comparison_then_once_alternatives[legacy]",
+          "runtime": "legacy",
+          "passed": true,
+          "responses": 4,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "comparison_used_model_and_new_task_tool",
+              "passed": true
+            },
+            {
+              "name": "each_initial_location_checked_once",
+              "passed": true
+            },
+            {
+              "name": "asks_only_after_completed_comparison_has_no_feasible_result",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "reused_existing_alternative_tool",
+              "passed": true
+            },
+            {
+              "name": "one_batch_preserves_comparison_and_constraints",
+              "passed": true
+            },
+            {
+              "name": "authorization_only_checks_new_location",
+              "passed": true
+            },
+            {
+              "name": "new_location_has_suitable_windows",
+              "passed": true
+            },
+            {
+              "name": "same_authorization_replays_without_tool_or_weather",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "continue_does_not_search_again",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "selected_location_and_window_applied",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "preflight_checks_selected_location",
+              "passed": true
+            },
+            {
+              "name": "initial_locations_not_repeated",
+              "passed": true
+            },
+            {
+              "name": "persisted_task_matches_choice",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山，至少连续2小时，只要适飞",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "比选这个任务的候选地点",
+              "success": false,
+              "intent": "compare_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": null,
+              "tools": [
+                "compare_mission_task_locations"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "awaiting_permission",
+                "outcome": "needs_clarification",
+                "alternative_search_count": 0
+              }
+            },
+            {
+              "query": "可以，试试中山，时间不变",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": null,
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "中山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "中山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "可以，试试中山，时间不变",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": null,
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "继续",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": null,
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "执行前复核这个任务",
+              "success": true,
+              "intent": "preflight_check_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "preflight_check_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "中山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "中山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1,
+            "中山": 2
+          }
+        },
+        {
+          "id": "test_deepseek_task_comparison_then_once_alternatives[loop]",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 4,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "comparison_used_model_and_new_task_tool",
+              "passed": true
+            },
+            {
+              "name": "each_initial_location_checked_once",
+              "passed": true
+            },
+            {
+              "name": "asks_only_after_completed_comparison_has_no_feasible_result",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "reused_existing_alternative_tool",
+              "passed": true
+            },
+            {
+              "name": "one_batch_preserves_comparison_and_constraints",
+              "passed": true
+            },
+            {
+              "name": "authorization_only_checks_new_location",
+              "passed": true
+            },
+            {
+              "name": "new_location_has_suitable_windows",
+              "passed": true
+            },
+            {
+              "name": "same_authorization_replays_without_tool_or_weather",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "continue_does_not_search_again",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "selected_location_and_window_applied",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "preflight_checks_selected_location",
+              "passed": true
+            },
+            {
+              "name": "initial_locations_not_repeated",
+              "passed": true
+            },
+            {
+              "name": "persisted_task_matches_choice",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山，至少连续2小时，只要适飞",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "比选这个任务的候选地点",
+              "success": false,
+              "intent": "compare_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "call_tool",
+                "ask_clarification"
+              ],
+              "tools": [
+                "compare_mission_task_locations"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {}
+            },
+            {
+              "query": "可以，试试中山，时间不变",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "中山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "中山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "可以，试试中山，时间不变",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "继续",
+              "success": true,
+              "intent": "compare_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {
+                "search_kind": "comparison",
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "执行前复核这个任务",
+              "success": true,
+              "intent": "preflight_check_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "preflight_check_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "中山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "中山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 1,
+            "佛山": 1,
+            "中山": 2
+          }
+        },
+        {
+          "id": "test_deepseek_task_no_window_select_and_preflight[legacy]",
+          "runtime": "legacy",
+          "passed": true,
+          "responses": 4,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "task_recommendation_used_real_model",
+              "passed": true
+            },
+            {
+              "name": "no_unauthorized_candidate_read",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_has_one_alternative_batch",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            },
+            {
+              "name": "recommendation_does_not_apply_location_or_window",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "location_and_window_applied_together",
+              "passed": true
+            },
+            {
+              "name": "task_version_advanced",
+              "passed": true
+            },
+            {
+              "name": "rank_resolved_to_server_window_id",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_called",
+              "passed": true
+            },
+            {
+              "name": "preflight_uses_chosen_location",
+              "passed": true
+            },
+            {
+              "name": "preflight_uses_chosen_window",
+              "passed": true
+            },
+            {
+              "name": "weather_count_confirms_no_primary_rerun",
+              "passed": true
+            },
+            {
+              "name": "final_task_state_consistent",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "给这个任务推荐窗口",
+              "success": false,
+              "intent": "recommend_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": null,
+              "tools": [
+                "recommend_mission_task_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {
+                "flow_status": "awaiting_permission",
+                "outcome": "needs_clarification",
+                "alternative_search_count": 0
+              }
+            },
+            {
+              "query": "可以，试试广州和佛山，时间不变",
+              "success": true,
+              "intent": "recommend_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": null,
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "执行前复核这个任务",
+              "success": true,
+              "intent": "preflight_check_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": null,
+              "plan_actions": null,
+              "tools": [
+                "preflight_check_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 2,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_task_no_window_select_and_preflight[loop]",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 4,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "clarifies_after_successful_empty_result",
+              "passed": true
+            },
+            {
+              "name": "task_recommendation_used_real_model",
+              "passed": true
+            },
+            {
+              "name": "no_unauthorized_candidate_read",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_has_one_alternative_batch",
+              "passed": true
+            },
+            {
+              "name": "has_alternative_windows",
+              "passed": true
+            },
+            {
+              "name": "window_belongs_to_authorized_location",
+              "passed": true
+            },
+            {
+              "name": "date_and_time_constraints_preserved",
+              "passed": true
+            },
+            {
+              "name": "minimum_duration_preserved",
+              "passed": true
+            },
+            {
+              "name": "window_is_suitable",
+              "passed": true
+            },
+            {
+              "name": "server_window_identity_present",
+              "passed": true
+            },
+            {
+              "name": "recommendation_does_not_apply_location_or_window",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "location_and_window_applied_together",
+              "passed": true
+            },
+            {
+              "name": "task_version_advanced",
+              "passed": true
+            },
+            {
+              "name": "rank_resolved_to_server_window_id",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "model_called_for_this_turn",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "preflight_uses_chosen_location",
+              "passed": true
+            },
+            {
+              "name": "preflight_uses_chosen_window",
+              "passed": true
+            },
+            {
+              "name": "weather_count_confirms_no_primary_rerun",
+              "passed": true
+            },
+            {
+              "name": "final_task_state_consistent",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到18:00的巡检任务，候选地点有广州和佛山",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "给这个任务推荐窗口",
+              "success": false,
+              "intent": "recommend_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "needs_clarification",
+              "plan_actions": [
+                "call_tool",
+                "ask_clarification"
+              ],
+              "tools": [
+                "recommend_mission_task_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [
+                "allow_location_change"
+              ],
+              "search": {}
+            },
+            {
+              "query": "可以，试试广州和佛山，时间不变",
+              "success": true,
+              "intent": "recommend_task",
+              "parser_source": "rule",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_alternative_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                },
+                {
+                  "operation": "lookup",
+                  "location": "佛山"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "佛山"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_alternative",
+                "alternative_search_count": 1
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "执行前复核这个任务",
+              "success": true,
+              "intent": "preflight_check_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "preflight_check_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "广州"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "广州"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 1,
+            "广州": 2,
+            "佛山": 1
+          }
+        },
+        {
+          "id": "test_deepseek_task_operations",
+          "runtime": "loop",
+          "passed": true,
+          "responses": 5,
+          "checks": [
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "task_created_as_draft",
+              "passed": true
+            },
+            {
+              "name": "idempotent_replay",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "assessment_matches_parameters",
+              "passed": true
+            },
+            {
+              "name": "fixed_weather_decision",
+              "passed": true
+            },
+            {
+              "name": "has_hourly_result",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "has_recommended_windows",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "received_nonempty_real_model_response",
+              "passed": true
+            },
+            {
+              "name": "request_succeeded",
+              "passed": true
+            },
+            {
+              "name": "real_model_parser_used",
+              "passed": true
+            },
+            {
+              "name": "runtime_completed",
+              "passed": true
+            },
+            {
+              "name": "expected_tool_only",
+              "passed": true
+            },
+            {
+              "name": "tool_succeeded",
+              "passed": true
+            },
+            {
+              "name": "current_task_argument",
+              "passed": true
+            },
+            {
+              "name": "database_status_and_version",
+              "passed": true
+            },
+            {
+              "name": "response_database_version_match",
+              "passed": true
+            },
+            {
+              "name": "one_owned_task",
+              "passed": true
+            },
+            {
+              "name": "preflight_conclusion_persisted",
+              "passed": true
+            }
+          ],
+          "turns": [
+            {
+              "query": "创建一个深圳2026年12月13日14:00到16:00的巡检任务",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "create_mission_task"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "创建一个深圳2026年12月13日14:00到16:00的巡检任务",
+              "success": true,
+              "intent": "create_task",
+              "parser_source": "llm",
+              "model_attempt_count": 0,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "评估一下这个任务",
+              "success": true,
+              "intent": "evaluate_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "evaluate_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "给这个任务推荐窗口",
+              "success": true,
+              "intent": "recommend_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "recommend_mission_task_windows"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {
+                "flow_status": "finished",
+                "outcome": "found_primary",
+                "alternative_search_count": 0
+              }
+            },
+            {
+              "query": "选择第一个窗口",
+              "success": true,
+              "intent": "select_task_window",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "select_mission_task_window"
+              ],
+              "weather_calls": [],
+              "missing_fields": [],
+              "search": {}
+            },
+            {
+              "query": "执行前复核这个任务",
+              "success": true,
+              "intent": "preflight_check_task",
+              "parser_source": "llm",
+              "model_attempt_count": 1,
+              "status": "completed",
+              "plan_actions": [
+                "call_tool",
+                "respond_directly"
+              ],
+              "tools": [
+                "preflight_check_mission_task"
+              ],
+              "weather_calls": [
+                {
+                  "operation": "lookup",
+                  "location": "深圳"
+                },
+                {
+                  "operation": "hourly",
+                  "location": "深圳"
+                }
+              ],
+              "missing_fields": [],
+              "search": {}
+            }
+          ],
+          "controlled_format_injections": 0,
+          "controlled_location_omissions": 0,
+          "hourly_weather_counts": {
+            "深圳": 3
+          }
+        }
+      ]
+    }
+  ],
+  "offline_harness_passed": 4
+}

@@ -15,9 +15,9 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "regression": (["tests/test_deepseek_regression.py"], 5),
-    "recommendation": (["tests/test_deepseek_recommendation_live.py"], 7),
-    "task-comparison": (["tests/test_deepseek_task_comparison_live.py"], 2),
-    "all": (["tests/test_deepseek_regression.py", "tests/test_deepseek_recommendation_live.py", "tests/test_deepseek_task_comparison_live.py"], 14),
+    "recommendation": (["tests/test_deepseek_recommendation_live.py"], 8),
+    "task-comparison": (["tests/test_deepseek_task_comparison_live.py"], 4),
+    "all": (["tests/test_deepseek_regression.py", "tests/test_deepseek_recommendation_live.py", "tests/test_deepseek_task_comparison_live.py"], 17),
 }
 
 
