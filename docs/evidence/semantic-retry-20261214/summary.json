@@ -1,0 +1,138 @@
+{
+  "verified_at": "2026-12-14T17:04:33.191442+08:00",
+  "frozen_prompt_schema_model_settings": true,
+  "same_original_dataset_gold_and_score": true,
+  "source_unchanged_during_final_batch": true,
+  "core_sha256": "04fb07b4e53117daab86cdc3d6210dda22fade2179a04f46fc28cc3c5523897b",
+  "suite_sha256": "b92802b243d46e2a30a4f7240be500bc3ecf3348a9ad2abc64fe39ffe512791d",
+  "score_function_sha256": "2add40b328f5d05aff28a9c2d946922d6ccdfbdbf9a85ed56beb4aad272e483d",
+  "before": {
+    "passed": 188,
+    "n": 189
+  },
+  "after": {
+    "n": 189,
+    "passed": 188,
+    "accuracy": 0.9947089947089947,
+    "median_seconds": 0.9943534000194632,
+    "p95_seconds": 1.3776048999861814,
+    "sum_seconds": 193.53455770009896,
+    "calls": 189,
+    "wrong_ready": 0,
+    "exceptions": 0,
+    "transport_failures": 0
+  },
+  "full_dialogue_sessions_passed": 12,
+  "fixed_ids": [
+    "task-02"
+  ],
+  "new_failure_ids": [
+    "units-01"
+  ],
+  "remaining_errors": [
+    {
+      "id": "units-01",
+      "query": "推荐滁州未来两天适合巡检的窗口，至少连续两小时",
+      "expected": {
+        "intent": "recommend",
+        "location": "滁州",
+        "date": "2026-12-13",
+        "task_type": "inspection",
+        "scan_hours": 48,
+        "min_window_hours": 2
+      },
+      "actual": {
+        "intent": "recommend",
+        "location": "滁州",
+        "task_type": "inspection",
+        "min_window_hours": 2,
+        "date": "2026-12-13"
+      },
+      "status": "needs_clarification",
+      "errors": [
+        "scan_hours: expected 48, got None",
+        "missing_fields: expected [], got ['scan_hours']",
+        "status: expected ['ready'], got 'needs_clarification'"
+      ],
+      "raw_payload": {
+        "action": "new",
+        "intent": "recommend",
+        "values": {
+          "place": "滁州",
+          "day": null,
+          "start": null,
+          "end": null,
+          "as_of": null,
+          "places": [],
+          "candidates": [],
+          "horizon": null,
+          "duration": 2,
+          "rank": null,
+          "kind": "inspection"
+        },
+        "z_evidence": {
+          "place": "滁州",
+          "as_of": "",
+          "kind": "巡检",
+          "horizon": "",
+          "duration": "至少连续两小时"
+        }
+      },
+      "model_request_identical_to_previous": true
+    }
+  ],
+  "host_tests_passed": 211,
+  "docker_tests_passed": 211,
+  "real_http": {
+    "sessions": 3,
+    "turns": 24,
+    "intent_passed": 24,
+    "tool_passed": 24,
+    "business_success": 24,
+    "original_failure_passed": 6,
+    "parser_sources": {
+      "semantic_v1": 21,
+      "rule": 3
+    },
+    "mocked_tools": false
+  },
+  "scope": "189-turn regression uses the unchanged parser/first-plan boundary; 24 HTTP turns use actual authenticated service, PostgreSQL, DeepSeek and weather/tools. No physical aircraft commands.",
+  "deployment": {
+    "local_service_verified": true,
+    "api_health_status": 200,
+    "frontend_health_status": 200,
+    "deployed_source_hashes_match_checkout": true,
+    "task_versions_match_database_and_both_session_snapshots": true
+  },
+  "publication_validation": {
+    "full_backend": {
+      "passed": 827,
+      "skipped": 17,
+      "total": 844
+    },
+    "evaluator_regression": {
+      "passed": 9,
+      "skipped": 0,
+      "total": 9
+    },
+    "fast_eval": {
+      "passed": 4,
+      "skipped": 0,
+      "total": 4
+    },
+    "portable_rule_control": {
+      "n": 189,
+      "passed": 26,
+      "accuracy": 0.13756613756613756,
+      "median_seconds": 0.0008216429996537045,
+      "p95_seconds": 0.023876459999883082,
+      "sum_seconds": 0.6619821139902342,
+      "calls": 0,
+      "wrong_ready": 12,
+      "exceptions": 0,
+      "transport_failures": 0
+    },
+    "application_source_unchanged_since_full_suite": true,
+    "tested_source_snapshot_tree": "7f4a972903c15bcb647da32c100e19c41351b5a9"
+  }
+}

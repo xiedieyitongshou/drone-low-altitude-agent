@@ -2,3 +2,7 @@
 docs/evidence/session-reliability-20261121/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Container log whitespace is part of the original captured evidence.
 docs/evidence/session-reliability-20261121/*.log -whitespace
+
+app/services/semantic_parser_core.py text eol=lf
+
+evals/semantic_parser/suite.json text eol=lf

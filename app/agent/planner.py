@@ -74,6 +74,8 @@ def plan_next_step(
             action=AgentPlanAction.ASK_CLARIFICATION,
             reason="required fields are missing before tool planning",
             missing_fields=missing_fields,
+            **({"metadata": {"clarification_message": state.parser_metadata["clarification_message"]}}
+               if state.parser_metadata.get("clarification_message") else {}),
         )
 
     intent = normalize_business_intent(state.current_intent)
@@ -115,7 +117,7 @@ def plan_next_step(
     return AgentPlan(
         action=AgentPlanAction.CALL_TOOL,
         tool_name=tool_name,
-        tool_input={**build_route_tool_input(route, state.task_draft),
+        tool_input={**_route_input(state, route),
             **({"search_enabled": True} if state.user_id and intent in {"recommend", "recommend_task", "compare_task"} else {})},
         reason=f"intent={intent} is ready and maps to tool={tool_name}",
         metadata={
@@ -138,4 +140,12 @@ def _resolve_missing_fields(state: AgentState) -> list[str]:
     route = get_business_route(intent)
     if route is None:
         return []
-    return resolve_route_missing_fields(route, state.task_draft)
+    return resolve_route_missing_fields(route, _route_input(state, route))
+
+
+def _route_input(state, route):
+    payload = build_route_tool_input(route, state.task_draft)
+    if state.parser_metadata.get("contract") == "semantic_v1":
+        from app.services.semantic_task_parser import execution_payload
+        payload = execution_payload(route.intent, payload, state.parser_metadata)
+    return payload

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "create",
+    "query": "创建镇江明天09:00到11:00的巡检任务",
+    "expected_intent": "create_task",
+    "expected_tool": "create_mission_task",
+    "http_status": 200,
+    "seconds": 0.8533301999559626,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "create_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "create_mission_task"
+    ],
+    "task_version": 1
+  },
+  {
+    "id": "recommend-before",
+    "query": "先给当前任务找些时间窗口，不要选定",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 0.9293261999846436,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "recommend-retry",
+    "query": "按原来的推荐条件再找一次窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_alternative_windows",
+    "http_status": 200,
+    "seconds": 0.04901790001895279,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "recommend_task",
+    "parser_source": "rule",
+    "actual_tools": [
+      "recommend_alternative_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "original-failure",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.9305979000055231,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 3
+  },
+  {
+    "id": "plain-retry",
+    "query": "原条件原样再跑一遍",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.9421197999618016,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 4
+  },
+  {
+    "id": "negated-evaluate",
+    "query": "不用重新评估，还是推荐当前任务的窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 1.7253528999863192,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 5
+  },
+  {
+    "id": "original-repeat",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 9.412735300022177,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 6
+  },
+  {
+    "id": "feasibility-variant",
+    "query": "这项任务可否安全飞行，请重新计算",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 19.16003999998793,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 1,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 7
+  },
+  {
+    "id": "create",
+    "query": "创建镇江明天09:00到11:00的巡检任务",
+    "expected_intent": "create_task",
+    "expected_tool": "create_mission_task",
+    "http_status": 200,
+    "seconds": 0.6950516999932006,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "create_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "create_mission_task"
+    ],
+    "task_version": 1
+  },
+  {
+    "id": "recommend-before",
+    "query": "先给当前任务找些时间窗口，不要选定",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 12.64063849998638,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "recommend-retry",
+    "query": "按原来的推荐条件再找一次窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_alternative_windows",
+    "http_status": 200,
+    "seconds": 0.05193160002818331,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "recommend_task",
+    "parser_source": "rule",
+    "actual_tools": [
+      "recommend_alternative_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "original-failure",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 1.2465177000267431,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 3
+  },
+  {
+    "id": "plain-retry",
+    "query": "原条件原样再跑一遍",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 1.0613778999540955,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 4
+  },
+  {
+    "id": "negated-evaluate",
+    "query": "不用重新评估，还是推荐当前任务的窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 1.0386982999625616,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 5
+  },
+  {
+    "id": "original-repeat",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.8789749999996275,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 6
+  },
+  {
+    "id": "feasibility-variant",
+    "query": "这项任务可否安全飞行，请重新计算",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.7868475999566726,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 2,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 7
+  },
+  {
+    "id": "create",
+    "query": "创建镇江明天09:00到11:00的巡检任务",
+    "expected_intent": "create_task",
+    "expected_tool": "create_mission_task",
+    "http_status": 200,
+    "seconds": 0.7044054000289179,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "create_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "create_mission_task"
+    ],
+    "task_version": 1
+  },
+  {
+    "id": "recommend-before",
+    "query": "先给当前任务找些时间窗口，不要选定",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 0.8341095999930985,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "recommend-retry",
+    "query": "按原来的推荐条件再找一次窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_alternative_windows",
+    "http_status": 200,
+    "seconds": 0.050585699966177344,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "recommend_task",
+    "parser_source": "rule",
+    "actual_tools": [
+      "recommend_alternative_windows"
+    ],
+    "task_version": 2
+  },
+  {
+    "id": "original-failure",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 1.0209647999727167,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 3
+  },
+  {
+    "id": "plain-retry",
+    "query": "原条件原样再跑一遍",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.9035318999667652,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 4
+  },
+  {
+    "id": "negated-evaluate",
+    "query": "不用重新评估，还是推荐当前任务的窗口",
+    "expected_intent": "recommend_task",
+    "expected_tool": "recommend_mission_task_windows",
+    "http_status": 200,
+    "seconds": 1.0405550000141375,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "recommend_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "recommend_mission_task_windows"
+    ],
+    "task_version": 5
+  },
+  {
+    "id": "original-repeat",
+    "query": "这个任务能不能执行，重新算一下",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.9705742000369355,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 6
+  },
+  {
+    "id": "feasibility-variant",
+    "query": "这项任务可否安全飞行，请重新计算",
+    "expected_intent": "evaluate_task",
+    "expected_tool": "evaluate_mission_task",
+    "http_status": 200,
+    "seconds": 0.7495568000013009,
+    "intent_passed": true,
+    "tool_passed": true,
+    "business_success": true,
+    "round": 3,
+    "actual_intent": "evaluate_task",
+    "parser_source": "semantic_v1",
+    "actual_tools": [
+      "evaluate_mission_task"
+    ],
+    "task_version": 7
+  }
+]

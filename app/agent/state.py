@@ -39,6 +39,7 @@ class AgentState(BaseModel):
     current_intent: str | None = None
     task_draft: dict[str, object] = Field(default_factory=dict)
     confirmed_fields: set[str] = Field(default_factory=set)
+    parser_metadata: dict[str, object] = Field(default_factory=dict)
     missing_fields: list[str] = Field(default_factory=list)
     tool_results: dict[str, ToolResult] = Field(default_factory=dict)
     errors: list[dict[str, object]] = Field(default_factory=list)
@@ -94,6 +95,7 @@ def mark_parsed(
     intent: str,
     parsed: dict[str, object],
     missing_fields: list[str] | None = None,
+    parser_metadata: dict[str, object] | None = None,
 ) -> AgentState:
     task_draft = dict(state.task_draft)
     confirmed_fields = set(state.confirmed_fields)
@@ -114,6 +116,7 @@ def mark_parsed(
                 "current_intent": intent,
                 "task_draft": task_draft,
                 "confirmed_fields": confirmed_fields,
+                "parser_metadata": dict(parser_metadata or {}),
                 "missing_fields": next_missing_fields,
             }
         ),

@@ -1,3 +1,4 @@
+from app.services import semantic_task_parser as semantic_parser
 import logging
 import os
 from contextlib import contextmanager
@@ -297,6 +298,7 @@ def _clear_stale_task_context(response: OrchestratorResponse) -> None:
         task_id = response.parsed.get("task_id") or response.parsed.get("current_task_id")
         if context.get("current_task_id") != task_id:
             return
+        context = semantic_parser.invalidate_task_references(context)
         for key in ("current_task_version", "last_recommended_windows", "last_recommendation_task_id", "selected_window_rank", "pending_task"):
             context.pop(key, None)
         session_memory_store.set(response.session_id, context, user_id=response.user_id)
@@ -392,6 +394,8 @@ def _execute_task_query(
     db: Session | None = None,
 ) -> OrchestratorResponse:
     mode = os.getenv("AGENT_RUNTIME_MODE", "legacy").strip().lower()
+    if semantic_parser.enabled():
+        mode = "loop"  # The semantic contract includes Agent-owned state assembly.
     if mode not in SUPPORTED_AGENT_RUNTIME_MODES:
         logger.warning("Unsupported AGENT_RUNTIME_MODE=%s, fallback to legacy runtime", mode)
         mode = "legacy"
@@ -651,7 +655,8 @@ def _orchestrate_task_query_with_agent_loop(
     with measure_stage("context_read"):
         profile = get_or_create_user_profile(normalized_user_id)
         cached_context = session_memory_store.get(session_id, user_id=normalized_user_id) if session_id else None
-        parser_context = build_agent_parser_context(session_context=cached_context, profile=profile)
+        parser_context = (semantic_parser.build_parser_context(cached_context, profile)
+                          if semantic_parser.enabled() else build_agent_parser_context(session_context=cached_context, profile=profile))
     knowledge_city = cached_context.get("city") if cached_context else None
     try:
         parsed_result = _parse_task_query(query, context=parser_context, defer_context_merge=True)
@@ -666,12 +671,13 @@ def _orchestrate_task_query_with_agent_loop(
     observation = current_observation()
     if observation:
         observation.emit("parse", output_payload=parsed_result.parsed, metadata={"intent": parsed_result.intent, "parser_source": parsed_result.parser_source})
-    context_result = merge_agent_context(
+    context_result = (semantic_parser.merge_final_candidate(parsed_result)
+                      if semantic_parser.is_semantic(parsed_result.semantic_validation) else merge_agent_context(
         intent=parsed_result.intent,
         parsed=parsed_result.parsed,
         session_context=cached_context,
         profile=profile,
-    )
+    ))
     if observation:
         observation.emit("state_update", output_payload=context_result.parsed, metadata={
             "source": "context_merge", "field_sources": context_result.field_sources,
@@ -697,7 +703,13 @@ def _orchestrate_task_query_with_agent_loop(
         intent=parsed_result.intent,
         parsed=parsed_result.parsed,
         missing_fields=context_result.missing_fields,
+        parser_metadata=parsed_result.semantic_validation if semantic_parser.is_semantic(parsed_result.semantic_validation) else None,
     )
+    if semantic_parser.is_semantic(parsed_result.semantic_validation):
+        from app.agent.guardrail import check_input_guardrail
+        if check_input_guardrail(state).allowed:
+            semantic_parser.save_context(session_memory_store, session_id=session_id, user_id=normalized_user_id, query=query,
+                                         intent=parsed_result.intent, parsed=parsed_result.parsed, metadata=parsed_result.semantic_validation)
 
     def fallback_handler(_, __):
         return _orchestrate_task_query_legacy(query, session_id=session_id, user_id=user_id, db=db)
@@ -724,15 +736,16 @@ def _orchestrate_task_query_with_agent_loop(
                 for key, value in pending_parsed.items()
                 if context_result.field_sources[key] in {"session", "user_input"}
             }
-        _save_pending_task(
-            session_id=session_id,
-            user_id=normalized_user_id,
-            intent=parsed_result.intent,
-            parsed=pending_parsed,
-            missing_fields=loop_result.final_state.missing_fields,
-            query=query,
-            knowledge_city=knowledge_city,
-        )
+        if not semantic_parser.is_semantic(parsed_result.semantic_validation):
+            _save_pending_task(
+                session_id=session_id,
+                user_id=normalized_user_id,
+                intent=parsed_result.intent,
+                parsed=pending_parsed,
+                missing_fields=loop_result.final_state.missing_fields,
+                query=query,
+                knowledge_city=knowledge_city,
+            )
         return OrchestratorResponse(
             success=False,
             session_id=session_id,
@@ -1076,6 +1089,10 @@ def _save_completed_context(
     response: OrchestratorResponse, *, query: str, knowledge_city: object = None
 ) -> None:
     check_execution_budget()
+    if semantic_parser.is_semantic(response.semantic_validation):
+        semantic_parser.save_context(session_memory_store, session_id=response.session_id, user_id=response.user_id,
+                                     query=query, intent=response.intent, parsed=response.parsed, metadata=response.semantic_validation)
+        return
     log_context = {"session_id": response.session_id, "user_id": response.user_id, "intent": response.intent}
     try:
         _save_context(
@@ -1121,6 +1138,8 @@ def _parse_task_query(
     followup = parse_search_followup(query, context)
     if followup:
         return followup
+    if semantic_parser.enabled():
+        return semantic_parser.parse_request(query, context=context, reference_time=now_in_app_timezone())
     # A new intent/request must not inherit a stale search identity.
     clean_context = {key: value for key, value in (context or {}).items() if key not in {"search_id", "search_revision", "expected_version"}}
     options = search_options(query)
