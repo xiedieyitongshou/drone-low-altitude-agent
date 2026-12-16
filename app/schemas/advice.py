@@ -1,7 +1,11 @@
 from enum import StrEnum
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, Field
+
+
+KnowledgeScene = Literal["evaluate", "recommend", "compare", "history", "knowledge"]
 
 
 class AdviceCategory(StrEnum):
@@ -50,6 +54,8 @@ class KnowledgeAdviceItem(BaseModel):
     id: str
     category: AdviceCategory
     knowledge_type: KnowledgeType = KnowledgeType.RISK_ADVICE
+    # Keep the serialized content (and publication fingerprint) of older rows stable.
+    applicable_scenes: list[KnowledgeScene] | None = Field(default=None, exclude_if=lambda value: value is None)
     risk_type: list[str] = Field(default_factory=list)
     task_type: list[str] = Field(default_factory=list)
     warning_type: list[str] = Field(default_factory=list)
@@ -118,6 +124,7 @@ class KnowledgeAccessContext(BaseModel):
 
 
 class KnowledgeBusinessContext(BaseModel):
+    scene: KnowledgeScene = "knowledge"
     task_type: str | None = None
     risk_tags: list[str] = Field(default_factory=list)
     region: str | None = None
@@ -127,6 +134,7 @@ class KnowledgeBusinessContext(BaseModel):
     overall_decision: str | None = None
     warning_types: list[str] | None = None
     warning_levels: list[str] | None = None
+    warning_pairs: list[tuple[str | None, str | None]] | None = None
     rejection_counts: dict[str, int] = Field(default_factory=dict, exclude=True)
     rejected_candidates: list[dict[str, object]] = Field(default_factory=list, exclude=True)
 
@@ -134,11 +142,14 @@ class KnowledgeBusinessContext(BaseModel):
 class KnowledgeRetrievalRequest(BaseModel):
     task_type: str
     query: str | None = None
+    # Older callers submit either a standalone question or just rule results.
+    scene: KnowledgeScene = Field(default_factory=lambda data: "knowledge" if data.get("query") else "evaluate")
     overall_decision: str | None = None
     risk_reasons: list[str] = Field(default_factory=list)
     risk_tags: list[str] = Field(default_factory=list)
     warning_types: list[str] | None = None
     warning_levels: list[str] | None = None
+    warning_pairs: list[tuple[str | None, str | None]] | None = None
     region: str | None = None
     province: str | None = None
     city: str | None = None

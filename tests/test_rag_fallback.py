@@ -155,11 +155,11 @@ def test_retrieve_knowledge_by_request_rewrites_query_for_empty_first_recall():
             [],
             [
                 RetrievedKnowledgeSnippet(
-                    id="policy-1",
-                    title="policy",
-                    content="policy content",
+                    id="risk-1",
+                    title="risk advice",
+                    content="risk advice content",
                     score=0.8,
-                    metadata={"retriever": "hybrid", "review_status": "approved"},
+                    metadata={"retriever": "hybrid", "review_status": "approved", "knowledge_type": "risk_advice"},
                 )
             ],
         ]

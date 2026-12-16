@@ -11,6 +11,22 @@ from app.services.weather.schemas import WeatherWarningResponse
 
 
 class WarningExtractorTestCase(unittest.TestCase):
+    def test_color_code_takes_priority_and_severity_is_only_a_legacy_color_fallback(self) -> None:
+        response = WeatherWarningResponse.model_validate({
+            "metadata": {},
+            "alerts": [
+                {"color": {"code": "blue"}, "severity": "minor"},
+                {"color": {"code": " RED "}, "severity": "yellow"},
+                {"color": {"code": "orange"}},
+                {"color": {"code": " "}, "severity": "yellow"},
+                {"color": None, "severity": "minor"},
+                {"color": {"code": "unknown"}, "severity": "severe"},
+                {},
+            ],
+        })
+        levels = [item.warning_level for item in extract_warnings(response).warnings]
+        self.assertEqual(levels, ["blue", "red", "orange", "yellow", None, None, None])
+
     def test_extract_warning_fields(self) -> None:
         response = WeatherWarningResponse.model_validate(
             {

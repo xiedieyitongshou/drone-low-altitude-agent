@@ -381,6 +381,7 @@
     },
     {
       "id": "advice-recommend-window-001",
+      "applicable_scenes": ["recommend"],
       "category": "execution_advice",
       "task_type": [
         "all"
@@ -415,6 +416,7 @@
     },
     {
       "id": "advice-compare-topk-002",
+      "applicable_scenes": ["compare"],
       "category": "execution_advice",
       "task_type": [
         "all"

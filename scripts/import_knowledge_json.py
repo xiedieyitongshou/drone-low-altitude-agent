@@ -60,6 +60,7 @@ def _load_and_validate_payload(path: Path) -> KnowledgeAdviceLibrary:
 
 def _map_item_to_document_values(item: dict[str, Any], *, library_version: str) -> dict[str, Any]:
     metadata = {
+        "applicable_scenes": item.get("applicable_scenes"),
         "priority": item.get("priority"),
         "action_type": item.get("action_type"),
         "notes": item.get("notes"),
@@ -92,7 +93,7 @@ def _map_item_to_document_values(item: dict[str, Any], *, library_version: str) 
         "expires_at": item.get("expires_at"),
         "source": item.get("source"),
         "source_url": item.get("source_url"),
-        "metadata_json": {key: value for key, value in metadata.items() if value not in (None, "", [])},
+        "metadata_json": {key: value for key, value in metadata.items() if value not in (None, "")},
     }
 
 

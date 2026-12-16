@@ -37,6 +37,14 @@ def explain_business_response(response: UnifiedBusinessResponse) -> ExplanationR
             guardrail_results=[pre_llm_guardrail],
         )
 
+    if response.details.get("knowledge_retrieval_status") == "skipped":
+        return ExplanationResult(
+            text=response.summary,
+            source="template",
+            llm_used=False,
+            guardrail_results=[pre_llm_guardrail],
+        )
+
     with trace_context(llm_purpose="response_explanation"):
         llm_text = _explain_with_llm(response)
     if llm_text:

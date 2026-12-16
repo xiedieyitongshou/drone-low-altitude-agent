@@ -156,6 +156,8 @@ def _evaluate_single_location(
         location=location,
         available=True,
         location_id=location_id,
+        location_info=result.weather.location if result.weather else None,
+        warnings=result.warnings,
         overall_decision=result.advice.overall_decision,
         allow_cruise=result.advice.allow_cruise,
         risk_score=risk_score,

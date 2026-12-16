@@ -250,6 +250,7 @@ def test_only_admin_can_pause_and_resume_knowledge_retrieval():
 
 
 def test_admin_withdraws_published_knowledge_without_rebuilding():
+    from app.schemas.advice import KnowledgeBusinessContext
     from app.services.knowledge_retrievers import create_default_knowledge_retriever
 
     client, _ = build_test_client()
@@ -259,10 +260,12 @@ def test_admin_withdraws_published_knowledge_without_rebuilding():
         job = client.post("/admin/knowledge/reindex", headers=auth_headers("admin-a"))
         assert job.json()["status"] == "success"
         reader = create_default_knowledge_retriever()
-        assert {item.id for item in reader.retrieve("深圳 大风 巡检", top_k=5)} == {knowledge_id}
+        context = KnowledgeBusinessContext(city="深圳")
+        assert reader.retrieve("深圳 大风 巡检", top_k=5) == []
+        assert {item.id for item in reader.retrieve("深圳 大风 巡检", top_k=5, business_context=context)} == {knowledge_id}
         assert client.delete(f"/admin/knowledge/{knowledge_id}", headers=auth_headers("user-a")).status_code == 403
         assert client.delete(f"/admin/knowledge/{knowledge_id}", headers=auth_headers("admin-a")).status_code == 200
-        assert reader.retrieve("深圳 大风 巡检", top_k=5) == []
+        assert reader.retrieve("深圳 大风 巡检", top_k=5, business_context=context) == []
         control = client.get("/admin/knowledge/retrieval-control", headers=auth_headers("admin-a")).json()
         assert control["withdrawn_count"] == 1
         assert control["paused"] is False

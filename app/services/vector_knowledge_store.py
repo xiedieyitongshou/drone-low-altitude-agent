@@ -24,6 +24,13 @@ DEFAULT_INDEX_DIR = Path("data/knowledge/index")
 DEFAULT_KNOWLEDGE_PATH = Path("data/knowledge/advice_rules.json")
 DEFAULT_DB_KNOWLEDGE_PATH = DEFAULT_INDEX_DIR / "knowledge_documents_source.json"
 
+# Published snapshots and imported seed rows may predate applicable_scenes.
+# Explicit metadata (including an empty list) always takes precedence.
+_LEGACY_SEED_SCENES = {
+    "advice-recommend-window-001": ["recommend"],
+    "advice-compare-topk-002": ["compare"],
+}
+
 
 def get_default_knowledge_path() -> Path:
     configured_path = os.getenv("KNOWLEDGE_SOURCE_PATH")
@@ -207,6 +214,7 @@ def document_rejection_reasons(
     business_context: KnowledgeBusinessContext | None = None,
     *,
     today: date | None = None,
+    document_id: str | None = None,
 ) -> list[str]:
     reference_date = today or (business_context.as_of if business_context else None) or now_in_app_timezone().date()
     reasons: list[str] = []
@@ -226,15 +234,24 @@ def document_rejection_reasons(
         if key == "expires_at" and boundary < reference_date:
             reasons.append("expired")
 
-    if business_context is None:
-        return reasons
+    business_context = business_context or KnowledgeBusinessContext()
+    scenes = metadata.get("applicable_scenes")
+    if scenes is None:
+        key = metadata.get("knowledge_id") or metadata.get("id") or document_id
+        scenes = _LEGACY_SEED_SCENES.get(str(key))
+    if scenes and business_context.scene not in _to_string_list(scenes):
+        reasons.append("scene_mismatch")
+    if business_context.scene != "knowledge" and metadata.get("knowledge_type") not in ("risk_advice", "sop"):
+        reasons.append("knowledge_type_mismatch")
 
     if not _matches_task_type(metadata.get("task_type"), business_context.task_type):
         reasons.append("task_type_mismatch")
 
     if not _matches_risk_tags(metadata.get("risk_type"), business_context.risk_tags):
         reasons.append("risk_mismatch")
-    if metadata.get("risk_type") and business_context.overall_decision and not business_context.risk_tags:
+    if metadata.get("risk_type") and not business_context.risk_tags and (
+        business_context.overall_decision or business_context.scene != "knowledge"
+    ):
         reasons.append("risk_not_present")
     decision = {"适飞": "allow", "慎飞": "caution", "谨慎飞行": "caution", "禁飞": "reject"}.get(
         business_context.overall_decision, business_context.overall_decision
@@ -242,10 +259,27 @@ def document_rejection_reasons(
     scopes = _to_string_list(metadata.get("decision_scope"))
     if decision and scopes and decision not in scopes:
         reasons.append("decision_mismatch")
-    for key, known_values in (("warning_type", business_context.warning_types), ("warning_level", business_context.warning_levels)):
-        required_values = set(_to_string_list(metadata.get(key)))
-        if required_values and known_values is not None and not required_values.intersection(known_values):
-            reasons.append(f"{key}_mismatch")
+    types = set(_to_string_list(metadata.get("warning_type")))
+    levels = set(_to_string_list(metadata.get("warning_level")))
+    # Without a selected window or location only actual warnings can support
+    # a scoped suggestion. Never assume a missing decision means all scopes.
+    if not decision and business_context.scene in {"recommend", "compare"} and not (types or levels):
+        if scopes or not metadata.get("risk_type"):
+            reasons.append("missing_decision")
+    if business_context.warning_pairs is not None:
+        if (types or levels) and not any(
+            (not types or event in types) and (not levels or level in levels)
+            for event, level in business_context.warning_pairs
+        ):
+            reasons.append("warning_pair_mismatch")
+    else:
+        # Knowledge questions can constrain a topic or a level independently.
+        check_types = business_context.scene != "knowledge" or business_context.warning_types is not None
+        check_levels = business_context.scene != "knowledge" or business_context.warning_levels is not None
+        if types and check_types and types.isdisjoint(business_context.warning_types or []):
+            reasons.append("warning_type_mismatch")
+        if levels and check_levels and levels.isdisjoint(business_context.warning_levels or []):
+            reasons.append("warning_level_mismatch")
 
     if not _matches_region(
         region=metadata.get("region"),
@@ -266,7 +300,7 @@ def is_document_retrievable(
     document_id: str,
 ) -> bool:
     visible = is_document_visible(metadata, access_context)
-    reasons = document_rejection_reasons(metadata, business_context) if visible else ["access_denied"]
+    reasons = document_rejection_reasons(metadata, business_context, document_id=document_id) if visible else ["access_denied"]
     if business_context is not None and reasons:
         for reason in reasons:
             business_context.rejection_counts[reason] = business_context.rejection_counts.get(reason, 0) + 1
@@ -297,34 +331,36 @@ def _matches_region(
     city: object,
     business_context: KnowledgeBusinessContext,
 ) -> bool:
-    document_region = _normalize_text(region)
-    document_province = _normalize_text(province)
-    document_city = _normalize_text(city)
-    if not any([document_region, document_province, document_city]):
+    doc_region, doc_province, doc_city = map(_region_name, (region, province, city))
+    local = _region_name(business_context.region)
+    context_city = _region_name(business_context.city)
+    context_province = _region_name(business_context.province)
+
+    # A district name cannot override a known, different parent city.
+    if doc_city and doc_city != (context_city or local):
+        return False
+    if doc_province and context_province and doc_province != context_province:
+        return False
+    if doc_province and not doc_city and doc_province != (context_province or local or context_city):
+        return False
+    if not doc_region or doc_region in (doc_city, doc_province):
         return True
-    if "\u5168\u56fd" in {document_region, document_province, document_city}:
+    if doc_region in {local, context_city, context_province}:
         return True
-
-    context_region = _normalize_text(business_context.region)
-    context_province = _normalize_text(business_context.province)
-    context_city = _normalize_text(business_context.city)
-    if not any([context_region, context_province, context_city]):
-        return True
-
-    if document_city:
-        return document_city in {context_city, context_region}
-    if document_region:
-        return document_region in {context_region, context_city, context_province}
-    if document_province:
-        return document_province in {context_province, context_region}
-
-    return True
+    # Weather providers may omit the district suffix. Never compare a stripped
+    # district name against an upper-level city (e.g. 朝阳区 vs 朝阳市).
+    if not local or not context_city or local == context_city:
+        return False
+    return any(doc_region == local + suffix or local == doc_region + suffix for suffix in ("区", "县"))
 
 
-def _normalize_text(value: object) -> str | None:
-    if value in (None, ""):
+def _region_name(value: object) -> str | None:
+    name = str(value or "").strip()
+    if not name or name == "全国":
         return None
-    return str(value).strip() or None
+    if len(name) > 2 and name.endswith(("省", "市")):
+        return name[:-1]
+    return name
 
 
 def _to_string_list(value: object) -> list[str]:
@@ -364,6 +400,7 @@ def build_indexed_documents(library: KnowledgeAdviceLibrary) -> list[IndexedKnow
 
 def _to_document(item: KnowledgeAdviceItem) -> IndexedKnowledgeDocument:
     metadata = {
+        **({"applicable_scenes": item.applicable_scenes} if item.applicable_scenes is not None else {}),
         "category": item.category.value,
         "knowledge_type": item.knowledge_type.value,
         "risk_type": item.risk_type,

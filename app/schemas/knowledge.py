@@ -1,8 +1,21 @@
 from enum import StrEnum
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, TypeAdapter
 
-from app.schemas.advice import AdviceCategory, KnowledgeReviewStatus, KnowledgeType, KnowledgeVisibility
+from app.schemas.advice import AdviceCategory, KnowledgeReviewStatus, KnowledgeScene, KnowledgeType, KnowledgeVisibility
+
+
+_SCENES = TypeAdapter(list[KnowledgeScene])
+
+
+def _validate_scene_metadata(metadata: dict[str, object]) -> dict[str, object]:
+    if "applicable_scenes" in metadata:
+        _SCENES.validate_python(metadata["applicable_scenes"])
+    return metadata
+
+
+KnowledgeMetadata = Annotated[dict[str, object], AfterValidator(_validate_scene_metadata)]
 
 
 class KnowledgeIndexJobStatus(StrEnum):
@@ -39,7 +52,7 @@ class KnowledgeDocumentBase(BaseModel):
     expires_at: str | None = None
     source: str | None = None
     source_url: str | None = None
-    metadata: dict[str, object] = Field(default_factory=dict)
+    metadata: KnowledgeMetadata = Field(default_factory=dict)
 
 
 class KnowledgeDocumentCreate(KnowledgeDocumentBase):
@@ -73,7 +86,7 @@ class KnowledgeDocumentUpdate(BaseModel):
     expires_at: str | None = None
     source: str | None = None
     source_url: str | None = None
-    metadata: dict[str, object] | None = None
+    metadata: KnowledgeMetadata | None = None
 
 
 class KnowledgeDocumentStatusUpdate(BaseModel):

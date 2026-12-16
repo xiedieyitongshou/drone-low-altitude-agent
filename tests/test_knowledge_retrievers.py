@@ -36,7 +36,7 @@ class FakeKnowledgeRetriever:
                 title="深圳巡检知识",
                 content="深圳巡检需要关注风速和管制提示。",
                 score=0.91,
-                metadata={"retriever": self.name, "review_status": "approved"},
+                metadata={"retriever": self.name, "review_status": "approved", "knowledge_type": "risk_advice"},
             )
         ]
 
@@ -69,6 +69,7 @@ def test_retrieve_knowledge_by_request_uses_injected_retriever_and_preserves_con
     assert call["top_k"] == 10
     assert call["access_context"] == access_context
     assert call["business_context"] == KnowledgeBusinessContext(
+        scene="evaluate",
         task_type="inspection",
         risk_tags=["high_wind"],
         region="深圳",

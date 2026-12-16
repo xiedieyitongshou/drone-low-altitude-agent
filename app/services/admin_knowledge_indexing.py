@@ -154,6 +154,7 @@ def _document_to_advice_item(document: KnowledgeDocument) -> KnowledgeAdviceItem
         id=document.id,
         category=_safe_category(document.category),
         knowledge_type=document.knowledge_type,
+        applicable_scenes=(document.metadata_json or {}).get("applicable_scenes"),
         risk_type=list(document.risk_tags_json or []),
         task_type=list(document.task_types_json or []),
         warning_type=list(document.warning_types_json or []),
@@ -189,9 +190,8 @@ def _safe_category(value: str | None) -> AdviceCategory:
 
 
 def _metadata_notes(metadata: dict | None) -> str | None:
-    if not metadata:
-        return None
-    return json.dumps(metadata, ensure_ascii=False, sort_keys=True)
+    notes = {key: value for key, value in (metadata or {}).items() if key != "applicable_scenes"}
+    return json.dumps(notes, ensure_ascii=False, sort_keys=True) if notes else None
 
 
 def _datetime_to_iso(value: datetime | None) -> str | None:

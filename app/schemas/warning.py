@@ -1,6 +1,22 @@
 from pydantic import BaseModel, ConfigDict
 
 
+WARNING_LEVEL_MAP = {
+    "黄色": "yellow",
+    "橙色": "orange",
+    "红色": "red",
+    "蓝色": "blue",
+    "yellow": "yellow",
+    "orange": "orange",
+    "red": "red",
+    "blue": "blue",
+}
+
+
+def normalize_warning_level(level: str | None) -> str | None:
+    return WARNING_LEVEL_MAP.get((level or "").strip().lower())
+
+
 class WarningData(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 

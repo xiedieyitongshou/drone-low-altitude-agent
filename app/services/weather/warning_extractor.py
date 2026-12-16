@@ -1,4 +1,4 @@
-from app.schemas.warning import WarningData, WarningDataBundle
+from app.schemas.warning import WarningData, WarningDataBundle, normalize_warning_level
 from app.services.weather.schemas import WeatherWarning, WeatherWarningResponse
 
 
@@ -12,10 +12,12 @@ def extract_warnings(warning_response: WeatherWarningResponse) -> WarningDataBun
 
 
 def extract_warning_item(item: WeatherWarning) -> WarningData:
+    # Older payloads sometimes put the color in severity. Never infer a color from "minor" or "severe".
+    color_code = (item.color.code or "").strip() if item.color else ""
     return WarningData(
         warning_id=item.warning_id,
         event_type=item.event_type.name if item.event_type else None,
-        warning_level=item.severity,
+        warning_level=normalize_warning_level(color_code or item.severity),
         title=item.headline,
         sender=item.sender_name,
         publish_time=item.issued_time,

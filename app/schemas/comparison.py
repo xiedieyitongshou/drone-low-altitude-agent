@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from app.rules.mission_profiles import is_supported_task_type, normalize_task_type
 from app.schemas.assessment import CruiseAssessmentAdvice, RiskDecision
 from app.schemas.recommendation import RecommendationWindow
+from app.schemas.warning import WarningDataBundle
+from app.schemas.weather import LocationInfo
 
 
 class MultiLocationComparisonRequest(BaseModel):
@@ -39,6 +41,9 @@ class ComparedLocationResult(BaseModel):
     location: str
     available: bool = True
     location_id: str | None = None
+    # Preserve the branch's retrieval context without expanding the public result.
+    location_info: LocationInfo | None = Field(default=None, exclude=True)
+    warnings: WarningDataBundle | None = Field(default=None, exclude=True)
     overall_decision: RiskDecision | None = None
     allow_cruise: bool | None = None
     risk_score: int | None = None

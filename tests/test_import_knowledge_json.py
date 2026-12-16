@@ -7,6 +7,9 @@ from sqlalchemy.pool import StaticPool
 import scripts.import_knowledge_json as importer
 from app.db.base import Base
 from app.db.models import KnowledgeDocument
+from app.schemas.advice import KnowledgeAdviceLibrary
+from app.services.admin_knowledge_indexing import _document_to_advice_item
+from app.services.knowledge_chunker import build_indexed_chunks
 
 
 def build_session_factory() -> sessionmaker[Session]:
@@ -54,6 +57,10 @@ def test_import_knowledge_json_upserts_documents(monkeypatch, tmp_path) -> None:
     assert document.metadata_json["priority"] == "high"
     assert document.metadata_json["action_type"] == "reschedule"
     assert document.metadata_json["source_format"] == "json_import"
+    assert document.metadata_json["applicable_scenes"] == ["evaluate"]
+    library = KnowledgeAdviceLibrary(version="v1", items=[_document_to_advice_item(document)])
+    chunks = build_indexed_chunks(library)
+    assert chunks and all(chunk.metadata["applicable_scenes"] == ["evaluate"] for chunk in chunks)
 
 
 def _knowledge_payload(title: str) -> dict:
@@ -65,6 +72,7 @@ def _knowledge_payload(title: str) -> dict:
                 "category": "risk_advice",
                 "risk_type": ["high_wind"],
                 "task_type": ["inspection"],
+                "applicable_scenes": ["evaluate"],
                 "warning_type": ["大风"],
                 "warning_level": ["yellow"],
                 "decision_scope": ["caution"],

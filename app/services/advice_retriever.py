@@ -16,12 +16,14 @@ from app.schemas.advice import (
     KnowledgeRetrievalResponse,
     KnowledgeType,
 )
+from app.schemas.warning import normalize_warning_level
 from app.services.knowledge_retrievers import (
     KnowledgeRetriever,
     build_knowledge_retrieval_query,
     create_default_knowledge_retriever,
 )
 from app.services.knowledge_reranker import assess_candidate_relevance
+from app.services.rag_context_mapper import risk_tags_for_terms
 from app.services.vector_knowledge_store import (
     document_rejection_reasons,
     get_default_knowledge_path,
@@ -41,23 +43,7 @@ DECISION_SCOPE_MAP = {
     "慎飞": "caution",
     "禁飞": "reject",
 }
-RISK_TAG_RULES = {
-    "high_wind": ["风速", "大风", "风力", "高风"],
-    "rainfall": ["雨", "降水", "暴雨", "短时强降水"],
-    "thunderstorm": ["雷", "雷暴", "强对流", "雷雨大风"],
-    "high_humidity": ["湿度", "高湿"],
-    "low_visibility": ["雾", "能见度", "低能见度"],
-}
-WARNING_LEVEL_MAP = {
-    "黄色": "yellow",
-    "橙色": "orange",
-    "红色": "red",
-    "蓝色": "blue",
-    "yellow": "yellow",
-    "orange": "orange",
-    "red": "red",
-    "blue": "blue",
-}
+GENERIC_RISK_TAGS = {"weather_warning", "severe_weather", "cloudy_or_light_rain"}
 
 
 def load_advice_library(path: str | None = None) -> KnowledgeAdviceLibrary:
@@ -78,12 +64,13 @@ load_advice_library.cache_clear = _load_advice_library.cache_clear
 
 
 def infer_risk_tags(risk_reasons: list[str]) -> list[str]:
-    inferred: list[str] = []
-    joined = "\n".join(risk_reasons)
-    for risk_tag, keywords in RISK_TAG_RULES.items():
-        if any(keyword in joined for keyword in keywords):
-            inferred.append(risk_tag)
-    return inferred
+    text = "\n".join(risk_reasons).strip()
+    if not text:
+        return []
+    # Keep dictionary initialization off the structured path and out of BM25.
+    import jieba
+
+    return risk_tags_for_terms(set(jieba.cut(text)))
 
 
 def merge_risk_tags(*tag_groups: list[str]) -> list[str]:
@@ -96,23 +83,34 @@ def merge_risk_tags(*tag_groups: list[str]) -> list[str]:
     return merged
 
 
-def normalize_warning_level(level: str | None) -> str | None:
-    if not level:
-        return None
-    return WARNING_LEVEL_MAP.get(level.strip())
+def _resolve_risk_tags(
+    tags: list[str], events: list[str], reasons: list[str], decision: str | None,
+) -> list[str]:
+    structured = merge_risk_tags(tags, risk_tags_for_terms({event.strip() for event in events}))
+    if {"precipitation", "precipitation_probability"}.intersection(structured):
+        structured = merge_risk_tags(structured, ["rainfall"])
+    # A suitable window also carries a summary such as “窗口内小时结果均为适飞”.
+    if decision in {"适飞", "allow"} or set(structured) - GENERIC_RISK_TAGS:
+        return structured
+    if not any(reason.strip() for reason in reasons):
+        return structured
+    return merge_risk_tags(structured, infer_risk_tags(reasons))
 
 
 def retrieve_advice(
     context: AdviceRetrievalContext, *, path: str | None = None,
     business_context: KnowledgeBusinessContext | None = None, access_context: KnowledgeAccessContext | None = None,
 ) -> list[AdviceSuggestion]:
+    if not (context.overall_decision or context.risk_tags or context.warning_types or context.warning_levels):
+        return []
     library = load_advice_library(path)
     decision_scope = DECISION_SCOPE_MAP.get(context.overall_decision or "")
     candidates: list[tuple[int, AdviceSuggestion]] = []
     business_context = business_context or KnowledgeBusinessContext(
+        scene="evaluate",
         task_type=context.task_type, risk_tags=context.risk_tags, overall_decision=context.overall_decision,
-        warning_types=context.warning_types if context.overall_decision else None,
-        warning_levels=context.warning_levels if context.overall_decision else None,
+        warning_types=context.warning_types,
+        warning_levels=context.warning_levels,
     )
 
     for item in library.items:
@@ -207,11 +205,36 @@ def build_advice_context(
     return AdviceRetrievalContext(
         task_type=task_type,
         overall_decision=overall_decision,
-        risk_tags=infer_risk_tags(risk_reasons),
+        risk_tags=_resolve_risk_tags([], warning_types, risk_reasons, overall_decision),
         warning_types=warning_types,
         warning_levels=warning_levels,
         limit=limit,
     )
+
+
+def _missing_context_fields(payload: KnowledgeRetrievalRequest) -> list[str]:
+    return [field for field in payload.required_context_fields if field in {"city", "as_of"} and not getattr(payload, field)]
+
+
+def skip_empty_retrieval(payload: KnowledgeRetrievalRequest) -> KnowledgeRetrievalResponse | None:
+    """A location and task type alone don't justify any operational advice."""
+    if (payload.query or "").strip() or (payload.overall_decision or "").strip() or _missing_context_fields(payload):
+        return None
+    if any(value.strip() for value in (*payload.risk_tags, *payload.risk_reasons)):
+        return None
+    if payload.warning_pairs is not None:
+        if any((event or "").strip() or normalize_warning_level(level) for event, level in payload.warning_pairs):
+            return None
+    elif any(event.strip() for event in payload.warning_types or []) or any(
+        normalize_warning_level(level) for level in payload.warning_levels or []
+    ):
+        return None
+    return _record_retrieval(KnowledgeRetrievalResponse(
+        context=AdviceRetrievalContext(task_type=payload.task_type, limit=payload.top_k),
+        retrieval_status="skipped",
+        retrieval_message="缺少决策、风险或预警信息，暂无对应的知识库建议。",
+        retrieval_metadata={"reason_code": "missing_business_context", "attempts": [], "query_rewritten": False},
+    ))
 
 
 @timed_stage("knowledge")
@@ -230,6 +253,8 @@ def retrieve_knowledge_by_request(
             return _record_retrieval(finalize_retrieval(KnowledgeRetrievalResponse(
                 context=AdviceRetrievalContext(task_type=payload.task_type),
             ), access_context))
+        if skipped := skip_empty_retrieval(payload):
+            return skipped
         with pin_default_snapshot() if retriever is None else nullcontext() as snapshot:
             response = _retrieve_knowledge_by_request(payload, access_context=access_context, retriever=retriever)
             if snapshot:
@@ -261,15 +286,26 @@ def _retrieve_knowledge_by_request(
     access_context: KnowledgeAccessContext | None = None,
     retriever: KnowledgeRetriever | None = None,
 ) -> KnowledgeRetrievalResponse:
+    pairs = payload.warning_pairs
+    if pairs is not None:
+        pairs = [((event or "").strip() or None, normalize_warning_level(level)) for event, level in pairs]
+        warning_types = [event for event, _ in pairs if event]
+        warning_levels = [level for _, level in pairs if level]
+    else:
+        warning_types = payload.warning_types
+        warning_levels = None if payload.warning_levels is None else [
+            level for item in payload.warning_levels if (level := normalize_warning_level(item))
+        ]
     context = AdviceRetrievalContext(
         task_type=payload.task_type,
         overall_decision=payload.overall_decision,
-        risk_tags=merge_risk_tags(payload.risk_tags, infer_risk_tags(payload.risk_reasons)),
-        warning_types=payload.warning_types or [],
-        warning_levels=[level for level in (normalize_warning_level(item) for item in payload.warning_levels or []) if level],
+        risk_tags=_resolve_risk_tags(payload.risk_tags, warning_types or [], payload.risk_reasons, payload.overall_decision),
+        warning_types=warning_types or [],
+        warning_levels=warning_levels or [],
         limit=payload.top_k,
     )
     business_context = KnowledgeBusinessContext(
+        scene=payload.scene,
         task_type=context.task_type,
         risk_tags=context.risk_tags,
         region=payload.region,
@@ -277,15 +313,16 @@ def _retrieve_knowledge_by_request(
         city=payload.city,
         as_of=payload.as_of,
         overall_decision=payload.overall_decision,
-        warning_types=payload.warning_types,
-        warning_levels=context.warning_levels if payload.warning_levels is not None else None,
+        warning_types=warning_types,
+        warning_levels=warning_levels,
+        warning_pairs=pairs,
     )
     advice: list[AdviceSuggestion] = []
     retrieval_metadata: dict[str, object] = {
         "query_rewritten": False, "attempts": [], "reason_code": None,
         "constraint_sources": payload.constraint_sources,
     }
-    missing_fields = [field for field in payload.required_context_fields if field in {"city", "as_of"} and not getattr(payload, field)]
+    missing_fields = _missing_context_fields(payload)
     if missing_fields:
         retrieval_metadata.update(reason_code="clarification_required", missing_fields=missing_fields)
         return KnowledgeRetrievalResponse(
@@ -325,7 +362,7 @@ def _retrieve_knowledge_by_request(
             for snippet in snippets:
                 if not is_document_visible(snippet.metadata, access_context):
                     continue
-                reasons = document_rejection_reasons(snippet.metadata, business_context)
+                reasons = document_rejection_reasons(snippet.metadata, business_context, document_id=snippet.id)
                 if not evaluate_rag_confidence([snippet]).is_confident:
                     reasons.append("low_score")
                 if reasons:
