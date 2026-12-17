@@ -1,8 +1,34 @@
 from scripts.rag_eval import _id_matched, evaluate_rag_checks, run_eval, summarize_results
 from scripts.rag_eval import DEFAULT_CASES_PATH, quality_gate_failures
 from copy import deepcopy
+from datetime import datetime, timedelta
+from uuid import UUID
 import json
 import pytest
+
+
+def test_eval_captures_run_identity_and_utc_times_before_writing(monkeypatch, tmp_path):
+    from scripts import rag_eval
+
+    monkeypatch.setattr(rag_eval, "_git_version", lambda: ("a" * 40, True))
+    summaries, rows = run_eval(retriever_names=["hybrid"])
+    monkeypatch.setattr(rag_eval, "_git_version", lambda: ("b" * 40, False))
+    rag_eval.write_reports(summaries, rows, tmp_path)
+    report = json.loads((tmp_path / "rag_eval.json").read_text(encoding="utf-8"))
+    meta = report["experiment"]
+    assert meta["git_sha"] == "a" * 40 and meta["git_dirty"] is True
+    assert UUID(meta["batch_id"]).version == 4
+    assert meta["suite_sha256"] == rag_eval.json_digest(json.loads(DEFAULT_CASES_PATH.read_text(encoding="utf-8-sig")))
+    assert len(meta["evaluator_sha256"]) == 64
+    assert report["summary_by_retriever"]["hybrid"] == vars(summaries["hybrid"])
+    assert len(report["results"]) == summaries["hybrid"].total_cases > 0
+    for row in report["results"]:
+        stamps = [datetime.fromisoformat(x) for x in (
+            meta["start_time"], row["start_time"], row["end_time"], meta["end_time"]
+        )]
+        assert all(t.utcoffset() == timedelta(0) for t in stamps)
+        assert sorted(stamps) == stamps
+        assert row["latency_ms"] >= 0
 
 
 @pytest.mark.parametrize("case_id,mutation,failed_gate", [

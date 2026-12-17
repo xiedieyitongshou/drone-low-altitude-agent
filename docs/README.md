@@ -24,6 +24,7 @@
 | [Docker部署说明.md](Docker部署说明.md) | Docker Compose 服务、本地联调、从 GitHub 到服务器部署、Dockerfile 省略内容、`.env` 必填项和部署注意事项 |
 | [CI-CD说明.md](CI-CD说明.md) | GitHub Actions、快速 Eval 门禁、完整 Eval、服务器手动部署边界 |
 | [Eval质量门禁与断言审计.md](Eval质量门禁与断言审计.md) | 多轮、失败恢复、RAG 和公共入口的指标、错误通过路径、负例及验证边界 |
+| [LangSmith迁移实施计划.md](LangSmith迁移实施计划.md) | RAG 评测导入、脱敏预览与回执，后续 Trace 接入计划 |
 | [真实DeepSeek回归验收方案.md](真实DeepSeek回归验收方案.md) | 模型与程序职责、五类回归、参数/状态断言、故障注入、耗时与报告口径 |
 | [LLM解析语义一致性校验说明.md](LLM解析语义一致性校验说明.md) | 模型结果的规则交叉检查、上下文一致性、冲突追问、实际条件展示及语义错误回归 |
 | [设计取舍说明.md](设计取舍说明.md) | 规则引擎 vs LLM、RAG 边界、SQLite、Eval fast/full、前端权限边界 |

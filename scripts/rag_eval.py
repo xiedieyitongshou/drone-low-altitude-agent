@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import subprocess
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
-from time import perf_counter
 from tempfile import TemporaryDirectory
+from time import perf_counter
 from typing import Any
 from unittest.mock import patch
+from uuid import uuid4
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +23,44 @@ if str(PROJECT_ROOT) not in sys.path:
 DEFAULT_CASES_PATH = PROJECT_ROOT / "evals" / "rag" / "cases.json"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "evals" / "reports"
 DEFAULT_RETRIEVERS = ["tfidf", "bm25", "embedding", "hybrid"]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def json_digest(value: Any) -> str:
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _git_version() -> tuple[str | None, bool | None]:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", *args], cwd=PROJECT_ROOT, timeout=5, stderr=subprocess.DEVNULL,
+        ).decode("utf-8", errors="replace").strip()
+
+    try:
+        return git("rev-parse", "HEAD"), bool(git("status", "--porcelain"))
+    except (OSError, subprocess.SubprocessError):
+        # An exported source tree or a container can still run the offline eval.
+        return None, None
+
+
+class RagEvalResults(list[dict[str, Any]]):
+    """Keep the run identity with its rows until write_reports, even across checkouts."""
+
+    def __init__(self, cases: list[dict[str, Any]]) -> None:
+        super().__init__()
+        sha, dirty = _git_version()
+        self.experiment = {
+            "batch_id": str(uuid4()),
+            "git_sha": sha,
+            "git_dirty": dirty,
+            "suite_sha256": json_digest(cases),
+            "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "start_time": utc_now(),
+        }
 
 
 @dataclass(frozen=True)
@@ -50,7 +92,7 @@ def run_eval(
 ) -> tuple[dict[str, RagRetrieverSummary], list[dict[str, Any]]]:
     cases = json.loads(cases_path.read_text(encoding="utf-8-sig"))
     selected_retrievers = retriever_names or DEFAULT_RETRIEVERS
-    results: list[dict[str, Any]] = []
+    results = RagEvalResults(cases)
     summaries: dict[str, RagRetrieverSummary] = {}
     source = json.loads((PROJECT_ROOT / "data/knowledge/advice_rules.json").read_text(encoding="utf-8-sig"))
     fixtures = json.loads((PROJECT_ROOT / "evals/rag/fixtures.json").read_text(encoding="utf-8-sig"))
@@ -68,6 +110,7 @@ def run_eval(
             ]
             results.extend(retriever_results)
             summaries[retriever_name] = summarize_results(retriever_results)
+    results.experiment["end_time"] = utc_now()
     return summaries, results
 
 
@@ -77,9 +120,11 @@ def run_rag_case(case: dict[str, Any], *, retriever_name: str, retriever: Any) -
 
     request = build_request(case)
     access_context = KnowledgeAccessContext.model_validate(case.get("access_context") or {})
+    start_time = utc_now()
     start = perf_counter()
     response = retrieve_knowledge_by_request(request, access_context=access_context, retriever=retriever)
     latency_ms = round((perf_counter() - start) * 1000, 3)
+    end_time = utc_now()
     actual = extract_actual(response)
     checks = evaluate_rag_checks(case, actual)
     return {
@@ -88,6 +133,8 @@ def run_rag_case(case: dict[str, Any], *, retriever_name: str, retriever: Any) -
         "retriever": retriever_name,
         "passed": checks["passed"],
         "checks": checks,
+        "start_time": start_time,
+        "end_time": end_time,
         "latency_ms": latency_ms,
         "expected": {
             "expected_knowledge_ids": case.get("expected_knowledge_ids") or [],
@@ -299,6 +346,8 @@ def write_reports(
         "summary_by_retriever": {name: summary.__dict__ for name, summary in summaries.items()},
         "results": results,
     }
+    if isinstance(results, RagEvalResults):
+        payload["experiment"] = results.experiment
     (report_dir / "rag_eval.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
