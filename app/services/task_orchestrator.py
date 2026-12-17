@@ -671,7 +671,7 @@ def _orchestrate_task_query_with_agent_loop(
     observation = current_observation()
     if observation:
         observation.emit("parse", output_payload=parsed_result.parsed, metadata={"intent": parsed_result.intent, "parser_source": parsed_result.parser_source})
-    context_result = (semantic_parser.merge_final_candidate(parsed_result)
+    context_result = (semantic_parser.merge_final_candidate(parsed_result, prior_context=parser_context)
                       if semantic_parser.is_semantic(parsed_result.semantic_validation) else merge_agent_context(
         intent=parsed_result.intent,
         parsed=parsed_result.parsed,
@@ -679,9 +679,17 @@ def _orchestrate_task_query_with_agent_loop(
         profile=profile,
     ))
     if observation:
+        # The legacy parsers may already have resolved time/place from the
+        # session. Preserve this fact in Trace without changing execution inputs.
+        sources = dict(context_result.field_sources)
+        if parsed_result.inherited_fields:
+            session_fields = build_agent_parser_context(session_context=cached_context, profile=None) or {}
+            for key in parsed_result.inherited_fields:
+                sources[key] = "session" if key in session_fields else "profile"
         observation.emit("state_update", output_payload=context_result.parsed, metadata={
-            "source": "context_merge", "field_sources": context_result.field_sources,
+            "source": "context_merge", "field_sources": sources,
             "missing_fields": context_result.missing_fields, "modified_fields": context_result.modified_fields,
+            "invalidated_tools": context_result.invalidated_tools,
         })
     if parsed_result.intent == "knowledge":
         context_result.parsed["constraint_sources"] = {

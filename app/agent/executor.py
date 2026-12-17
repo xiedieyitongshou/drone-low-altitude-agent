@@ -69,8 +69,9 @@ class ToolExecutor:
             return guardrail_result
 
         start_time = perf_counter()
-        with measure_stage("tool"):
+        with measure_stage("tool", tool_name=tool_name) as details:
             result = self.tool_registry.call(tool_name, tool_input, context=context)
+            details.update(success=result.success, error_code=result.error_code)
         latency_ms = max(round((perf_counter() - start_time) * 1000), 0)
         status_after = AgentStatus.TOOL_COMPLETED if result.success else AgentStatus.FAILED
         failure_policy = classify_tool_failure(result)

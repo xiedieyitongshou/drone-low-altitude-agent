@@ -18,7 +18,7 @@ from app.services import semantic_assembly as assembly
 from app.services.execution_budget import check_execution_budget, remaining_timeout
 from app.services.llm_client import load_llm_config
 from app.services.nl_parser import NaturalLanguageParseError, ParsedTaskRequest
-from app.services.run_observability import trace_dependency
+from app.services.run_observability import record_model_usage, timed_stage, trace_dependency
 from app.utils.timezone import now_in_app_timezone
 
 CONTRACT = "semantic_v1"
@@ -110,12 +110,13 @@ def _generate(query: str, context: dict, reference_time) -> dict:
     headers = {"Content-Type": "application/json"}
     if key and not native:
         headers["Authorization"] = "Bearer " + key
-    with trace_dependency("llm", model=model) as details:
+    with trace_dependency("llm", model=model, provider="ollama" if native else provider) as details:
         with httpx.Client(timeout=remaining_timeout(timeout)) as client:
             response = client.post(endpoint, headers=headers, content=json.dumps(payload, ensure_ascii=False), timeout=remaining_timeout(timeout))
         details["http_status"] = response.status_code
         response.raise_for_status()
         data = response.json()
+        record_model_usage(details, data)
     check_execution_budget()
     if native:
         content = data.get("message", {}).get("content")
@@ -184,14 +185,23 @@ def parse_request(query: str, *, context: dict | None = None, reference_time=Non
                              parser_source=CONTRACT, semantic_validation=metadata)
 
 
-def merge_final_candidate(result: ParsedTaskRequest):
-    from app.agent.context_manager import AgentContextMergeResult
+@timed_stage("context_merge")
+def merge_final_candidate(result: ParsedTaskRequest, *, prior_context: dict | None = None):
+    from app.agent.context_manager import AgentContextMergeResult, resolve_invalidated_tools
     metadata = result.semantic_validation
     sources = {k: "session" if v == "context" else "user_input" for k, v in metadata["field_sources"].items()}
     for key in result.parsed:
         sources.setdefault(key, "user_input")
+    # The semantic core already merged these values. Report the diff only,
+    # without applying the legacy merge or modifying the candidate.
+    modified = []
+    if metadata.get("action") == "modify" and prior_context:
+        modified = [k for k, value in result.parsed.items() if sources[k] == "user_input"
+                    and k in prior_context and value != prior_context[k]]
     return AgentContextMergeResult(intent=result.intent, parsed=deepcopy(result.parsed),
         missing_fields=list(metadata["missing_fields"]), field_sources=sources,
+        modified_fields=modified,
+        invalidated_tools=resolve_invalidated_tools(intent=result.intent, modified_fields=modified),
         context_used=result.context_used)
 
 

@@ -18,6 +18,7 @@ from sqlalchemy.exc import OperationalError
 from redis.exceptions import RedisError
 
 from app.core.config import load_environment
+from app.services.langsmith_transport import dispatcher as langsmith_dispatcher
 from app.services.business_trace import business_result, business_trace
 from app.services.idempotency import IdempotencyError
 from app.services.mission_task_versioning import MissionTaskVersionConflictError, require_task_version
@@ -224,6 +225,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         for task in (cleanup_task, publication_recovery_task):
             with suppress(asyncio.CancelledError):
                 await task
+        await asyncio.to_thread(langsmith_dispatcher.drain)
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)

@@ -142,7 +142,7 @@ $report = "data/eval-reports/langsmith-a-20261217/rag_eval.json"
 
 ### B. 从已有观测点接入开发 Trace
 
-采用 [LangSmith 自定义埋点](https://docs.langchain.com/langsmith/annotate-code)，无需改写 Agent 框架。拟加一个 `app/services/langsmith_observer.py` 隔离可选 SDK。业务函数继续调用现有观测函数。关闭时使用空操作，SDK 不可用时报告一次配置故障并继续本地运行。
+采用 [LangSmith 自定义埋点](https://docs.langchain.com/langsmith/annotate-code)，无需改写 Agent 框架。已在现有观测入口接入可选 SDK。业务函数继续调用现有观测函数。关闭时使用空操作，SDK 不可用时报告一次配置故障并继续本地运行。
 
 | 现有入口 | 改造方式 | 避免重复或误报 |
 |---|---|---|
@@ -157,11 +157,51 @@ $report = "data/eval-reports/langsmith-a-20261217/rag_eval.json"
 
 **验收用例。** 固定响应、关闭真实模型，开发环境用 100% 采样核对下面五类请求。普通测试使用假客户端，只在授权的开发工作区做端到端抽查。
 
-- [ ] 成功与追问。每次请求一个根，两轮同一线程、不同本地 Trace ID，追问不出现已执行工具。
-- [ ] 修改地点。可见 `modified_fields=["location"]`、时间字段来源与失效工具。不同用户同名会话不串联。
-- [ ] 多地点并行。各分支、工具和天气请求归属正确。单次模型请求只计一次用量。
-- [ ] 超时、重试与拒绝。次数与本地事件一致，超时后迟到的分支不得把失败改成成功。已降级的请求能按结果筛出。
-- [ ] 注入断网、401、429、SDK 异常和敏感哨兵字符串。业务状态、错误码、原异常、任务写入次数、前端读取权限均与关闭时相同，出站请求不含哨兵。不得因观测失败重复执行工具。禁止在事务、收集锁或请求退出时同步等待云端发送。
+- [x] 成功与追问。每次请求一个根，两轮同一线程、不同本地 Trace ID，追问不出现已执行工具。
+- [x] 修改地点。可见 `modified_fields=["location"]`、时间字段来源与失效工具。不同用户同名会话不串联。
+- [x] 多地点并行。各分支、工具和天气请求归属正确。单次模型请求只计一次用量。
+- [x] 超时、重试与拒绝。次数与本地事件一致，超时后迟到的分支不得把失败改成成功。已降级的请求能按结果筛出。
+- [x] 注入断网、401、429、SDK 异常和敏感哨兵字符串。业务状态、错误码、原异常、任务写入次数、前端读取权限均与关闭时相同，出站请求不含哨兵。不得因观测失败重复执行工具。禁止在事务、收集锁或请求退出时同步等待云端发送。
+
+#### B1. 仅在开发环境启用
+
+[观测适配器](../app/services/langsmith_observer.py)负责构建和脱敏调用树，[后台发送器](../app/services/langsmith_transport.py)按 Agent ID 查找已有的 Development 环境，使用可选 Python SDK 批量写入。只接入 `/agent/query`，结构化任务接口、历史 Trace 和 A 阶段的 Eval 导入保持原流程。SDK 不可用时按故障类型记录一次不含异常原文的警告。
+
+1. 复用 A2 的区域、工作区和密钥，需能查询 Agent 并写入 Trace。本项目已在开发工作区注册外部 Agent `drone-low-altitude-agent`。换工作区时先[注册 Agent](https://docs.langchain.com/langsmith/create-an-agent)，应用不会自动新建。配置错误、环境被禁用时停止本次发送。
+2. 在 Git 忽略的 `.env` 设置 `LANGSMITH_AGENT_ID=drone-low-altitude-agent`、`LANGSMITH_AGENT_ENVIRONMENT=development`、`LANGSMITH_TRACING=false`。给 `LANGSMITH_THREAD_SECRET` 单独生成至少 32 字符的随机密钥，同一开发环境保持稳定。密钥轮换后旧会话与新请求会分组。当前 Agent 的业务租户为 `public`。标识仅用于计算 HMAC，禁止把 API Key 作为会话密钥。
+3. 在开发副本执行下列命令。先安装依赖，临时打开当前 PowerShell 的上传开关，再用现有启动方式运行 API。仅用合成请求测试。默认采集全部符合条件的请求，尚未实施 D 阶段线上采样。
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip install -r requirements.txt -r requirements-langsmith.txt
+$env:LANGSMITH_TRACING = "true"
+& $python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Docker 开发副本可用 `docker compose build --build-arg WITH_LANGSMITH=true app` 构建，容器通过 `.env` 读取开关，修改后需重建容器。普通构建不安装 SDK。关闭时将进程和 `.env` 中的 `LANGSMITH_TRACING` 设为 `false` 并重启，A 阶段导入不受影响。
+
+#### B2. 排查与验证
+
+- 在 LangSmith 选择该 Agent 的 Development 环境，按元数据 `local_trace_id` 匹配本地响应的 `trace_id`。根节点为 `agent.query`，按元数据 `outcome` 区分追问、降级、失败和成功。根节点 Outputs 包含计划动作、字段来源、失效工具和本地保存状态。追问可伴随解析异常，业务结果以根节点 `outcome` 为准。
+- 在 Threads 查看同一会话的多轮请求。并行地点用随机 `branch_id` 区分。天气请求的 Inputs 仅含尝试序号。父节点 Token 数是下层汇总，不能再与 LLM 节点相加。没有供应商用量时留空。
+- 每个进程最多排队 64 棵已脱敏的调用树。请求退出只做非阻塞入队，队列已满、发送失败或进程提前退出可能丢失云端记录。停服时最多等待 2 秒，不补传、不重跑工具。本地数据库和原有 Trace API 仍是完整记录的查询入口。
+- 参照第五节设置离线环境变量后运行 `& $python -B -m pytest -q -p no:cacheprovider tests/test_langsmith_observer.py`。普通测试强制关闭外发，适配器测试用假客户端或拦截 SDK 的 HTTP 请求。未安装可选 SDK 时会跳过实际请求体检查。
+
+#### B3. 2026-12-17 开发工作区验收
+
+固定气象和模型响应，使用隔离 SQLite。先检查本地生成的合成调用树，再经真实 SDK 发送带 `phase-b-smoke` 和 `synthetic` 标签的 10 条 Trace。通过 API 回读 73/73 个节点，父子关系、调用顺序路径、结果、元数据及线程归属一致。平台将 54 个空输入对象返回为 `null`，其余 19 个输入均只有尝试序号。另用本机配置从 `/agent/query` 直连后台发送器，按本地 Trace ID 查回 1 条成功 Trace 的全部 11 个节点。
+
+| 用例 | 核对结果 |
+|---|---|
+| 追问、补全、修改地点 | 按线程精确取回同一用户的 3 个根节点。另一用户的同名会话单独分组。修改地点时开始和结束时间都来自 Session，失效工具是风险评估与知识检索 |
+| 并行比选 | 1 次比选下有 2 个分支，每个分支各有 3 次天气请求 |
+| 模拟模型 | 单个 LLM 节点，输入 10、输出 4，根节点汇总 14。未调用真实模型，未验证计费 |
+| 重试、拒绝、降级与迟到 | 天气请求序号为 1、1、2。权限拒绝没有执行工具。降级记录含 `fallback`。模拟截止时间后，未完成分支与依赖均保留中断状态 |
+| 离线故障注入 | 对照关闭、断网、401、429、SDK 缺失或异常，任务均只写入一次且版本为 1，跨用户读取仍为 404。实际 SDK 的拦截请求体未出现敏感哨兵 |
+
+10 条抽查记录中有 4 条成功、2 条追问、1 条降级、3 条预期失败。按元数据 `outcome=degraded` 查询仅命中预期的 1 条。三条失败分别用于检查天气超时、越权拒绝和迟到分支。后两条使用独立执行器与受控并发用例，不经过完整 HTTP 入口。回读结果在本机 `data/eval-reports/langsmith-b-20261217/` 下的 `langsmith-verification.json` 与 `direct-request.json`，由 Git 忽略。上述记录来自开发测试，未开放生产流量。
+
+本机隔离 SQLite 全套后端测试通过 963 项，跳过 17 项显式启用的真实模型用例，23 条警告。随后补充非主路由注册工具用例，B 阶段专项 17 项通过，快速 Eval 门禁 4 项通过。带 SDK 的全新 Docker 镜像在断网条件下跑 B 阶段和相关回归，144 项通过，6 条警告。默认镜像未安装 SDK，在模拟误开启时 2 次本地 Trace 都正常结束，仅报告一次缺少 SDK。189 轮语义样例与评分函数通过指纹校验。这些测试集合有重叠，数量不累加。
 
 ### C. 扩展评测并撤掉重复工作
 

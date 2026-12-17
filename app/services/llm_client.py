@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
-from app.services.run_observability import timed_stage, trace_dependency
+from app.services.run_observability import record_model_usage, timed_stage, trace_dependency
 from app.services.execution_budget import check_execution_budget, remaining_timeout
 
 
@@ -126,7 +126,7 @@ def generate_text_or_raise(
         "Content-Type": "application/json",
     }
 
-    with trace_dependency("llm", model=active_config.model) as trace_details:
+    with trace_dependency("llm", model=active_config.model, provider=active_config.provider) as trace_details:
         try:
             with httpx.Client(timeout=remaining_timeout(active_config.timeout_seconds)) as client:
                 response = client.post(
@@ -139,6 +139,7 @@ def generate_text_or_raise(
                 trace_details["http_status"] = response.status_code
                 response.raise_for_status()
                 data = response.json()
+                record_model_usage(trace_details, data)
         except httpx.HTTPStatusError as exc:
             raise LLMClientError(f"provider returned HTTP {exc.response.status_code}") from exc
         except httpx.HTTPError as exc:

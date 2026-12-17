@@ -15,6 +15,8 @@ def isolate_startup_migrations(monkeypatch: pytest.MonkeyPatch) -> None:
     # Most API tests supply their own schema/session via dependency overrides.
     # Startup migration integration tests explicitly re-enable this behavior.
     monkeypatch.setenv("AUTO_MIGRATE_ON_STARTUP", "false")
+    # Never send test traffic to a developer's configured LangSmith workspace.
+    monkeypatch.setenv("LANGSMITH_TRACING", "false")
 
 
 @pytest.fixture(autouse=True)

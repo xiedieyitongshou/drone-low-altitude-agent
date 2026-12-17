@@ -108,7 +108,7 @@ def compare_locations(payload: MultiLocationComparisonRequest) -> MultiLocationC
 
 
 def _evaluate_location_branch(location: str, payload: MultiLocationComparisonRequest):
-    with trace_context(branch_id=str(uuid4()), location=location), isolated_tool_observation() as observation:
+    with trace_context(branch_id=str(uuid4()), location=location) as branch, isolated_tool_observation() as observation:
         if observation:
             observation.emit("branch", metadata={"phase": "started"})
         try:
@@ -120,6 +120,7 @@ def _evaluate_location_branch(location: str, payload: MultiLocationComparisonReq
                 observation.emit("branch", output_payload={"available": result.available}, metadata={"phase": "completed"})
             return result, observation, None
         except BaseException as exc:
+            branch["error_code"] = getattr(exc, "error_code", type(exc).__name__)
             if observation:
                 observation.emit("branch", error_code=getattr(exc, "error_code", type(exc).__name__),
                                  metadata={"phase": "failed", "error_type": type(exc).__name__})

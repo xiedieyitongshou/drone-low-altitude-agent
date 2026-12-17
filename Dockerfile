@@ -42,6 +42,12 @@ RUN if [ -n "$PIP_TRUSTED_HOST" ]; then \
       pip install --no-cache-dir -i "$PIP_INDEX_URL" -r requirements.txt; \
     fi
 
+ARG WITH_LANGSMITH=false
+COPY requirements-langsmith.txt .
+RUN if [ "$WITH_LANGSMITH" = "true" ]; then \
+      pip install --no-cache-dir -i "$PIP_INDEX_URL" -r requirements.txt -r requirements-langsmith.txt; \
+    fi
+
 COPY alembic.ini .
 COPY alembic ./alembic
 COPY app ./app

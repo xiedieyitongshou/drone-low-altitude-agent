@@ -1,0 +1,2 @@
+# Optional development trace exporter. The API and offline Eval work without it.
+langsmith==0.17.0

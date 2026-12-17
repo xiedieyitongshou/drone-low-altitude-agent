@@ -10,6 +10,8 @@ from threading import RLock
 from typing import Any
 from uuid import uuid4
 
+from app.services import langsmith_observer
+
 
 @dataclass
 class RunObservation:
@@ -152,7 +154,7 @@ def current_observation() -> RunObservation | None:
 
 @contextmanager
 def observe_run(*, user_id: str, session_id: str | None, entrypoint: str = "/agent/query",
-                reuse_existing: bool = False) -> Iterator[RunObservation]:
+                reuse_existing: bool = False, tenant_id: str = "public") -> Iterator[RunObservation]:
     from app.services.execution_budget import current_budget
 
     if reuse_existing and current_observation() is not None:
@@ -164,7 +166,8 @@ def observe_run(*, user_id: str, session_id: str | None, entrypoint: str = "/age
         observation.trace_id, observation.run_id = budget.trace_id, budget.run_id
     token = _current_run.set(observation)
     try:
-        yield observation
+        with langsmith_observer.observe(observation, tenant_id):
+            yield observation
     finally:
         _current_run.reset(token)
 
@@ -205,17 +208,21 @@ def merge_tool_observation(child: RunObservation | None) -> None:
 
 
 @contextmanager
-def measure_stage(stage: str) -> Iterator[None]:
+def measure_stage(stage: str, *, tool_name: str | None = None) -> Iterator[dict]:
     observation = current_observation()
     if observation is None:
-        yield
+        yield {}
         return
     frame = {"stage": stage, "started": perf_counter(), "children": 0.0}
     parent = observation.stack[-1] if observation.stack else None
     observation.stack.append(frame)
     ok = False
     try:
-        yield
+        if stage in langsmith_observer.STAGES:
+            with langsmith_observer.span(stage, tool_name=tool_name) as details:
+                yield details
+        else:
+            yield {}
         ok = True
     finally:
         elapsed = perf_counter() - frame["started"]
@@ -257,7 +264,11 @@ def emit_trace_event(event: Any, recorder: Callable) -> None:
 def trace_context(**metadata: Any):
     token = _event_context.set({**_event_context.get(), **metadata})
     try:
-        yield
+        if "branch_id" in metadata:
+            with langsmith_observer.span("location_branch", branch_id=metadata["branch_id"]) as branch:
+                yield branch
+        else:
+            yield {}
     finally:
         _event_context.reset(token)
 
@@ -272,6 +283,21 @@ def bind_owned_task(task: Any) -> None:
     observation = current_observation()
     if observation and task.user_id == observation.user_id:
         observation.bind_task(task.id)
+
+
+def record_model_usage(details: dict, response: Any) -> None:
+    """Only provider counters. Missing counts stay absent, including the total."""
+    if not isinstance(response, dict):
+        return
+    usage = response.get("usage")
+    if isinstance(usage, dict):
+        counts = {"input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
+                  "total_tokens": usage.get("total_tokens")}
+    else:
+        counts = {"input_tokens": response.get("prompt_eval_count"), "output_tokens": response.get("eval_count")}
+    valid = {k: v for k, v in counts.items() if type(v) is int and 0 <= v < 2**31}
+    if valid:
+        details["usage_metadata"] = valid
 
 
 @contextmanager
@@ -289,7 +315,11 @@ def trace_dependency(name: str, *, input_payload: Any = None, **metadata: Any):
         observation.emit("dependency", input_payload=input_payload,
                          metadata={"dependency": name, "call_id": call_id, "phase": "started", **metadata})
     try:
-        yield details
+        if name in langsmith_observer.DEPENDENCIES:
+            with langsmith_observer.span(name, details=details, **metadata):
+                yield details
+        else:
+            yield details
     except Exception as exc:
         if observation:
             observation.emit("dependency", error_code=getattr(exc, "error_code", type(exc).__name__),

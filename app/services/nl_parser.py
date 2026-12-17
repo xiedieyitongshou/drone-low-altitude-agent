@@ -95,6 +95,9 @@ class ParsedTaskRequest:
     context_used: bool = False
     parser_source: str = "rule"
     semantic_validation: dict[str, object] | None = None
+    # Some parsers fill gaps before the Agent context merge. Keep provenance
+    # separate from the executable payload, including explicitly repeated values.
+    inherited_fields: tuple[str, ...] = ()
 
 
 def parse_natural_language_request(
@@ -341,6 +344,13 @@ def parse_natural_language_request(
         }
         target_endpoint = "/cruise/evaluate"
 
+    inherited = ()
+    if intent in {"evaluate", "compare", "recommend"}:
+        explicit = {"location": locations, "locations": locations, "date": date_text,
+                    "start_time": start_time, "end_time": end_time, "task_type": task_type_detected,
+                    "scan_hours": scan_hours}
+        inherited = tuple(k for k, provided in explicit.items()
+                          if not provided and k in parsed and context.get(k) and parsed[k] == context[k])
     return ParsedTaskRequest(
         intent=intent,
         target_endpoint=target_endpoint,
@@ -348,6 +358,7 @@ def parse_natural_language_request(
         warnings=warnings,
         context_used=context_used,
         parser_source="rule",
+        inherited_fields=inherited,
     )
 
 

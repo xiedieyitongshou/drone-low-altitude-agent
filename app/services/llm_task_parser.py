@@ -528,6 +528,13 @@ def build_parsed_task_request_from_llm_payload(
         MultiLocationComparisonRequest.model_validate(parsed)
 
     warnings.extend(_missing_field_warnings(payload.intent, payload.missing_fields))
+    inherited = {"date": used_date_context, "task_type": used_task_context}
+    if payload.intent in {"evaluate", "compare"}:
+        inherited.update(start_time=used_start_context, end_time=used_end_context)
+    if payload.intent == "compare":
+        inherited["locations"] = used_locations_context
+    else:
+        inherited["location"] = used_location_context
     return ParsedTaskRequest(
         intent=payload.intent,
         target_endpoint=target_endpoint,
@@ -535,6 +542,7 @@ def build_parsed_task_request_from_llm_payload(
         warnings=warnings,
         context_used=context_used,
         parser_source="llm",
+        inherited_fields=tuple(key for key, used in inherited.items() if used),
     )
 
 
