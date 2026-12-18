@@ -9,6 +9,10 @@ on:
       - main
   workflow_dispatch:
     inputs:
+      publish_langsmith:
+        description: Publish this run's offline evaluations to LangSmith (requires LANGSMITH_API_KEY)
+        type: boolean
+        default: false
       run_deepseek:
         description: Run opt-in real DeepSeek regression (requires DEEPSEEK_API_KEY secret)
         type: boolean
@@ -228,6 +232,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
 
     env:
+      REPORT_DIR: data/eval-reports/ci-${{ github.run_id }}-${{ github.run_attempt }}
+      LANGSMITH_TRACING: "false"
       AGENT_RUNTIME_MODE: loop
       DATABASE_URL: sqlite:///./data/ci-full-eval.db
       SESSION_MEMORY_BACKEND: ttlcache
@@ -256,19 +262,79 @@ jobs:
       - name: Generate full eval reports
         run: |
           status=0
-          python scripts/tool_calling_eval.py || status=1
-          python scripts/multi_turn_state_eval.py || status=1
-          python scripts/failure_recovery_eval.py || status=1
-          python scripts/rag_eval.py || status=1
+          python scripts/tool_calling_eval.py --report-dir "$REPORT_DIR" || status=1
+          python scripts/multi_turn_state_eval.py --report-dir "$REPORT_DIR" || status=1
+          python scripts/failure_recovery_eval.py --report-dir "$REPORT_DIR" || status=1
+          python scripts/rag_eval.py --report-dir "$REPORT_DIR" || status=1
           python -m pytest -m eval_fast -q || status=1
           exit "$status"
+
+      - name: Capture the frozen semantic rule baseline without model calls
+        if: always() && inputs.publish_langsmith
+        continue-on-error: true
+        run: python scripts/semantic_parser_eval.py --arm rule --output-dir "$REPORT_DIR/semantic"
 
       - name: Upload eval reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: eval-reports
-          path: evals/reports/
+          name: eval-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.REPORT_DIR }}/
+          if-no-files-found: error
+
+  langsmith-publish:
+    name: Publish offline eval reports to LangSmith
+    needs: full-eval
+    if: >-
+      always() && github.event_name == 'workflow_dispatch' && inputs.publish_langsmith &&
+      (needs.full-eval.result == 'success' || needs.full-eval.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    timeout-minutes: 10
+    env:
+      LLM_ENABLED: "false"
+      LANGSMITH_TRACING: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: eval-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/eval
+      - name: Upload only validated rows from this build
+        env:
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: ${{ vars.LANGSMITH_ENDPOINT }}
+          LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
+        run: |
+          status=0
+          for suite in rag tool_calling failure_recovery multi_turn_state semantic_parser; do
+            report="$RUNNER_TEMP/eval/${suite}_eval.json"
+            if [ "$suite" = semantic_parser ]; then
+              report="$RUNNER_TEMP/eval/semantic/rule-results.jsonl"
+            fi
+            if ! python scripts/upload_langsmith_eval.py --suite "$suite" --report "$report" --upload; then
+              echo "::warning::LangSmith upload failed for $suite"
+              echo "- LangSmith upload failed for $suite" >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+          done
+          exit "$status"
+      - name: Keep upload receipts for reconciliation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: langsmith-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/eval-reports/langsmith-receipts/*.json
+          if-no-files-found: ignore
 
   deepseek-regression:
     name: Real DeepSeek regression

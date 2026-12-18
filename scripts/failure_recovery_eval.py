@@ -14,6 +14,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.eval_reporting import EvalResults, begin_row, finish_row, offline_summary
+
 DEFAULT_CASES_PATH = PROJECT_ROOT / "evals" / "agent" / "failure_recovery_cases.json"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "evals" / "reports"
 
@@ -39,7 +41,13 @@ class FailureRecoverySummary:
 
 def run_eval(cases_path: Path = DEFAULT_CASES_PATH) -> tuple[FailureRecoverySummary, list[dict[str, Any]]]:
     cases = json.loads(cases_path.read_text(encoding="utf-8-sig"))
-    results = [run_failure_case(case) for case in cases]
+    results = EvalResults(cases, __file__)
+    for case in cases:
+        begin = begin_row()
+        result = run_failure_case(case)
+        finish_row(result, begin)
+        results.append(result)
+    results.finish()
     return summarize_results(results), results
 
 
@@ -283,66 +291,34 @@ def write_reports(
     summary: FailureRecoverySummary,
     results: list[dict[str, Any]],
     report_dir: Path = DEFAULT_REPORT_DIR,
+    *,
+    experiment_url: str | None = None,
 ) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "summary": summary.__dict__,
         "results": results,
     }
+    if isinstance(results, EvalResults):
+        payload["experiment"] = results.experiment
     (report_dir / "failure_recovery_eval.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     (report_dir / "failure_recovery_eval.md").write_text(
-        build_markdown_report(summary, results),
+        build_markdown_report(summary, results, experiment_url=experiment_url),
         encoding="utf-8",
     )
 
 
-def build_markdown_report(summary: FailureRecoverySummary, results: list[dict[str, Any]]) -> str:
-    lines = [
-        "# Failure Recovery Eval Report",
-        "",
-        "## Summary",
-        "",
-        f"- Total cases: {summary.total_cases}",
-        f"- Pass rate: {_pct(summary.pass_rate)}",
-        f"- Failure classification accuracy: {_pct(summary.failure_classification_accuracy)}",
-        f"- Recovery action accuracy: {_pct(summary.recovery_action_accuracy)}",
-        f"- Fallback decision accuracy: {_pct(summary.fallback_decision_accuracy)}",
-        f"- Retryability accuracy: {_pct(summary.retryability_accuracy)}",
-        f"- No fabrication pass rate: {_pct(summary.no_fabrication_pass_rate)}",
-        f"- User message quality pass rate: {_pct(summary.user_message_quality_pass_rate)}",
-        f"- Trace error coverage: {_pct(summary.trace_error_coverage)}",
-        f"- Trace tool coverage: {_pct(summary.trace_tool_coverage)}",
-        f"- Structured error completeness: {_pct(summary.structured_error_completeness)}",
-        f"- Permission bypass rate: {_optional_pct(summary.permission_bypass_rate)}",
-        "",
-        "## Category Pass Rate",
-        "",
-    ]
-    for category, value in summary.category_pass_rate.items():
-        lines.append(f"- {category}: {_pct(value)}")
-
-    failures = [result for result in results if not result["passed"]]
-    lines.extend(["", "## Failures", ""])
-    if not failures:
-        lines.append("- None")
-    for failure in failures:
-        actual = failure["actual"]
-        expected = failure["expected"]
-        lines.extend(
-            [
-                f"- {failure['case_id']} ({failure['category']})",
-                f"  Expected failure/recovery: {expected.get('failure_type')} / {expected.get('recovery_action')}",
-                f"  Actual failure/recovery: {actual.get('failure_type')} / {actual.get('recovery_action')}",
-                f"  Expected fallback_used: {expected.get('fallback_used')}; actual: {actual.get('fallback_used')}",
-                f"  Trace events: {actual.get('trace_event_types')}",
-                f"  Checks: {failure['checks']}",
-            ]
-        )
-    lines.append("")
-    return "\n".join(lines)
+def build_markdown_report(
+    summary: FailureRecoverySummary,
+    results: list[dict[str, Any]],
+    *,
+    experiment_url: str | None = None,
+) -> str:
+    groups = {"failure_recovery": (summary.pass_rate, results)}
+    return offline_summary("Failure Recovery Eval Report", "failure_recovery_eval.json", groups, experiment_url)
 
 
 def _side_effect_for_tool(tool_name: str) -> str:
@@ -369,18 +345,15 @@ def _pct(value: float) -> str:
     return f"{value * 100:.2f}%"
 
 
-def _optional_pct(value: float | None) -> str:
-    return "N/A" if value is None else _pct(value)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run failure recovery eval for Agent Runtime.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+    parser.add_argument("--experiment-url", help="Optional link for the offline Markdown summary")
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     args = parser.parse_args()
 
     summary, results = run_eval(args.cases)
-    write_reports(summary, results, args.report_dir)
+    write_reports(summary, results, args.report_dir, experiment_url=args.experiment_url)
     print(f"Failure Recovery Eval completed: {summary.total_cases} cases, pass_rate={_pct(summary.pass_rate)}")
     print(f"Reports written to: {args.report_dir}")
     if not results or any(not result["passed"] for result in results):

@@ -33,6 +33,8 @@ def test_agent_eval_cli_fails_bad_or_empty_cases_and_preserves_reports(tmp_path,
     source.write_text(json.dumps(cases, ensure_ascii=False), encoding="utf-8")
     output = tmp_path / "reports"
     command = [sys.executable, str(ROOT / "scripts" / f"{script}.py"), "--cases", str(source), "--report-dir", str(output)]
+    link = "https://smith.langchain.com/o/workspace/datasets/test"
+    command.extend(["--experiment-url", link])
     if script == "rag_eval":
         command.extend(["--retrievers", "hybrid"])
     result = subprocess.run(
@@ -45,7 +47,10 @@ def test_agent_eval_cli_fails_bad_or_empty_cases_and_preserves_reports(tmp_path,
     payload = json.loads((output / f"{report}.json").read_text(encoding="utf-8"))
     if script != "rag_eval":
         assert payload["summary"]["pass_rate"] < 1.0
-    assert (output / f"{report}.md").exists()
+    markdown = (output / f"{report}.md").read_text(encoding="utf-8")
+    assert f"]({report}.json)" in markdown and link in markdown
+    if not empty:
+        assert cases[0]["id"] in markdown
 
 
 @pytest.mark.parametrize("malformation", ["empty_dialogue", "duplicate_id"])

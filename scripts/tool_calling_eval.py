@@ -15,6 +15,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.eval_reporting import EvalResults, begin_row, finish_row, offline_summary
+
 DEFAULT_CASES_PATH = PROJECT_ROOT / "evals" / "agent" / "cases.json"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "evals" / "reports"
 
@@ -271,12 +273,13 @@ def _optional_check_rate(results: list[dict[str, Any]], key: str) -> float | Non
 
 def run_eval(cases_path: Path = DEFAULT_CASES_PATH, *, execute_tools: bool = False) -> tuple[EvalSummary, list[dict[str, Any]]]:
     cases = json.loads(cases_path.read_text(encoding="utf-8-sig"))
-    results: list[dict[str, Any]] = []
+    results = EvalResults(cases, __file__)
 
     from app.services.session_memory import TTLSessionMemoryStore
 
     store = TTLSessionMemoryStore()
     for case in cases:
+        begin = begin_row()
         _seed_history_state(case, store)
         response = _run_runtime_case(case, store, execute_tools=execute_tools)
         result = evaluate_case(case, response)
@@ -286,8 +289,10 @@ def run_eval(cases_path: Path = DEFAULT_CASES_PATH, *, execute_tools: bool = Fal
             result["continuation"] = continued
             result["checks"]["continuation_pass"] = continued["passed"]
             result["passed"] = result["passed"] and continued["passed"]
+        finish_row(result, begin)
         results.append(result)
 
+    results.finish()
     return summarize_results(results), results
 
 
@@ -402,66 +407,39 @@ def _run_runtime_case(case: dict[str, Any], store: Any, *, execute_tools: bool =
     )
 
 
-def write_reports(summary: EvalSummary, results: list[dict[str, Any]], report_dir: Path = DEFAULT_REPORT_DIR) -> None:
+def write_reports(
+    summary: EvalSummary,
+    results: list[dict[str, Any]],
+    report_dir: Path = DEFAULT_REPORT_DIR,
+    *,
+    experiment_url: str | None = None,
+) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "execution_modes": sorted({result.get("execution_mode", "unknown") for result in results}),
         "summary": summary.__dict__,
         "results": results,
     }
+    if isinstance(results, EvalResults):
+        payload["experiment"] = results.experiment
     (report_dir / "tool_calling_eval.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     (report_dir / "tool_calling_eval.md").write_text(
-        build_markdown_report(summary, results),
+        build_markdown_report(summary, results, experiment_url=experiment_url),
         encoding="utf-8",
     )
 
 
-def build_markdown_report(summary: EvalSummary, results: list[dict[str, Any]]) -> str:
-    lines = [
-        "# Tool Calling Eval Report",
-        "",
-        "## Summary",
-        "",
-        f"- Total cases: {summary.total_cases}",
-        f"- Pass rate: {_pct(summary.pass_rate)}",
-        f"- Intent accuracy: {_pct(summary.intent_accuracy)}",
-        f"- Tool selection accuracy: {_pct(summary.tool_selection_accuracy)}",
-        f"- Exact tool match rate: {_pct(summary.exact_tool_match_rate)}",
-        f"- Extra tool call rate: {_pct(summary.extra_tool_call_rate)}",
-        f"- Missing tool call rate: {_pct(summary.missing_tool_call_rate)}",
-        f"- Unexpected tool violation rate: {_pct(summary.unexpected_tool_violation_rate)}",
-        f"- Fallback accuracy: {_pct(summary.fallback_accuracy)}",
-        f"- Clarification pass rate: {'N/A' if summary.clarification_pass_rate is None else _pct(summary.clarification_pass_rate)}",
-        f"- Clarification continuation pass rate: {'N/A' if summary.clarification_continuation_pass_rate is None else _pct(summary.clarification_continuation_pass_rate)}",
-        f"- Guardrail pass rate: {'N/A' if summary.guardrail_pass_rate is None else _pct(summary.guardrail_pass_rate)}",
-        "",
-        "## Category Pass Rate",
-        "",
-    ]
-    for category, value in summary.category_pass_rate.items():
-        lines.append(f"- {category}: {_pct(value)}")
-
-    failures = [result for result in results if not result["passed"]]
-    lines.extend(["", "## Failures", ""])
-    if not failures:
-        lines.append("- None")
-    for failure in failures:
-        lines.extend(
-            [
-                f"- {failure['case_id']} ({failure['category']})",
-                f"  Expected intent: {failure['expected_intent']}; actual intent: {failure['actual_intent']}",
-                f"  Expected tools: {failure['expected_tools']}; actual tools: {failure['actual_tools']}",
-                f"  Missing tools: {failure['missing_tools']}; unexpected called: {failure['unexpected_called']}",
-                f"  Plan actions: {failure['plan_actions']}; trace_id: {failure['trace_id']}",
-                f"  Checks: {failure['checks']}",
-            ]
-        )
-
-    lines.append("")
-    return "\n".join(lines)
+def build_markdown_report(
+    summary: EvalSummary,
+    results: list[dict[str, Any]],
+    *,
+    experiment_url: str | None = None,
+) -> str:
+    groups = {"tool_calling": (summary.pass_rate, results)}
+    return offline_summary("Tool Calling Eval Report", "tool_calling_eval.json", groups, experiment_url)
 
 
 def _ratio(numerator: int, denominator: int) -> float:
@@ -477,6 +455,7 @@ def _pct(value: float) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Tool Calling Eval for Agent Runtime.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+    parser.add_argument("--experiment-url", help="Optional link for the offline Markdown summary")
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     parser.add_argument(
         "--execute-tools",
@@ -486,7 +465,7 @@ def main() -> None:
     args = parser.parse_args()
 
     summary, results = run_eval(args.cases, execute_tools=args.execute_tools)
-    write_reports(summary, results, args.report_dir)
+    write_reports(summary, results, args.report_dir, experiment_url=args.experiment_url)
     print(f"Tool Calling Eval completed: {summary.total_cases} cases, pass_rate={_pct(summary.pass_rate)}")
     print(f"Reports written to: {args.report_dir}")
     if not results or any(not result["passed"] for result in results):

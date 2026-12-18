@@ -1,19 +1,15 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import subprocess
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 from typing import Any
 from unittest.mock import patch
-from uuid import uuid4
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -25,42 +21,12 @@ DEFAULT_REPORT_DIR = PROJECT_ROOT / "evals" / "reports"
 DEFAULT_RETRIEVERS = ["tfidf", "bm25", "embedding", "hybrid"]
 
 
-def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+from scripts.eval_reporting import EvalResults, json_digest, utc_now, offline_summary
 
 
-def json_digest(value: Any) -> str:
-    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-
-def _git_version() -> tuple[str | None, bool | None]:
-    def git(*args: str) -> str:
-        return subprocess.check_output(
-            ["git", *args], cwd=PROJECT_ROOT, timeout=5, stderr=subprocess.DEVNULL,
-        ).decode("utf-8", errors="replace").strip()
-
-    try:
-        return git("rev-parse", "HEAD"), bool(git("status", "--porcelain"))
-    except (OSError, subprocess.SubprocessError):
-        # An exported source tree or a container can still run the offline eval.
-        return None, None
-
-
-class RagEvalResults(list[dict[str, Any]]):
-    """Keep the run identity with its rows until write_reports, even across checkouts."""
-
+class RagEvalResults(EvalResults):
     def __init__(self, cases: list[dict[str, Any]]) -> None:
-        super().__init__()
-        sha, dirty = _git_version()
-        self.experiment = {
-            "batch_id": str(uuid4()),
-            "git_sha": sha,
-            "git_dirty": dirty,
-            "suite_sha256": json_digest(cases),
-            "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            "start_time": utc_now(),
-        }
+        super().__init__(cases, __file__)
 
 
 @dataclass(frozen=True)
@@ -110,7 +76,7 @@ def run_eval(
             ]
             results.extend(retriever_results)
             summaries[retriever_name] = summarize_results(retriever_results)
-    results.experiment["end_time"] = utc_now()
+    results.finish()
     return summaries, results
 
 
@@ -340,6 +306,8 @@ def write_reports(
     summaries: dict[str, RagRetrieverSummary],
     results: list[dict[str, Any]],
     report_dir: Path = DEFAULT_REPORT_DIR,
+    *,
+    experiment_url: str | None = None,
 ) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -352,54 +320,20 @@ def write_reports(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    (report_dir / "rag_eval.md").write_text(build_markdown_report(summaries, results), encoding="utf-8")
+    (report_dir / "rag_eval.md").write_text(build_markdown_report(summaries, results, experiment_url=experiment_url), encoding="utf-8")
 
 
-def build_markdown_report(summaries: dict[str, RagRetrieverSummary], results: list[dict[str, Any]]) -> str:
-    lines = [
-        "# RAG Eval Report",
-        "",
-        "## Retriever Summary",
-        "",
-        "| Retriever | Pass | Recall@K | Hit@K | MRR | Metadata Filter | Leakage | Fallback | Rewrite | P95 Latency |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for name, summary in summaries.items():
-        lines.append(
-            "| "
-            + " | ".join(
-                [
-                    name,
-                    _pct(summary.pass_rate),
-                    _pct(summary.recall_at_k),
-                    _pct(summary.hit_rate_at_k),
-                    f"{summary.mrr:.4f}",
-                    _pct(summary.metadata_filter_pass_rate),
-                    _optional_pct(summary.permission_leakage_rate),
-                    _optional_pct(summary.fallback_pass_rate),
-                    _optional_pct(summary.query_rewrite_pass_rate),
-                    f"{summary.p95_latency_ms:.3f}ms",
-                ]
-            )
-            + " |"
-        )
-
-    failures = [result for result in results if not result["passed"]]
-    lines.extend(["", "## Failures", ""])
-    if not failures:
-        lines.append("- None")
-    for failure in failures:
-        lines.extend(
-            [
-                f"- {failure['case_id']} ({failure['retriever']}, {failure['category']})",
-                f"  Expected IDs: {failure['expected']['expected_knowledge_ids']}",
-                f"  Actual IDs: {failure['actual']['knowledge_ids']}",
-                f"  Retrieval status: {failure['actual']['retrieval_status']}",
-                f"  Checks: {failure['checks']}",
-            ]
-        )
-    lines.append("")
-    return "\n".join(lines)
+def build_markdown_report(
+    summaries: dict[str, RagRetrieverSummary],
+    results: list[dict[str, Any]],
+    *,
+    experiment_url: str | None = None,
+) -> str:
+    groups = {
+        name: (summary.pass_rate, [row for row in results if row["retriever"] == name])
+        for name, summary in summaries.items()
+    }
+    return offline_summary("RAG Eval Report", "rag_eval.json", groups, experiment_url)
 
 
 def build_eval_retriever(name: str, *, knowledge_path: Path | None = None, index_dir: Path | None = None) -> Any:
@@ -513,10 +447,6 @@ def _pct(value: float) -> str:
     return f"{value * 100:.2f}%"
 
 
-def _optional_pct(value: float | None) -> str:
-    return "N/A" if value is None else _pct(value)
-
-
 def quality_gate_failures(summary: RagRetrieverSummary) -> list[str]:
     checks = {
         "nonempty_cases": summary.total_cases > 0,
@@ -535,13 +465,14 @@ def quality_gate_failures(summary: RagRetrieverSummary) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run RAG Eval across retrievers.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+    parser.add_argument("--experiment-url", help="Optional link for the offline Markdown summary")
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     parser.add_argument("--retrievers", default=",".join(DEFAULT_RETRIEVERS))
     args = parser.parse_args()
 
     retriever_names = [item.strip() for item in args.retrievers.split(",") if item.strip()]
     summaries, results = run_eval(args.cases, retriever_names=retriever_names)
-    write_reports(summaries, results, args.report_dir)
+    write_reports(summaries, results, args.report_dir, experiment_url=args.experiment_url)
     best = summaries.get("hybrid") or next(iter(summaries.values()))
     print(f"RAG Eval completed: {len(results)} runs, hybrid_or_first_recall={_pct(best.recall_at_k)}")
     print(f"Reports written to: {args.report_dir}")

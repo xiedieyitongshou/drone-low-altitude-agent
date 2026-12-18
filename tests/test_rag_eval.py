@@ -8,11 +8,11 @@ import pytest
 
 
 def test_eval_captures_run_identity_and_utc_times_before_writing(monkeypatch, tmp_path):
-    from scripts import rag_eval
+    from scripts import eval_reporting, rag_eval
 
-    monkeypatch.setattr(rag_eval, "_git_version", lambda: ("a" * 40, True))
+    monkeypatch.setattr(eval_reporting, "_git_version", lambda: ("a" * 40, True))
     summaries, rows = run_eval(retriever_names=["hybrid"])
-    monkeypatch.setattr(rag_eval, "_git_version", lambda: ("b" * 40, False))
+    monkeypatch.setattr(eval_reporting, "_git_version", lambda: ("b" * 40, False))
     rag_eval.write_reports(summaries, rows, tmp_path)
     report = json.loads((tmp_path / "rag_eval.json").read_text(encoding="utf-8"))
     meta = report["experiment"]

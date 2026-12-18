@@ -1,24 +1,29 @@
-"""Publish one existing RAG report as paired LangSmith experiments. Offline by default."""
+"""Publish completed Eval reports as LangSmith experiments. Offline by default."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
-from uuid import NAMESPACE_URL, UUID, uuid5
+from uuid import UUID
 
 import httpx
 from dotenv import dotenv_values
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import Field, ValidationError
 
 if __package__:
     from . import rag_eval
 else:
     import rag_eval
 
+
+from scripts.langsmith_eval_common import (
+    ExperimentBase, Revision, TimedResult, WireModel, revision, row_fields, scores, utc,
+)
+from scripts import langsmith_agent_eval as agent_eval
 
 DEFAULT_ENDPOINT = "https://api.smith.langchain.com"
 CLOUD_ENDPOINTS = {f"https://{prefix}api.smith.langchain.com" for prefix in ("", "eu.", "apac.", "aws.", "azure.")}
@@ -31,12 +36,6 @@ SUMMARY_METRICS = (
     "pass_rate", "hit_rate_at_k", "recall_at_k", "mrr", "metadata_filter_pass_rate",
     "permission_leakage_rate", "fallback_pass_rate",
 )
-
-
-# Explicit wire schema. Local reports also contain knowledge IDs, messages and
-# nested retrieval metadata. None of those objects may be serialized directly.
-class WireModel(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False, hide_input_in_errors=True)
 
 
 class Inputs(WireModel):
@@ -53,68 +52,22 @@ class Actual(WireModel):
     snippet_count: int = Field(ge=0)
 
 
-class Score(WireModel):
-    key: str
-    score: float = Field(ge=0, le=1)
-
-
-class RowMetadata(WireModel):
-    latency_ms: float = Field(ge=0)
-
-
-class Result(WireModel):
-    row_id: str
+class Result(TimedResult):
     inputs: Inputs
     expected_outputs: Expected
     actual_outputs: Actual
-    evaluation_scores: list[Score]
-    start_time: str
-    end_time: str
-    run_metadata: RowMetadata
 
 
-class ExperimentMetadata(WireModel):
+class ExperimentMetadata(Revision):
     retriever: str
-    batch_id: str
-    git_sha: str | None = Field(pattern=r"^[0-9a-f]{40}$")
-    git_dirty: bool | None
-    suite_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    evaluator_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
-class Experiment(WireModel):
-    experiment_name: str
-    dataset_name: str
-    experiment_start_time: str
-    experiment_end_time: str
+class Experiment(ExperimentBase):
     experiment_metadata: ExperimentMetadata
-    summary_experiment_scores: list[Score]
     results: list[Result]
 
 
-def utc(value: str) -> datetime:
-    try:
-        instant = datetime.fromisoformat(value)
-    except ValueError:
-        raise ValueError("Invalid timestamp in report") from None
-    if instant.utcoffset() != timedelta(0):
-        raise ValueError("Expected a UTC timestamp")
-    return instant
-
-
-def scores(values: dict, metrics: tuple[str, ...]) -> list[Score]:
-    result = []
-    for key in metrics:
-        value = values[key]
-        if value is not None:
-            result.append(Score(key=key, score=int(value) if isinstance(value, bool) else value))
-    return result
-
-
 def make_result(row: dict, case: dict, dataset: str, start: datetime, end: datetime) -> Result:
-    row_start, row_end = utc(row["start_time"]), utc(row["end_time"])
-    if not start <= row_start <= row_end <= end:
-        raise ValueError("Row timestamps outside experiment or reversed")
     if row["category"] != case["category"] or type(row["passed"]) is not bool:
         raise ValueError("Invalid case category or pass flag")
     checks = row["checks"]
@@ -140,14 +93,12 @@ def make_result(row: dict, case: dict, dataset: str, start: datetime, end: datet
     else:
         behavior = "exclude"
     return Result(
-        row_id=str(uuid5(NAMESPACE_URL, f"{dataset}/{case['id']}")),
+        **row_fields(row, dataset, case["id"], start, end),
         inputs=Inputs(case_id=case["id"], category=case["category"]),
         expected_outputs=Expected(behavior=behavior),
         actual_outputs=Actual(retrieval_status=row["actual"]["retrieval_status"],
                               snippet_count=row["actual"]["snippet_count"]),
         evaluation_scores=scores(checks, ROW_METRICS),
-        start_time=row_start.isoformat(), end_time=row_end.isoformat(),
-        run_metadata=RowMetadata(latency_ms=row["latency_ms"]),
     )
 
 
@@ -189,17 +140,13 @@ def build_experiments(report: dict, compare: list[str]) -> list[Experiment]:
     for name in compare:
         if indexed[name].keys() != applicable[name]:
             raise ValueError(f"Incomplete case coverage for {name}")
-        metadata = ExperimentMetadata(
-            retriever=name, batch_id=str(UUID(meta["batch_id"])), git_sha=meta["git_sha"],
-            git_dirty=meta["git_dirty"], suite_sha256=meta["suite_sha256"],
-            evaluator_sha256=meta["evaluator_sha256"],
-        )
+        metadata = ExperimentMetadata(retriever=name, **revision(meta))
         rows = [indexed[name][cid] for cid in common]
         results = [make_result(r, by_id[r["case_id"]], dataset, start, end) for r in rows]
         summary = rag_eval.summarize_results(rows)
-        revision = (metadata.git_sha or "unknown")[:8]
+        short_sha = (metadata.git_sha or "unknown")[:8]
         experiments.append(Experiment(
-            dataset_name=dataset, experiment_name=f"rag-{name}-{revision}-{metadata.batch_id}",
+            dataset_name=dataset, experiment_name=f"rag-{name}-{short_sha}-{metadata.batch_id}",
             experiment_start_time=start.isoformat(), experiment_end_time=end.isoformat(),
             experiment_metadata=metadata, summary_experiment_scores=scores(vars(summary), SUMMARY_METRICS),
             results=results,
@@ -241,7 +188,7 @@ def upload_config() -> tuple[str, dict[str, str]]:
     return endpoint, headers
 
 
-def publish(experiments: list[Experiment], *, transport: httpx.BaseTransport | None = None) -> None:
+def publish(experiments: list[Experiment | agent_eval.AgentExperiment], *, transport: httpx.BaseTransport | None = None) -> None:
     endpoint, headers = upload_config()
     RECEIPTS.mkdir(exist_ok=True, parents=True)
     dataset_id = None
@@ -294,24 +241,34 @@ def publish(experiments: list[Experiment], *, transport: httpx.BaseTransport | N
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--compare", default="tfidf,hybrid", help="Two comma-separated retrievers")
+    parser.add_argument("--suite", choices=["rag", *agent_eval.SUITES], default="rag")
+    parser.add_argument("--compare", help="RAG only. Defaults to tfidf,hybrid")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Validate offline (default)")
-    mode.add_argument("--upload", action="store_true", help="Publish the two redacted experiments")
+    mode.add_argument("--upload", action="store_true", help="Publish the sanitized experiment(s)")
     mode.add_argument("--preview", action="store_true", help="Print only sanitized request bodies offline")
     args = parser.parse_args()
     try:
-        report = json.loads(args.report.read_text(encoding="utf-8-sig"))
-        experiments = build_experiments(report, [s.strip() for s in args.compare.split(",")])
+        if args.suite == "rag":
+            report = json.loads(args.report.read_text(encoding="utf-8-sig"))
+            compare = args.compare if args.compare is not None else "tfidf,hybrid"
+            experiments = build_experiments(report, [s.strip() for s in compare.split(",")])
+            description = describe(experiments)
+        else:
+            if args.compare is not None:
+                parser.error("--compare applies to RAG only")
+            exp = agent_eval.build_experiment(args.suite, args.report)
+            experiments = [exp]
+            description = agent_eval.describe(exp)
         if args.preview:
             print(json.dumps([exp.model_dump(mode="json") for exp in experiments], indent=2))
             return 0
-        print(json.dumps({"mode": "upload" if args.upload else "dry-run", **describe(experiments)}, indent=2))
+        print(json.dumps({"mode": "upload" if args.upload else "dry-run", **description}, indent=2))
         if args.upload:
             publish(experiments)
         return 0
     except (KeyError, TypeError, AttributeError, OverflowError, ValidationError, json.JSONDecodeError):
-        print("Invalid RAG report or receipt. Check fields, types, and UTC times.", file=sys.stderr)
+        print("Invalid Eval report or receipt. Check fields, types, and UTC times.", file=sys.stderr)
     except (ValueError, RuntimeError, OSError) as error:
         print(f"Cannot publish: {error}", file=sys.stderr)
     return 1

@@ -13,6 +13,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.eval_reporting import EvalResults, begin_row, finish_row, offline_summary
+
 DEFAULT_CASES_PATH = PROJECT_ROOT / "evals" / "agent" / "multi_turn_cases.json"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "evals" / "reports"
 
@@ -58,11 +60,12 @@ class MetricCounter:
 
 def run_eval(cases_path: Path = DEFAULT_CASES_PATH) -> tuple[MultiTurnSummary, list[dict[str, Any]]]:
     cases = json.loads(cases_path.read_text(encoding="utf-8-sig"))
-    results: list[dict[str, Any]] = []
+    results = EvalResults(cases, __file__)
 
     for case in cases:
         results.extend(run_dialogue_case(case))
 
+    results.finish()
     return summarize_results(cases, results), results
 
 
@@ -80,6 +83,7 @@ def run_dialogue_case(case: dict[str, Any]) -> list[dict[str, Any]]:
         scope = (user_id, session_id)
         previous_state = dict(previous_state_by_scope.get(scope, {}))
         profile = _build_profile(case.get("profile") or {}, user_id=user_id)
+        begin = begin_row()
         result = run_turn(
             case=case,
             turn=turn,
@@ -91,6 +95,7 @@ def run_dialogue_case(case: dict[str, Any]) -> list[dict[str, Any]]:
             previous_state=previous_state,
             previous_action=previous_action_by_scope.get(scope),
         )
+        finish_row(result, begin)
         results.append(result)
         previous_action_by_scope[scope] = result["actual_action"]
         if result["actual_state"]:
@@ -389,68 +394,34 @@ def write_reports(
     summary: MultiTurnSummary,
     results: list[dict[str, Any]],
     report_dir: Path = DEFAULT_REPORT_DIR,
+    *,
+    experiment_url: str | None = None,
 ) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "summary": summary.__dict__,
         "results": results,
     }
+    if isinstance(results, EvalResults):
+        payload["experiment"] = results.experiment
     (report_dir / "multi_turn_state_eval.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     (report_dir / "multi_turn_state_eval.md").write_text(
-        build_markdown_report(summary, results),
+        build_markdown_report(summary, results, experiment_url=experiment_url),
         encoding="utf-8",
     )
 
 
-def build_markdown_report(summary: MultiTurnSummary, results: list[dict[str, Any]]) -> str:
-    lines = [
-        "# Multi-turn State Eval Report",
-        "",
-        "## Summary",
-        "",
-        f"- Total dialogues: {summary.total_dialogues}",
-        f"- Total turns: {summary.total_turns}",
-        f"- Pass rate: {_pct(summary.pass_rate)}",
-        f"- Intent accuracy: {_pct(summary.intent_accuracy)}",
-        f"- Tool selection accuracy: {_pct(summary.tool_selection_accuracy)}",
-        f"- State match accuracy: {_pct(summary.state_match_accuracy)}",
-        f"- State inheritance accuracy: {_pct(summary.state_inheritance_accuracy)}",
-        f"- State override accuracy: {_pct(summary.state_override_accuracy)}",
-        f"- Tool input consistency: {_pct(summary.tool_input_consistency)}",
-        f"- Modified fields accuracy: {_pct(summary.modified_fields_accuracy)}",
-        f"- Invalidated tools accuracy: {_pct(summary.invalidated_tools_accuracy)}",
-        f"- Clarification continuation pass rate: {_optional_pct(summary.clarification_continuation_pass_rate)}",
-        f"- Context pollution rate: {_optional_pct(summary.context_pollution_rate)}",
-        f"- Session isolation pass rate: {_optional_pct(summary.session_isolation_pass_rate)}",
-        "",
-        "## Category Pass Rate",
-        "",
-    ]
-    for category, value in summary.category_pass_rate.items():
-        lines.append(f"- {category}: {_pct(value)}")
-
-    failures = [result for result in results if not result["passed"]]
-    lines.extend(["", "## Failures", ""])
-    if not failures:
-        lines.append("- None")
-    for failure in failures:
-        lines.extend(
-            [
-                f"- {failure['case_id']} turn {failure['turn_index']} ({failure['category']})",
-                f"  Input: {failure['input']}",
-                f"  Expected intent/tool: {failure['expected_intent']} / {failure['expected_tool']}",
-                f"  Actual intent/tool: {failure['actual_intent']} / {failure['actual_tool']}",
-                f"  Expected state: {failure['expected_state']}",
-                f"  Actual state: {failure['actual_state']}",
-                f"  Expected modified fields: {failure['expected_modified_fields']}; actual: {failure['actual_modified_fields']}",
-                f"  Expected invalidated tools: {failure['expected_invalidated_tools']}; actual: {failure['actual_invalidated_tools']}",
-            ]
-        )
-    lines.append("")
-    return "\n".join(lines)
+def build_markdown_report(
+    summary: MultiTurnSummary,
+    results: list[dict[str, Any]],
+    *,
+    experiment_url: str | None = None,
+) -> str:
+    groups = {"multi_turn_state": (summary.pass_rate, results)}
+    return offline_summary("Multi-turn State Eval Report", "multi_turn_state_eval.json", groups, experiment_url)
 
 
 def _build_profile(profile_data: dict[str, Any], *, user_id: str) -> Any:
@@ -488,18 +459,15 @@ def _pct(value: float) -> str:
     return f"{value * 100:.2f}%"
 
 
-def _optional_pct(value: float | None) -> str:
-    return "N/A" if value is None else _pct(value)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run multi-turn state eval for Agent Runtime.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
+    parser.add_argument("--experiment-url", help="Optional link for the offline Markdown summary")
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     args = parser.parse_args()
 
     summary, results = run_eval(args.cases)
-    write_reports(summary, results, args.report_dir)
+    write_reports(summary, results, args.report_dir, experiment_url=args.experiment_url)
     print(f"Multi-turn State Eval completed: {summary.total_turns} turns, pass_rate={_pct(summary.pass_rate)}")
     print(f"Reports written to: {args.report_dir}")
     complete_dialogue_coverage = len({row["case_id"] for row in results}) == summary.total_dialogues

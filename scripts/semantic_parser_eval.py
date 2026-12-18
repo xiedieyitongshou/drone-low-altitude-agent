@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT
 OUT = ROOT / 'data/eval-reports/semantic-parser'
 SUITE = ROOT / 'evals/semantic_parser/suite.json'
+PILOT_IDS = {'eval-01', 'create-01', 'knowledge-01', 'task-01', 'invalid-07', 'reject-01'}
 MODEL = 'qwen3.5-4b-text:q4km'
 FIELDS = set('intent task_id location locations candidate_locations date start_time end_time task_type scan_hours min_window_hours window_rank city as_of'.split())
 COMMON = set('location date start_time end_time task_type'.split())
@@ -139,6 +140,7 @@ def main():
     else:
         os.environ.update(LLM_API_KEY='local-evaluation', LLM_PROVIDER='openai_compatible', LLM_MODEL=MODEL, LLM_BASE_URL='http://127.0.0.1:11434/v1')
     sys.path.insert(0, str(REPO))
+    from scripts.eval_reporting import EvalResults, utc_now
     import app.core.config as config
     config.load_environment = lambda: None
     os.chdir(REPO)
@@ -218,8 +220,16 @@ def main():
     metadata = {'arm': args.arm, 'pilot': args.pilot, 'suite_sha256': hashlib.sha256(suite_bytes).hexdigest(), 'reference_time': fixed_time.isoformat(), 'git_head': git_revision(), 'sources_sha256': sources, 'runner_sha256': sha(Path(__file__)), 'model': os.environ['LLM_MODEL'] if args.arm != 'rule' else None, 'mode': os.environ['NL_PARSER_MODE'], 'thinking': False, 'temperature': 0, 'timeout_seconds': 20, 'token_budget': [2000, 3000], 'qwen_context_tokens': 8192, 'shuffle_seed': 20261214, 'entrypoint': 'task_orchestrator._orchestrate_task_query_with_agent_loop', 'boundary': 'Real input guardrail + first planner decision; no tools/weather/task DB/persistent profile writes', 'context_policy': 'Actual project pending/completed/semantic session writes in isolated TTLSessionMemoryStore; no profile defaults or updates', 'adaptations': ['flat pending_task_intent -> project pending_task object', 'synthetic recommendation_id added to fixture windows', 'transport only: Ollama native endpoint, ctx8192, seed42, non-thinking on both models', 'unknown intent canonicalized to null; irrelevant/unsupported/clarify map to explicit non-execution boundary', 'common intent-scoped business fields; exact frozen gold/missing fields; evidence is not a common business score'], 'project_prompt': llm_task_parser.TASK_PARSER_SYSTEM_PROMPT + llm_task_parser.KNOWLEDGE_PARSER_INSTRUCTION + llm_task_parser.CREATE_TASK_CONTEXT_INSTRUCTION}
     metadata.update(project_prompt=core.PROMPT, output_schema=core.output_schema(), options=dict(core.OPTIONS), strategy='semantic_v1', assembly_revision=5, token_budget=[512], qwen_context_tokens=4096, score_function_sha256=score_fingerprint(), core_sha256=sha(Path(core.__file__)), adaptations=['Actual project semantic_v1 parser and first-plan boundary', 'Isolated rolling SessionMemory; no gold-state injection', 'Native Ollama JSON Schema / DeepSeek JSON mode with the same prompt and embedded schema', 'Original 153 inputs and 12 three-turn dialogues only'])
     suffix = '-pilot' if args.pilot else ''
-    write(OUT / (args.arm + suffix + '-metadata.json'), metadata)
-    rows = []
+    prefix = args.arm + suffix
+    path = OUT / (prefix + '-results.jsonl')
+    meta_path = OUT / (prefix + '-metadata.json')
+    summary_path = OUT / (prefix + '-summary.json')
+    if any(p.exists() for p in (path, meta_path, summary_path)):
+        raise FileExistsError('Use a fresh output directory for each evaluation')
+    rows = EvalResults(suite['cases'] + suite['sessions'], __file__)
+    rows.experiment['suite_sha256'] = metadata['suite_sha256']
+    metadata['batch_id'] = rows.experiment['batch_id']
+    write(meta_path, metadata)
 
     def evaluate(case, ctx=None, session_id=None, turn=None):
         sid = session_id or 'single-' + case['id']
@@ -227,6 +237,7 @@ def main():
             store.set(sid, adapted_context(ctx), user_id='eval-user')
         active.update(calls=[], boundary=None)
         row = {'id': case['id'], 'category': case['category'], 'query': case['query'], 'expected': case['expected'], 'expected_missing': case.get('missing', []), 'expected_statuses': case['expected_statuses'], 'policy': case['policy'], 'capability_gap': case.get('capability_gap', False), 'session_id': session_id, 'turn': turn, 'context': store.get(sid, user_id='eval-user') or {}}
+        row['start_time'] = utc_now()
         begin = time.perf_counter()
         try:
             response = orch._orchestrate_task_query_with_agent_loop(case['query'], session_id=sid, user_id='eval-user')
@@ -238,6 +249,7 @@ def main():
         except Exception as exc:
             row['exception'] = type(exc).__name__ + ': ' + str(exc)
         row['seconds'] = time.perf_counter() - begin
+        row['end_time'] = utc_now()
         row['calls'] = copy.deepcopy(active['calls'])
         row['context_after'] = store.get(sid, user_id='eval-user') or {}
         if row['calls']:
@@ -262,9 +274,7 @@ def main():
     cases = copy.deepcopy(suite['cases'])
     random.Random(20261214).shuffle(cases)
     if args.pilot:
-        ids = {'eval-01', 'create-01', 'knowledge-01', 'task-01', 'invalid-07', 'reject-01'}
-        cases = [c for c in cases if c['id'] in ids]
-    path = OUT / (args.arm + suffix + '-results.jsonl')
+        cases = [c for c in cases if c['id'] in PILOT_IDS]
     with patch.object(httpx.Client, 'post', recording_post), path.open('x', encoding='utf-8') as stream:
 
         def persist(row):
@@ -289,7 +299,10 @@ def main():
     broad = [r for r in rows if r['category'] != 'old32']
     sessions = [{'id': s['id'], 'passed_turns': sum((r['passed'] for r in rows if r['session_id'] == s['id'])), 'all_passed': all((r['passed'] for r in rows if r['session_id'] == s['id']))} for s in suite['sessions'][:1] if args.pilot] if args.pilot else [{'id': s['id'], 'passed_turns': sum((r['passed'] for r in rows if r['session_id'] == s['id'])), 'all_passed': all((r['passed'] for r in rows if r['session_id'] == s['id']))} for s in suite['sessions']]
     summary = {'overall': stats(broad), 'independent': stats([r for r in broad if not r['session_id']]), 'multiturn': stats([r for r in broad if r['session_id']]), 'old32': stats([r for r in rows if r['category'] == 'old32']), 'categories': {c: stats([r for r in broad if r['category'] == c]) for c in sorted(set((r['category'] for r in broad)))}, 'sessions': sessions, 'models_returned': sorted(set((call.get('response', {}).get('model', '') for r in rows for call in r['calls']))), 'source_unchanged': True}
-    write(OUT / (args.arm + suffix + '-summary.json'), summary)
+    # This completion record is written after closing the stream and restoring httpx.
+    rows.finish()
+    summary.update(experiment=rows.experiment, metadata_sha256=sha(meta_path), results_sha256=sha(path))
+    write(summary_path, summary)
     print(json.dumps({'complete': args.arm, **summary}, ensure_ascii=False), flush=True)
 if __name__ == '__main__':
     main()

@@ -2,7 +2,7 @@
 
 **建议先投入 1～2 人日，验证一次跨版本评测对比。** 结果值得长期使用，再接入开发环境的 Trace。两项独立开关，任何阶段都能停在本地模式。
 
-截至 2026-12-17，A 阶段已完成两份脱敏实验的真实上传及云端 API 回读验收，详见 A5。B～D 仍为计划。原基线来自 2026-12-15 的 `34ea5c3`，A 阶段基于 `1d5f2c3` 工作区，均包含未提交修改。范围不含历史回填、自托管和前端重写。文中的工时、采样率及性能阈值均为建议值。
+截至 2026-12-18，A 阶段的 RAG 对比、B 阶段的开发环境 Trace 和 C 阶段的四类评测均已通过 LangSmith 云端 API 回读验收，详见 A5、B3 和 C3。D 阶段尚未开启。原基线来自 2026-12-15 的 `34ea5c3`，A 阶段基于 `1d5f2c3` 工作区，均包含未提交修改。范围不含历史回填、自托管和前端重写。文中的工时、采样率及性能阈值均为建议值。
 
 ## 1. 哪些维护工作可以交出去
 
@@ -223,11 +223,75 @@ $dir = "data/eval-reports/langsmith-b-20261217"
 
 ### C. 扩展评测并撤掉重复工作
 
-- [ ] 复用 A 的发布程序，按工具调用、失败恢复、多轮、语义解析依次扩展。共用时间字段与白名单转换，保留现有评分和汇总函数。标准评测的 `passed` 不通过二次组合所有 checks 生成。多轮按字段计算的准确率不能用轮次通过率代替。
-- [ ] 语义解析在一次完整执行结束后读取 JSONL、metadata 与 summary。运行期间脚本拦截 `httpx.Client.post`，发布必须在外部进程进行。仅导出 `passed`、`wrong_ready`、耗时和枚举，过滤 `calls`、`context`、`raw_payload`、错误原文。试跑子集与 189 轮全集分开。线上问题经脱敏、复现和审核后加入独立增量集，冻结的 189 轮保持原样。
-- [ ] 在 [CI](../.github/workflows/ci.yml) 的手动完整评测之后增加可选发布任务，只读本次构建的独立产物目录。原评测失败也要保留产物。发布失败单独标记，不覆盖原退出码。默认 PR 和快速门禁不读平台密钥，不联网、不增加模型调用。
-- [ ] 连续两次对照通过后，将四个 `build_markdown_report` 的通用部分收敛为离线摘要，保留总分、关键失败 ID、JSON 路径和可选实验链接。先查报告消费者，保留既有文件名与历史报告。[CLI 测试](../tests/test_eval_cli.py) 要求评测失败时也产生 JSON 和 Markdown。
-- [ ] 在平台对比两次结果，确认仅显示真实的回归与改善。外部导入只提供实验行，不会还原历史子调用树。需要深挖时按 case ID 在开发环境用相同配置和隔离工具复现，区分本次复现与原始运行。
+- [x] 复用 A 的发布程序，按工具调用、失败恢复、多轮、语义解析依次扩展。共用时间字段与白名单转换，保留现有评分和汇总函数。标准评测的 `passed` 不通过二次组合所有 checks 生成。多轮按字段计算的准确率不能用轮次通过率代替。
+- [x] 语义解析在一次完整执行结束后读取 JSONL、metadata 与 summary。运行期间脚本拦截 `httpx.Client.post`，发布必须在外部进程进行。仅导出 `passed`、`wrong_ready`、耗时和枚举，过滤 `calls`、`context`、`raw_payload`、错误原文。试跑子集与 189 轮全集分开。线上问题经脱敏、复现和审核后加入独立增量集，冻结的 189 轮保持原样。
+- [x] 在 [CI](../.github/workflows/ci.yml) 的手动完整评测之后增加可选发布任务，只读本次构建的独立产物目录。原评测失败也要保留产物。发布失败单独标记，不覆盖原退出码。默认 PR 和快速门禁不读平台密钥，不联网、不增加模型调用。
+- [x] 连续两次对照通过后，将四个 `build_markdown_report` 的通用部分收敛为离线摘要，保留总分、关键失败 ID、JSON 路径和可选实验链接。先查报告消费者，保留既有文件名与历史报告。[CLI 测试](../tests/test_eval_cli.py) 要求评测失败时也产生 JSON 和 Markdown。
+- [x] 在平台对比两次结果，确认仅显示真实的回归与改善。外部导入只提供实验行，不会还原历史子调用树。需要深挖时按 case ID 在开发环境用相同配置和隔离工具复现，区分本次复现与原始运行。
+
+#### C1. 从已有报告发布
+
+[发布入口](../scripts/upload_langsmith_eval.py) 默认离线运行。它只读取报告和对应的固定样例，调用原有汇总函数核对分母，不启动 Agent、不请求模型。工具调用按一个主案例一行，追问续接保留在该行。失败恢复沿用原有恢复判断。多轮按“对话 ID + 轮次”一行，查看字段准确率时用实验汇总里的 `state_match_accuracy`、`state_inheritance_accuracy` 等指标。行上的 `state_pass` 是这一轮是否全部匹配。未适用的评分不发送。
+
+下面在仓库根目录生成新的离线报告。已有本阶段报告时直接复用其目录，跳过生成步骤。输出目录使用独立批次，避免覆盖历史文件。
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+$dir = "data/eval-reports/langsmith-c-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+$env:LANGSMITH_TRACING = "false"
+$env:AGENT_RUNTIME_MODE = "loop"
+$env:LLM_ENABLED = "false"
+$env:NL_PARSER_MODE = "rule"
+$env:NL_PARSER_STRATEGY = "legacy"
+$env:SESSION_MEMORY_BACKEND = "ttlcache"
+foreach ($suite in "tool_calling", "failure_recovery", "multi_turn_state") {
+    & $python -B "scripts/${suite}_eval.py" --report-dir $dir
+    if ($LASTEXITCODE -ne 0) { Write-Warning "$suite 评测失败，请保留并检查报告" }
+}
+& $python -B scripts/semantic_parser_eval.py --arm rule --output-dir "$dir/semantic"
+```
+
+在语义评测进程退出后，逐份进行离线检查。以下命令中的 `--dry-run` 可以换成 `--preview` 查看实际出站内容，确认工作区和内容后再用 `--upload`。RAG 继续使用 A 阶段的 `--compare tfidf,hybrid`，无需为其他评测指定该参数。
+
+```powershell
+foreach ($suite in "tool_calling", "failure_recovery", "multi_turn_state") {
+    & $python -B scripts/upload_langsmith_eval.py --suite $suite --report "$dir/${suite}_eval.json" --dry-run
+}
+& $python -B scripts/upload_langsmith_eval.py --suite semantic_parser --report "$dir/semantic/rule-results.jsonl" --dry-run
+```
+
+[语义转换](../scripts/langsmith_agent_eval.py) 同时读取同前缀的 `-results.jsonl`、`-metadata.json`、`-summary.json`。发布前校验批次、文件哈希、冻结样例、评分函数、全部行和原始汇总。支持当前评测器生成的 `rule`、`qwen` 和 `deepseek` 三种报告。加 `--pilot` 生成的 9 轮报告按 `rule-pilot-results.jsonl` 等名称保存，单独建立数据集。缺少时间或完成记录的旧报告留在本地。原始请求、会话状态、提示词、模型响应、异常、用户和会话标识不发往 LangSmith。
+
+[公共转换](../scripts/langsmith_eval_common.py) 仅在导出时把评分四舍五入到四位小数。Windows 上相邻两次 UTC 读数可能相同，此时使用单调计时器记录的实际耗时，在批次时间内还原区间。此时缺失有效耗时或无法放入批次区间会拒绝发布。成功回执和待确认回执沿用 A 阶段的规则。重试使用原报告和原回执目录，遇到 `pending` 先用实验名核对平台，避免重复上传。
+
+#### C2. 可选 CI 和报告
+
+手动运行 Backend CI 并勾选 `publish_langsmith` 才会产生附加的规则解析报告并启动发布。仓库 Secret 使用 `LANGSMITH_API_KEY`，可选仓库变量为 `LANGSMITH_ENDPOINT` 和 `LANGSMITH_WORKSPACE_ID`。发布仅在单独的上传步骤取密钥，与 DeepSeek 开关、线上 Trace 开关分离。默认 PR、推送和快速门禁不访问 LangSmith。
+
+完整评测只向本次运行与尝试编号对应的目录写报告，失败仍归档。发布任务只下载该次产物，逐套尝试，失败记录在对应步骤和工作流摘要，单独保留回执。原评测的失败仍会阻断原任务。若只重跑发布导致尝试编号变化，下载会因找不到同一次产物而停止。可下载初次运行的报告和回执，在本地复核并重试，避免读到旧报告。
+
+检查仓库调用方后，工具调用、失败恢复、多轮和 RAG 改用[共用离线摘要](../scripts/eval_reporting.py)。沿用原 JSON 和 Markdown 文件名，摘要列出通过数、通过率、失败 ID 和 JSON 相对链接。已有平台地址时可给评测命令提供 `--experiment-url`。历史报告保持原样。
+
+#### C3. 2026-12-18 开发工作区验收
+
+基于 `83003ab` 工作区执行，包含未提交修改。先与改动前的本地结果逐项对照两次，精简报告后再跑两次并上传后两轮。四组都使用相同配置，未调用付费模型、未上传试跑集或真实用户数据。
+
+| 评测 | 第一轮 | 第二轮 | 每轮的比较单位 |
+| --- | ---: | ---: | --- |
+| 工具调用 | 9/9 | 9/9 | 固定工具响应，含一次追问续接 |
+| 失败恢复 | 7/7 | 7/7 | 注入的失败场景 |
+| 多轮状态 | 15/15 | 15/15 | 7 组对话中的 15 轮 |
+| 语义解析 | 26/189 | 26/189 | 规则模式，153 条单轮和 12 组三轮 |
+
+语义规则模式每轮单轮样例通过 25/153，多轮样例通过 1/36。共 163 条未通过，其中 12 条错误放行，模型调用为 0。改动前逐条判分相同，冻结样例与评分函数未改。结果仅用于检查数据传递及失败展示，不能用于评价 DeepSeek 或 Qwen。此基线不参与既有 CI 质量门禁。
+
+通过 `POST /api/v2/runs/query` 分页回读 8 个实验，440 行的样例 ID、输入输出白名单字段、起止时间与 1,468 个逐项评分全部吻合。通过 `GET /api/v2/sessions` 核对了 72 个汇总分，均与本地导出值一致。每组两个实验均按相同样例 ID 一一配对，未发现新增通过或新增失败。实验链接与验收摘要保存在本机 `data/eval-reports/langsmith-c-20261218-162718/langsmith-verification.json`，由 Git 忽略。
+
+另回读 A 阶段已有的 RAG 实验。TF-IDF 的 7/9 到 Hybrid 的 9/9 中，`rag_warning_topic_001` 与 `rag_wind_survey_001` 转为通过。另有 `rag_policy_shenzhen_001` 保持通过，但首个相关结果从第 1 位降到第 2 位。未重复上传 RAG。平台核对采用 API 回读，未手工验收网页界面。
+
+本机断网容器执行了工作流中的完整评测、规则基线和发布命令。快速门禁 4 项通过，未提供平台密钥时 5 类发布均按预期单独报错，原报告校验和未变。未触发远程 GitHub Actions，未设置仓库密钥。
+
+最终断网 Docker 全套后端回归通过 998 项，跳过 17 项，24 条警告。测试使用带 SDK 的独立镜像和 SQLite，只读挂载仓库已有的 `data/agent_input_samples.json`，部署镜像配置未改。
 
 ### D. 有实际流量再评估线上采样
 
