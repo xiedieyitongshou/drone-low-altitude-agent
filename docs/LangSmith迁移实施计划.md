@@ -203,6 +203,24 @@ Docker 开发副本可用 `docker compose build --build-arg WITH_LANGSMITH=true 
 
 本机隔离 SQLite 全套后端测试通过 963 项，跳过 17 项显式启用的真实模型用例，23 条警告。随后补充非主路由注册工具用例，B 阶段专项 17 项通过，快速 Eval 门禁 4 项通过。带 SDK 的全新 Docker 镜像在断网条件下跑 B 阶段和相关回归，144 项通过，6 条警告。默认镜像未安装 SDK，在模拟误开启时 2 次本地 Trace 都正常结束，仅报告一次缺少 SDK。189 轮语义样例与评分函数通过指纹校验。这些测试集合有重叠，数量不累加。
 
+#### B4. 使用 V2 只读查询和复核 Trace
+
+LangSmith Cloud 将于 2027-02-15 停用旧版 Run 查询。后续使用 [回读脚本](../scripts/query_langsmith_runs.py) 调用 `POST /api/v2/runs/query`，无需打开 `LANGSMITH_TRACING`。脚本复用 A2 的区域、工作区和 API Key，密钥需要有读取权限。查询只传项目与 Run 或 Trace 的 UUID、时间范围和查询参数，不上传本地报告，不请求输入、输出或任意元数据。A 阶段实验导入、B 阶段 Agent 环境查询和批量写入沿用现有接口。参见 [LangSmith 官方迁移范围](https://docs.langchain.com/langsmith/smithdb-sdk-migration)和 [Run 查询迁移指南](https://docs.langchain.com/langsmith/smithdb-sdk-migration-query-runs#runs-query)。
+
+在项目根目录复核 B3 留存的两份报告。时间必须带时区，显式覆盖历史记录。脚本按 `next_cursor` 翻页，使用 `parent_run_ids` 的末项识别直接父节点，开启 `include_subtree_usage` 保留父节点的 Token 汇总。
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+$dir = "data/eval-reports/langsmith-b-20261217"
+& $python -B scripts/query_langsmith_runs.py `
+  --start 2026-12-17T00:00:00Z --end 2026-12-18T00:00:00Z `
+  --reports "$dir/langsmith-verification.json" "$dir/direct-request.json"
+```
+
+查询单条 Trace 时，用 `--project-id <项目 UUID> --trace-id <云端根 Run UUID>` 替换 `--reports` 及报告路径，按需调整起止时间。业务响应的 `trace_id` 保存在云端元数据 `local_trace_id` 中。要取得云端根 Run UUID，可先按该元数据定位 Trace。单条查询只展示根节点汇总用量，缺失用量显示为 `null`。
+
+退出码 `0` 表示复核一致或查到了指定根节点，`1` 表示记录缺失或字段有差异，`2` 表示配置、请求或响应异常。复核按每份报告已有的字段进行，`statuses` 统计单个节点的执行状态。实测 11 条合成 Trace 的 84 个节点分两页全部查回，差异为零。模拟模型调用所在 Trace 有 8 个节点，根节点汇总输入 10、输出 4、合计 14 个 Token。
+
 ### C. 扩展评测并撤掉重复工作
 
 - [ ] 复用 A 的发布程序，按工具调用、失败恢复、多轮、语义解析依次扩展。共用时间字段与白名单转换，保留现有评分和汇总函数。标准评测的 `passed` 不通过二次组合所有 checks 生成。多轮按字段计算的准确率不能用轮次通过率代替。
