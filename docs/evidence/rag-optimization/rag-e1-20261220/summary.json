@@ -1,0 +1,1067 @@
+{
+  "quality": {
+    "原库问答": {
+      "E": {
+        "question": {
+          "tp": 55,
+          "fn": 6,
+          "fp": 21,
+          "tn": 12,
+          "precision": 72.368421,
+          "recall": 90.163934,
+          "fnr": 9.836066,
+          "fpr": 63.636364
+        },
+        "passages": {
+          "tp": 53,
+          "fn": 8,
+          "fp": 32,
+          "tn": 685,
+          "precision": 62.352941,
+          "recall": 86.885246,
+          "fnr": 13.114754,
+          "fpr": 4.46304
+        },
+        "positive": 61,
+        "negative": 33,
+        "in_pool": 61,
+        "correct": 53,
+        "returns": 85,
+        "strict_recall": 86.885246,
+        "strict_precision": 69.736842,
+        "misses": [
+          "P02",
+          "P14",
+          "HP07",
+          "HP17",
+          "HP18",
+          "HP19",
+          "HP21",
+          "HP23"
+        ],
+        "wrong_only": [
+          "HP07",
+          "HP17"
+        ],
+        "unsupported": [
+          "HN02",
+          "HN03",
+          "HN04",
+          "HN05",
+          "HN06",
+          "HN07",
+          "HN08",
+          "HN09",
+          "HN10",
+          "HN11",
+          "HN12",
+          "HN13",
+          "HN14",
+          "HN15",
+          "HN16",
+          "HN17",
+          "HN18",
+          "HN19",
+          "HN20",
+          "HN23",
+          "HN25"
+        ],
+        "hit_first": 51
+      },
+      "E1": {
+        "question": {
+          "tp": 55,
+          "fn": 6,
+          "fp": 9,
+          "tn": 24,
+          "precision": 85.9375,
+          "recall": 90.163934,
+          "fnr": 9.836066,
+          "fpr": 27.272727
+        },
+        "passages": {
+          "tp": 53,
+          "fn": 8,
+          "fp": 20,
+          "tn": 697,
+          "precision": 72.60274,
+          "recall": 86.885246,
+          "fnr": 13.114754,
+          "fpr": 2.7894
+        },
+        "positive": 61,
+        "negative": 33,
+        "in_pool": 61,
+        "correct": 53,
+        "returns": 73,
+        "strict_recall": 86.885246,
+        "strict_precision": 82.8125,
+        "misses": [
+          "P02",
+          "P14",
+          "HP07",
+          "HP17",
+          "HP18",
+          "HP19",
+          "HP21",
+          "HP23"
+        ],
+        "wrong_only": [
+          "HP07",
+          "HP17"
+        ],
+        "unsupported": [
+          "HN03",
+          "HN06",
+          "HN09",
+          "HN14",
+          "HN18",
+          "HN19",
+          "HN20",
+          "HN23",
+          "HN25"
+        ],
+        "hit_first": 51
+      }
+    },
+    "原始问答": {
+      "E": {
+        "question": {
+          "tp": 34,
+          "fn": 2,
+          "fp": 0,
+          "tn": 8,
+          "precision": 100.0,
+          "recall": 94.444444,
+          "fnr": 5.555556,
+          "fpr": 0.0
+        },
+        "passages": {
+          "tp": 34,
+          "fn": 2,
+          "fp": 9,
+          "tn": 321,
+          "precision": 79.069767,
+          "recall": 94.444444,
+          "fnr": 5.555556,
+          "fpr": 2.727273
+        },
+        "positive": 36,
+        "negative": 8,
+        "in_pool": 36,
+        "correct": 34,
+        "returns": 43,
+        "strict_recall": 94.444444,
+        "strict_precision": 100.0,
+        "misses": [
+          "P02",
+          "P14"
+        ],
+        "wrong_only": [],
+        "unsupported": [],
+        "hit_first": 32
+      },
+      "E1": {
+        "question": {
+          "tp": 34,
+          "fn": 2,
+          "fp": 0,
+          "tn": 8,
+          "precision": 100.0,
+          "recall": 94.444444,
+          "fnr": 5.555556,
+          "fpr": 0.0
+        },
+        "passages": {
+          "tp": 34,
+          "fn": 2,
+          "fp": 9,
+          "tn": 321,
+          "precision": 79.069767,
+          "recall": 94.444444,
+          "fnr": 5.555556,
+          "fpr": 2.727273
+        },
+        "positive": 36,
+        "negative": 8,
+        "in_pool": 36,
+        "correct": 34,
+        "returns": 43,
+        "strict_recall": 94.444444,
+        "strict_precision": 100.0,
+        "misses": [
+          "P02",
+          "P14"
+        ],
+        "wrong_only": [],
+        "unsupported": [],
+        "hit_first": 32
+      }
+    },
+    "原库困难题": {
+      "E": {
+        "question": {
+          "tp": 21,
+          "fn": 4,
+          "fp": 21,
+          "tn": 4,
+          "precision": 50.0,
+          "recall": 84.0,
+          "fnr": 16.0,
+          "fpr": 84.0
+        },
+        "passages": {
+          "tp": 19,
+          "fn": 6,
+          "fp": 23,
+          "tn": 364,
+          "precision": 45.238095,
+          "recall": 76.0,
+          "fnr": 24.0,
+          "fpr": 5.943152
+        },
+        "positive": 25,
+        "negative": 25,
+        "in_pool": 25,
+        "correct": 19,
+        "returns": 42,
+        "strict_recall": 76.0,
+        "strict_precision": 45.238095,
+        "misses": [
+          "HP07",
+          "HP17",
+          "HP18",
+          "HP19",
+          "HP21",
+          "HP23"
+        ],
+        "wrong_only": [
+          "HP07",
+          "HP17"
+        ],
+        "unsupported": [
+          "HN02",
+          "HN03",
+          "HN04",
+          "HN05",
+          "HN06",
+          "HN07",
+          "HN08",
+          "HN09",
+          "HN10",
+          "HN11",
+          "HN12",
+          "HN13",
+          "HN14",
+          "HN15",
+          "HN16",
+          "HN17",
+          "HN18",
+          "HN19",
+          "HN20",
+          "HN23",
+          "HN25"
+        ],
+        "hit_first": 19
+      },
+      "E1": {
+        "question": {
+          "tp": 21,
+          "fn": 4,
+          "fp": 9,
+          "tn": 16,
+          "precision": 70.0,
+          "recall": 84.0,
+          "fnr": 16.0,
+          "fpr": 36.0
+        },
+        "passages": {
+          "tp": 19,
+          "fn": 6,
+          "fp": 11,
+          "tn": 376,
+          "precision": 63.333333,
+          "recall": 76.0,
+          "fnr": 24.0,
+          "fpr": 2.842377
+        },
+        "positive": 25,
+        "negative": 25,
+        "in_pool": 25,
+        "correct": 19,
+        "returns": 30,
+        "strict_recall": 76.0,
+        "strict_precision": 63.333333,
+        "misses": [
+          "HP07",
+          "HP17",
+          "HP18",
+          "HP19",
+          "HP21",
+          "HP23"
+        ],
+        "wrong_only": [
+          "HP07",
+          "HP17"
+        ],
+        "unsupported": [
+          "HN03",
+          "HN06",
+          "HN09",
+          "HN14",
+          "HN18",
+          "HN19",
+          "HN20",
+          "HN23",
+          "HN25"
+        ],
+        "hit_first": 19
+      }
+    },
+    "数值扩展": {
+      "E": {
+        "question": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 8,
+          "tn": 0,
+          "precision": 82.978723,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 100.0
+        },
+        "passages": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 9,
+          "tn": 426,
+          "precision": 81.25,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 2.068966
+        },
+        "positive": 40,
+        "negative": 8,
+        "in_pool": 40,
+        "correct": 39,
+        "returns": 48,
+        "strict_recall": 97.5,
+        "strict_precision": 82.978723,
+        "misses": [
+          "NP34"
+        ],
+        "wrong_only": [],
+        "unsupported": [
+          "NN01",
+          "NN02",
+          "NN03",
+          "NN04",
+          "NN05",
+          "NN06",
+          "NN07",
+          "NN08"
+        ],
+        "hit_first": 39
+      },
+      "E1": {
+        "question": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 5,
+          "tn": 3,
+          "precision": 88.636364,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 62.5
+        },
+        "passages": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 5,
+          "tn": 430,
+          "precision": 88.636364,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 1.149425
+        },
+        "positive": 40,
+        "negative": 8,
+        "in_pool": 40,
+        "correct": 39,
+        "returns": 44,
+        "strict_recall": 97.5,
+        "strict_precision": 88.636364,
+        "misses": [
+          "NP34"
+        ],
+        "wrong_only": [],
+        "unsupported": [
+          "NN02",
+          "NN05",
+          "NN06",
+          "NN07",
+          "NN08"
+        ],
+        "hit_first": 39
+      }
+    },
+    "新增数值正题": {
+      "E": {
+        "question": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 0,
+          "tn": 0,
+          "precision": 100.0,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": null
+        },
+        "passages": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 1,
+          "tn": 353,
+          "precision": 97.5,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 0.282486
+        },
+        "positive": 40,
+        "negative": 0,
+        "in_pool": 40,
+        "correct": 39,
+        "returns": 40,
+        "strict_recall": 97.5,
+        "strict_precision": 100.0,
+        "misses": [
+          "NP34"
+        ],
+        "wrong_only": [],
+        "unsupported": [],
+        "hit_first": 39
+      },
+      "E1": {
+        "question": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 0,
+          "tn": 0,
+          "precision": 100.0,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": null
+        },
+        "passages": {
+          "tp": 39,
+          "fn": 1,
+          "fp": 0,
+          "tn": 354,
+          "precision": 100.0,
+          "recall": 97.5,
+          "fnr": 2.5,
+          "fpr": 0.0
+        },
+        "positive": 40,
+        "negative": 0,
+        "in_pool": 40,
+        "correct": 39,
+        "returns": 39,
+        "strict_recall": 97.5,
+        "strict_precision": 100.0,
+        "misses": [
+          "NP34"
+        ],
+        "wrong_only": [],
+        "unsupported": [],
+        "hit_first": 39
+      }
+    },
+    "新增干扰负题": {
+      "E": {
+        "question": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 8,
+          "tn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "fnr": null,
+          "fpr": 100.0
+        },
+        "passages": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 8,
+          "tn": 73,
+          "precision": 0.0,
+          "recall": null,
+          "fnr": null,
+          "fpr": 9.876543
+        },
+        "positive": 0,
+        "negative": 8,
+        "in_pool": 0,
+        "correct": 0,
+        "returns": 8,
+        "strict_recall": null,
+        "strict_precision": 0.0,
+        "misses": [],
+        "wrong_only": [],
+        "unsupported": [
+          "NN01",
+          "NN02",
+          "NN03",
+          "NN04",
+          "NN05",
+          "NN06",
+          "NN07",
+          "NN08"
+        ],
+        "hit_first": 0
+      },
+      "E1": {
+        "question": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 5,
+          "tn": 3,
+          "precision": 0.0,
+          "recall": null,
+          "fnr": null,
+          "fpr": 62.5
+        },
+        "passages": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 5,
+          "tn": 76,
+          "precision": 0.0,
+          "recall": null,
+          "fnr": null,
+          "fpr": 6.17284
+        },
+        "positive": 0,
+        "negative": 8,
+        "in_pool": 0,
+        "correct": 0,
+        "returns": 5,
+        "strict_recall": null,
+        "strict_precision": 0.0,
+        "misses": [],
+        "wrong_only": [],
+        "unsupported": [
+          "NN02",
+          "NN05",
+          "NN06",
+          "NN07",
+          "NN08"
+        ],
+        "hit_first": 0
+      }
+    }
+  },
+  "paired": {
+    "原库问答": {
+      "fixed": [
+        "HN02",
+        "HN04",
+        "HN05",
+        "HN07",
+        "HN08",
+        "HN10",
+        "HN11",
+        "HN12",
+        "HN13",
+        "HN15",
+        "HN16",
+        "HN17"
+      ],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [],
+      "checked_hits": [],
+      "pruned": [
+        "HN02",
+        "HN04",
+        "HN05",
+        "HN07",
+        "HN08",
+        "HN10",
+        "HN11",
+        "HN12",
+        "HN13",
+        "HN15",
+        "HN16",
+        "HN17"
+      ],
+      "removed_supplemental": []
+    },
+    "原始问答": {
+      "fixed": [],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [],
+      "checked_hits": [],
+      "pruned": [],
+      "removed_supplemental": []
+    },
+    "原库困难题": {
+      "fixed": [
+        "HN02",
+        "HN04",
+        "HN05",
+        "HN07",
+        "HN08",
+        "HN10",
+        "HN11",
+        "HN12",
+        "HN13",
+        "HN15",
+        "HN16",
+        "HN17"
+      ],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [],
+      "checked_hits": [],
+      "pruned": [
+        "HN02",
+        "HN04",
+        "HN05",
+        "HN07",
+        "HN08",
+        "HN10",
+        "HN11",
+        "HN12",
+        "HN13",
+        "HN15",
+        "HN16",
+        "HN17"
+      ],
+      "removed_supplemental": []
+    },
+    "数值扩展": {
+      "fixed": [
+        "NN01",
+        "NN03",
+        "NN04"
+      ],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [
+        "NP01",
+        "NP02",
+        "NP03",
+        "NP04",
+        "NP05",
+        "NP06",
+        "NP07",
+        "NP09",
+        "NP10",
+        "NP11",
+        "NP12",
+        "NP13",
+        "NP14",
+        "NP15",
+        "NP16",
+        "NP17",
+        "NP18",
+        "NP19",
+        "NP20",
+        "NP21",
+        "NP22",
+        "NP23",
+        "NP25",
+        "NP26",
+        "NP27",
+        "NP28",
+        "NP29",
+        "NP30",
+        "NP31",
+        "NP32",
+        "NP33",
+        "NP34",
+        "NP35",
+        "NP36",
+        "NP37",
+        "NP38",
+        "NP39",
+        "NP40"
+      ],
+      "checked_hits": [
+        "NP01",
+        "NP02",
+        "NP03",
+        "NP04",
+        "NP05",
+        "NP06",
+        "NP07",
+        "NP09",
+        "NP10",
+        "NP11",
+        "NP12",
+        "NP13",
+        "NP14",
+        "NP15",
+        "NP16",
+        "NP17",
+        "NP18",
+        "NP19",
+        "NP20",
+        "NP21",
+        "NP22",
+        "NP23",
+        "NP25",
+        "NP26",
+        "NP27",
+        "NP28",
+        "NP29",
+        "NP30",
+        "NP31",
+        "NP32",
+        "NP33",
+        "NP35",
+        "NP36",
+        "NP37",
+        "NP38",
+        "NP39",
+        "NP40"
+      ],
+      "pruned": [
+        "NP19",
+        "NN01",
+        "NN03",
+        "NN04"
+      ],
+      "removed_supplemental": [
+        "NP19"
+      ]
+    },
+    "新增数值正题": {
+      "fixed": [],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [
+        "NP01",
+        "NP02",
+        "NP03",
+        "NP04",
+        "NP05",
+        "NP06",
+        "NP07",
+        "NP09",
+        "NP10",
+        "NP11",
+        "NP12",
+        "NP13",
+        "NP14",
+        "NP15",
+        "NP16",
+        "NP17",
+        "NP18",
+        "NP19",
+        "NP20",
+        "NP21",
+        "NP22",
+        "NP23",
+        "NP25",
+        "NP26",
+        "NP27",
+        "NP28",
+        "NP29",
+        "NP30",
+        "NP31",
+        "NP32",
+        "NP33",
+        "NP34",
+        "NP35",
+        "NP36",
+        "NP37",
+        "NP38",
+        "NP39",
+        "NP40"
+      ],
+      "checked_hits": [
+        "NP01",
+        "NP02",
+        "NP03",
+        "NP04",
+        "NP05",
+        "NP06",
+        "NP07",
+        "NP09",
+        "NP10",
+        "NP11",
+        "NP12",
+        "NP13",
+        "NP14",
+        "NP15",
+        "NP16",
+        "NP17",
+        "NP18",
+        "NP19",
+        "NP20",
+        "NP21",
+        "NP22",
+        "NP23",
+        "NP25",
+        "NP26",
+        "NP27",
+        "NP28",
+        "NP29",
+        "NP30",
+        "NP31",
+        "NP32",
+        "NP33",
+        "NP35",
+        "NP36",
+        "NP37",
+        "NP38",
+        "NP39",
+        "NP40"
+      ],
+      "pruned": [
+        "NP19"
+      ],
+      "removed_supplemental": [
+        "NP19"
+      ]
+    },
+    "新增干扰负题": {
+      "fixed": [
+        "NN01",
+        "NN03",
+        "NN04"
+      ],
+      "lost": [],
+      "newly_empty": [],
+      "triggered": [],
+      "checked_hits": [],
+      "pruned": [
+        "NN01",
+        "NN03",
+        "NN04"
+      ],
+      "removed_supplemental": []
+    }
+  },
+  "speed": {
+    "原库问答": {
+      "E": {
+        "n": 282,
+        "mean": 358.3763,
+        "median": 470.8827,
+        "p95": 584.3792,
+        "gate_us": 0,
+        "rounds": [
+          360.8459,
+          355.3147,
+          358.9684
+        ]
+      },
+      "E1": {
+        "n": 282,
+        "mean": 356.9445,
+        "median": 471.6525,
+        "p95": 573.802,
+        "gate_us": 53.791,
+        "rounds": [
+          359.9619,
+          351.9336,
+          358.9379
+        ]
+      }
+    },
+    "原始问答": {
+      "E": {
+        "n": 132,
+        "mean": 261.4343,
+        "median": 215.6142,
+        "p95": 596.7907,
+        "gate_us": 0,
+        "rounds": [
+          263.2607,
+          264.4677,
+          256.5745
+        ]
+      },
+      "E1": {
+        "n": 132,
+        "mean": 265.5628,
+        "median": 230.4839,
+        "p95": 587.9179,
+        "gate_us": 42.479,
+        "rounds": [
+          273.41,
+          257.9376,
+          265.3406
+        ]
+      }
+    },
+    "原库困难题": {
+      "E": {
+        "n": 150,
+        "mean": 443.6853,
+        "median": 485.7885,
+        "p95": 575.5346,
+        "gate_us": 0,
+        "rounds": [
+          446.7208,
+          435.2601,
+          449.0751
+        ]
+      },
+      "E1": {
+        "n": 150,
+        "mean": 437.3604,
+        "median": 478.6009,
+        "p95": 564.1917,
+        "gate_us": 63.745,
+        "rounds": [
+          436.1276,
+          434.65,
+          441.3035
+        ]
+      }
+    },
+    "数值扩展": {
+      "E": {
+        "n": 144,
+        "mean": 412.382,
+        "median": 482.2575,
+        "p95": 610.8462,
+        "gate_us": 0,
+        "rounds": [
+          410.4536,
+          416.3278,
+          410.3647
+        ]
+      },
+      "E1": {
+        "n": 144,
+        "mean": 415.1779,
+        "median": 469.2002,
+        "p95": 611.2319,
+        "gate_us": 82.843,
+        "rounds": [
+          418.4254,
+          409.1235,
+          417.9848
+        ]
+      }
+    },
+    "新增数值正题": {
+      "E": {
+        "n": 120,
+        "mean": 390.4725,
+        "median": 450.2432,
+        "p95": 612.8576,
+        "gate_us": 0,
+        "rounds": [
+          388.585,
+          393.5908,
+          389.2416
+        ]
+      },
+      "E1": {
+        "n": 120,
+        "mean": 393.3657,
+        "median": 455.423,
+        "p95": 611.2319,
+        "gate_us": 80.352,
+        "rounds": [
+          396.1632,
+          388.4192,
+          395.5148
+        ]
+      }
+    },
+    "新增干扰负题": {
+      "E": {
+        "n": 24,
+        "mean": 521.9298,
+        "median": 536.6217,
+        "p95": 591.3065,
+        "gate_us": 0,
+        "rounds": [
+          519.7967,
+          530.0129,
+          515.9799
+        ]
+      },
+      "E1": {
+        "n": 24,
+        "mean": 524.2387,
+        "median": 537.9786,
+        "p95": 592.1662,
+        "gate_us": 95.297,
+        "rounds": [
+          529.7362,
+          512.6453,
+          530.3346
+        ]
+      }
+    },
+    "原100条": {
+      "E": {
+        "n": 300,
+        "mean": 338.1329,
+        "median": 465.1552,
+        "p95": 583.6754,
+        "gate_us": 0,
+        "rounds": [
+          340.7203,
+          335.0716,
+          338.6069
+        ]
+      },
+      "E1": {
+        "n": 300,
+        "mean": 336.7386,
+        "median": 466.704,
+        "p95": 573.3579,
+        "gate_us": 50.563,
+        "rounds": [
+          339.3047,
+          332.588,
+          338.3231
+        ]
+      }
+    },
+    "无原问业务": {
+      "E": {
+        "n": 18,
+        "mean": 20.9865,
+        "median": 14.7844,
+        "p95": 61.3939,
+        "gate_us": 0,
+        "rounds": [
+          25.4206,
+          17.9295,
+          19.6094
+        ]
+      },
+      "E1": {
+        "n": 18,
+        "mean": 20.1794,
+        "median": 15.1615,
+        "p95": 59.8369,
+        "gate_us": 0,
+        "rounds": [
+          15.6739,
+          29.5065,
+          15.3579
+        ]
+      }
+    }
+  },
+  "business": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6"
+  ]
+}

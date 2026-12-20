@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "SZ1",
+    "scores": [
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9616100135357175,
+        "policy-registration-activation-001::chunk-1": 0.32245180401481954,
+        "policy-national-regulation-check-001::chunk-1": 0.5969980124929931,
+        "policy-geozone-check-001::chunk-1": 0.15846347773125202,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0771612838374556,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5560151581681302,
+        "advice-warning-orange-cancel-002::chunk-1": 0.2088946801397789,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2972880134683333,
+        "advice-rainfall-delay-001::chunk-1": 0.05175596331226026
+      },
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9616100135357175,
+        "policy-registration-activation-001::chunk-1": 0.32245180401481954,
+        "policy-national-regulation-check-001::chunk-1": 0.5969980124929931,
+        "policy-geozone-check-001::chunk-1": 0.15846347773125202,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0771612838374556,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5560151581681302,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2972880134683333,
+        "advice-warning-orange-cancel-002::chunk-1": 0.2088946801397789,
+        "advice-rainfall-delay-001::chunk-1": 0.05175596331226026
+      }
+    ]
+  },
+  {
+    "id": "SZ2",
+    "scores": [
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9915930070128304,
+        "policy-national-regulation-check-001::chunk-1": 0.2992046896474698,
+        "policy-geozone-check-001::chunk-1": 0.03803808475824559,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.11688127637525754,
+        "policy-registration-activation-001::chunk-1": 0.08196948844969129,
+        "advice-warning-yellow-caution-001::chunk-1": 0.15695959666547143,
+        "advice-warning-orange-cancel-002::chunk-1": 0.12537828640639068
+      },
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9915930070128304,
+        "policy-national-regulation-check-001::chunk-1": 0.2992046896474698,
+        "policy-geozone-check-001::chunk-1": 0.03803808475824559,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.11688127637525754,
+        "policy-registration-activation-001::chunk-1": 0.08196948844969129,
+        "advice-warning-yellow-caution-001::chunk-1": 0.15695959666547143,
+        "advice-warning-orange-cancel-002::chunk-1": 0.12537828640639068
+      }
+    ]
+  },
+  {
+    "id": "REG",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.12309464416212718,
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.04998023258788141,
+        "policy-national-regulation-check-001::chunk-1": 0.22701844818495837,
+        "policy-geozone-check-001::chunk-1": 3.7956988077383544e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.00899062745331538,
+        "advice-warning-orange-cancel-002::chunk-1": 0.001600607675255595,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.002641666669763732,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00040952706940580583,
+        "advice-rainfall-delay-001::chunk-1": 0.013317106641527483
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.12309464416212718,
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.04998023258788141,
+        "policy-national-regulation-check-001::chunk-1": 0.22701844818495837,
+        "policy-geozone-check-001::chunk-1": 3.7956988077383544e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.00899062745331538,
+        "advice-warning-orange-cancel-002::chunk-1": 0.001600607675255595,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.002641666669763732,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00040952706940580583,
+        "advice-rainfall-delay-001::chunk-1": 0.013317106641527483
+      }
+    ]
+  },
+  {
+    "id": "GZ",
+    "scores": [
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.9875374891316695,
+        "policy-registration-activation-001::chunk-1": 0.375796168530742,
+        "policy-national-regulation-check-001::chunk-1": 0.6112200643513882,
+        "policy-geozone-check-001::chunk-1": 0.05292213494581263,
+        "advice-warning-yellow-caution-001::chunk-1": 0.057995226775220565,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5289926634030071,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2639367825630795,
+        "advice-warning-orange-cancel-002::chunk-1": 0.20391470864468522,
+        "advice-rainfall-delay-001::chunk-1": 0.12434675803625182
+      },
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.9875374891316695,
+        "policy-registration-activation-001::chunk-1": 0.375796168530742,
+        "policy-national-regulation-check-001::chunk-1": 0.6112200643513882,
+        "policy-geozone-check-001::chunk-1": 0.05292213494581263,
+        "advice-warning-yellow-caution-001::chunk-1": 0.057995226775220565,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2639367825630795,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5289926634030071,
+        "advice-warning-orange-cancel-002::chunk-1": 0.20391470864468522,
+        "advice-rainfall-delay-001::chunk-1": 0.12434675803625182
+      }
+    ]
+  },
+  {
+    "id": "WIND",
+    "scores": [
+      {
+        "advice-survey-precision-002::chunk-1": 0.06334111773528904,
+        "advice-survey-precision-002::chunk-2": 0.11887036765108568,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.2899172106621069,
+        "advice-high-wind-change-task-002::chunk-1": 0.4883740995060134,
+        "policy-geozone-check-001::chunk-1": 0.0003750034407050023,
+        "advice-high-wind-change-task-002::chunk-2": 0.2845143136054065,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.1082655113389292,
+        "advice-humidity-equipment-002::chunk-1": 0.0021792349555197453,
+        "advice-humidity-equipment-002::chunk-2": 0.0010161854678079625,
+        "advice-warning-yellow-caution-001::chunk-1": 0.007950782861434346
+      },
+      {
+        "advice-high-wind-change-task-002::chunk-1": 0.4883740995060134,
+        "advice-high-wind-change-task-002::chunk-2": 0.2845143136054065,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.2899172106621069,
+        "advice-survey-precision-002::chunk-1": 0.06334111773528904,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.2020261305864657,
+        "advice-survey-precision-002::chunk-2": 0.11887036765108568,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.1082655113389292,
+        "policy-geozone-check-001::chunk-1": 0.0003750034407050023,
+        "advice-warning-yellow-caution-001::chunk-1": 0.007950782861434346,
+        "advice-humidity-equipment-002::chunk-1": 0.0021792349555197453
+      }
+    ]
+  },
+  {
+    "id": "RAIN",
+    "scores": [
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.9271145336946853,
+        "advice-thunderstorm-delay-001::chunk-1": 0.18964644278130172,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022296292100314367,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0009810512993684059,
+        "advice-warning-orange-cancel-002::chunk-1": 0.008336996427144121,
+        "policy-geozone-check-001::chunk-1": 3.788242272171788e-05,
+        "policy-national-regulation-check-001::chunk-1": 0.00011821642380914232
+      },
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.9271145336946853,
+        "advice-thunderstorm-delay-001::chunk-1": 0.18964644278130172,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022296292100314367,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0009810512993684059,
+        "advice-warning-orange-cancel-002::chunk-1": 0.008336996427144121,
+        "policy-geozone-check-001::chunk-1": 3.788242272171788e-05,
+        "policy-national-regulation-check-001::chunk-1": 0.00011821642380914232
+      }
+    ]
+  },
+  {
+    "id": "NA1",
+    "scores": [
+      {},
+      {}
+    ]
+  },
+  {
+    "id": "NA2",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.0005236112103244435,
+        "policy-national-regulation-check-001::chunk-1": 0.004925473157567851,
+        "advice-thunderstorm-delay-001::chunk-1": 0.0008632556875829285,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.008503809656847805,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0003585352348701732,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0003207823340773974,
+        "policy-geozone-check-001::chunk-1": 0.00036954998928677267,
+        "advice-rainfall-delay-001::chunk-1": 0.0004860545163053981
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.0005236112103244435,
+        "policy-national-regulation-check-001::chunk-1": 0.004925473157567851,
+        "advice-thunderstorm-delay-001::chunk-1": 0.0008632556875829285,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.008503809656847805,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0003585352348701732,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0003207823340773974,
+        "policy-geozone-check-001::chunk-1": 0.00036954998928677267,
+        "advice-rainfall-delay-001::chunk-1": 0.0004860545163053981
+      }
+    ]
+  },
+  {
+    "id": "D01",
+    "scores": [
+      {
+        "advice-thunderstorm-delay-001::chunk-1": 0.9996599587532605,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.002908745132517115,
+        "advice-warning-yellow-caution-001::chunk-1": 0.06397120174893998,
+        "advice-rainfall-delay-001::chunk-1": 0.11041512478552788,
+        "advice-warning-orange-cancel-002::chunk-1": 0.19513628030727304,
+        "policy-national-regulation-check-001::chunk-1": 0.0009215697181611429,
+        "policy-geozone-check-001::chunk-1": 0.00027846443760179835
+      },
+      {
+        "advice-thunderstorm-delay-001::chunk-1": 0.9996599587532605,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.002908745132517115,
+        "advice-warning-yellow-caution-001::chunk-1": 0.06397120174893998,
+        "advice-rainfall-delay-001::chunk-1": 0.11041512478552788,
+        "advice-warning-orange-cancel-002::chunk-1": 0.19513628030727304,
+        "policy-national-regulation-check-001::chunk-1": 0.0009215697181611429,
+        "policy-geozone-check-001::chunk-1": 0.00027846443760179835
+      }
+    ]
+  },
+  {
+    "id": "P01",
+    "scores": [
+      {
+        "advice-thunderstorm-delay-001::chunk-1": 0.02424210655665918,
+        "advice-warning-orange-cancel-002::chunk-1": 0.005723472240076072,
+        "advice-rainfall-delay-001::chunk-1": 0.04334183956997767,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0008459254366851436,
+        "policy-national-regulation-check-001::chunk-1": 4.579062181983555e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.005737254520591316,
+        "policy-registration-activation-001::chunk-1": 4.3016509676835685e-05,
+        "policy-geozone-check-001::chunk-1": 3.9339021434304964e-05
+      },
+      {
+        "advice-thunderstorm-delay-001::chunk-1": 0.02424210655665918,
+        "advice-warning-orange-cancel-002::chunk-1": 0.005723472240076072,
+        "advice-rainfall-delay-001::chunk-1": 0.04334183956997767,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0008459254366851436,
+        "policy-national-regulation-check-001::chunk-1": 4.579062181983555e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.005737254520591316,
+        "policy-registration-activation-001::chunk-1": 4.3016509676835685e-05,
+        "policy-geozone-check-001::chunk-1": 3.9339021434304964e-05
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "scores": [
+      {
+        "advice-thunderstorm-cancel-002::chunk-1": 0.9996887503804427,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.9959166218230344,
+        "advice-warning-orange-cancel-002::chunk-1": 0.9884940855583727,
+        "advice-survey-precision-002::chunk-1": 0.7324170220223399,
+        "advice-survey-precision-002::chunk-2": 0.2912212837315023,
+        "advice-thunderstorm-delay-001::chunk-1": 0.992353254010227,
+        "advice-high-wind-change-task-002::chunk-1": 0.049914873767877246,
+        "advice-high-wind-change-task-002::chunk-2": 0.019489474612136105,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.24509745287655207,
+        "advice-warning-yellow-caution-001::chunk-1": 0.49112658244140067
+      },
+      {
+        "advice-thunderstorm-cancel-002::chunk-1": 0.9996887503804427,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.9959166218230344,
+        "advice-warning-orange-cancel-002::chunk-1": 0.9884940855583727,
+        "advice-survey-precision-002::chunk-1": 0.7324170220223399,
+        "advice-survey-precision-002::chunk-2": 0.2912212837315023,
+        "advice-thunderstorm-delay-001::chunk-1": 0.992353254010227,
+        "advice-high-wind-change-task-002::chunk-1": 0.049914873767877246,
+        "advice-high-wind-change-task-002::chunk-2": 0.019489474612136105,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.24509745287655207,
+        "advice-warning-yellow-caution-001::chunk-1": 0.49112658244140067
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "scores": [
+      {
+        "advice-high-wind-change-task-002::chunk-1": 0.14057394498931466,
+        "advice-humidity-equipment-002::chunk-1": 0.018549385615683662,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.03830172569457289,
+        "advice-humidity-equipment-002::chunk-2": 0.01393001831529789,
+        "advice-survey-precision-002::chunk-1": 0.03780567242569311,
+        "advice-high-wind-change-task-002::chunk-2": 0.025450502325288577,
+        "advice-warning-yellow-caution-001::chunk-1": 0.012581506905322747,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03507735318186758,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.018487608838660012,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022041543747396187
+      },
+      {
+        "advice-high-wind-change-task-002::chunk-1": 0.14057394498931466,
+        "advice-humidity-equipment-002::chunk-1": 0.018549385615683662,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.03830172569457289,
+        "advice-humidity-equipment-002::chunk-2": 0.01393001831529789,
+        "advice-survey-precision-002::chunk-1": 0.03780567242569311,
+        "advice-high-wind-change-task-002::chunk-2": 0.025450502325288577,
+        "advice-warning-yellow-caution-001::chunk-1": 0.012581506905322747,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03507735318186758,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.018487608838660012,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022041543747396187
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "scores": [
+      {
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.9996843543161417,
+        "advice-warning-orange-cancel-002::chunk-1": 0.359167610916239,
+        "advice-thunderstorm-delay-001::chunk-1": 0.09318880213165055,
+        "advice-warning-yellow-caution-001::chunk-1": 0.23102398339845032,
+        "policy-national-regulation-check-001::chunk-1": 0.0031532298327275497,
+        "policy-geozone-check-001::chunk-1": 0.00023763686732013062,
+        "advice-rainfall-delay-001::chunk-1": 0.010893307008548379,
+        "policy-registration-activation-001::chunk-1": 0.01072614236170456
+      },
+      {
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.9996843543161417,
+        "advice-warning-orange-cancel-002::chunk-1": 0.359167610916239,
+        "advice-thunderstorm-delay-001::chunk-1": 0.09318880213165055,
+        "advice-warning-yellow-caution-001::chunk-1": 0.23102398339845032,
+        "policy-national-regulation-check-001::chunk-1": 0.0031532298327275497,
+        "policy-geozone-check-001::chunk-1": 0.00023763686732013062,
+        "advice-rainfall-delay-001::chunk-1": 0.010893307008548379,
+        "policy-registration-activation-001::chunk-1": 0.01072614236170456
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "scores": [
+      {
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.6941734398315168,
+        "advice-thunderstorm-delay-001::chunk-1": 0.01211285826708012,
+        "policy-national-regulation-check-001::chunk-1": 0.0008330933458578126,
+        "policy-registration-activation-001::chunk-1": 0.001861829188309145,
+        "advice-warning-orange-cancel-002::chunk-1": 0.007966007131643162,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0011325657466433217,
+        "advice-rainfall-delay-001::chunk-1": 0.0006996514746216691,
+        "policy-geozone-check-001::chunk-1": 0.0005518323816226282
+      },
+      {
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.6941734398315168,
+        "advice-thunderstorm-delay-001::chunk-1": 0.01211285826708012,
+        "policy-national-regulation-check-001::chunk-1": 0.0008330933458578126,
+        "policy-registration-activation-001::chunk-1": 0.001861829188309145,
+        "advice-warning-orange-cancel-002::chunk-1": 0.007966007131643162,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0011325657466433217,
+        "advice-rainfall-delay-001::chunk-1": 0.0006996514746216691,
+        "policy-geozone-check-001::chunk-1": 0.0005518323816226282
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "scores": [
+      {
+        "advice-high-wind-change-task-002::chunk-2": 0.9859197016180701,
+        "advice-high-wind-change-task-002::chunk-1": 0.9923103150285919,
+        "advice-survey-precision-002::chunk-1": 0.05183984130723971,
+        "advice-survey-precision-002::chunk-2": 0.1893501084721533,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.056438298649972074,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.02727635650062951,
+        "advice-thunderstorm-delay-001::chunk-1": 0.12510260282522756,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.011370839231496383,
+        "advice-warning-orange-cancel-002::chunk-1": 0.006363055123498282,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0026516644191501887
+      },
+      {
+        "advice-high-wind-change-task-002::chunk-2": 0.9859197016180701,
+        "advice-high-wind-change-task-002::chunk-1": 0.9923103150285919,
+        "advice-survey-precision-002::chunk-1": 0.05183984130723971,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.056438298649972074,
+        "advice-survey-precision-002::chunk-2": 0.1893501084721533,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.02727635650062951,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.011370839231496383,
+        "advice-thunderstorm-delay-001::chunk-1": 0.12510260282522756,
+        "advice-warning-orange-cancel-002::chunk-1": 0.006363055123498282,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0026516644191501887
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "scores": [
+      {
+        "advice-high-wind-change-task-002::chunk-1": 0.8291301249509022,
+        "policy-national-regulation-check-001::chunk-1": 0.0030518148110798837,
+        "advice-survey-precision-002::chunk-1": 0.022862942707753724,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.03292115322660269,
+        "advice-high-wind-change-task-002::chunk-2": 0.39451362743947693,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.04030975761934464,
+        "advice-thunderstorm-delay-001::chunk-1": 0.019742540079340048,
+        "advice-survey-precision-002::chunk-2": 0.016812559119626626,
+        "policy-registration-activation-001::chunk-1": 0.0009951745141453874,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0031718716132271706
+      },
+      {
+        "advice-high-wind-change-task-002::chunk-1": 0.8291301249509022,
+        "policy-national-regulation-check-001::chunk-1": 0.0030518148110798837,
+        "advice-survey-precision-002::chunk-1": 0.022862942707753724,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.03292115322660269,
+        "advice-high-wind-change-task-002::chunk-2": 0.39451362743947693,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.04030975761934464,
+        "advice-thunderstorm-delay-001::chunk-1": 0.019742540079340048,
+        "advice-survey-precision-002::chunk-2": 0.016812559119626626,
+        "policy-registration-activation-001::chunk-1": 0.0009951745141453874,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0031718716132271706
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "scores": [
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.9985176799010441,
+        "advice-thunderstorm-delay-001::chunk-1": 0.08340972544540932,
+        "advice-high-wind-reduce-risk-001::chunk-1": 5.043992149037861e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.001027193127566756,
+        "policy-national-regulation-check-001::chunk-1": 4.423793347472986e-05,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0007380560293557217,
+        "policy-geozone-check-001::chunk-1": 3.794808460299571e-05
+      },
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.9985176799010441,
+        "advice-thunderstorm-delay-001::chunk-1": 0.08340972544540932,
+        "advice-high-wind-reduce-risk-001::chunk-1": 5.043992149037861e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.001027193127566756,
+        "policy-national-regulation-check-001::chunk-1": 4.423793347472986e-05,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0007380560293557217,
+        "policy-geozone-check-001::chunk-1": 3.794808460299571e-05
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "scores": [
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.13481199500510352,
+        "advice-warning-yellow-caution-001::chunk-1": 0.011480420250127564,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1286551519861036,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.012177521920881887,
+        "advice-warning-orange-cancel-002::chunk-1": 0.005750857130071643,
+        "policy-national-regulation-check-001::chunk-1": 0.000326459742728988,
+        "policy-geozone-check-001::chunk-1": 3.800512469315278e-05,
+        "policy-registration-activation-001::chunk-1": 4.746741848311031e-05
+      },
+      {
+        "advice-rainfall-delay-001::chunk-1": 0.13481199500510352,
+        "advice-warning-yellow-caution-001::chunk-1": 0.011480420250127564,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1286551519861036,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.012177521920881887,
+        "advice-warning-orange-cancel-002::chunk-1": 0.005750857130071643,
+        "policy-national-regulation-check-001::chunk-1": 0.000326459742728988,
+        "policy-geozone-check-001::chunk-1": 3.800512469315278e-05,
+        "policy-registration-activation-001::chunk-1": 4.746741848311031e-05
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "scores": [
+      {
+        "advice-humidity-equipment-002::chunk-1": 0.9985129627687981,
+        "advice-humidity-equipment-002::chunk-2": 0.8426329845741835,
+        "advice-rainfall-delay-001::chunk-1": 0.02198620002979219,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.004196072708765114,
+        "advice-hover-sensitive-001::chunk-1": 0.0005553282692629207,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.003138715531737011,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.00373807049831279,
+        "advice-high-wind-change-task-002::chunk-1": 0.0007792814318504176,
+        "policy-geozone-check-001::chunk-1": 5.89124643706627e-05,
+        "advice-high-wind-change-task-002::chunk-2": 0.0009541351775528134
+      },
+      {
+        "advice-humidity-equipment-002::chunk-1": 0.9985129627687981,
+        "advice-humidity-equipment-002::chunk-2": 0.8426329845741835,
+        "advice-rainfall-delay-001::chunk-1": 0.02198620002979219,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.004196072708765114,
+        "advice-hover-sensitive-001::chunk-1": 0.0005553282692629207,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.003138715531737011,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.00373807049831279,
+        "advice-high-wind-change-task-002::chunk-1": 0.0007792814318504176,
+        "policy-geozone-check-001::chunk-1": 5.89124643706627e-05,
+        "advice-high-wind-change-task-002::chunk-2": 0.0009541351775528134
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "scores": [
+      {
+        "advice-humidity-equipment-002::chunk-1": 0.5905877474931276,
+        "policy-national-regulation-check-001::chunk-1": 0.0018504576443733713,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.05532552859376548,
+        "advice-thunderstorm-delay-001::chunk-1": 0.028402143346967185,
+        "advice-high-wind-change-task-002::chunk-1": 0.002218578913188037,
+        "advice-humidity-equipment-002::chunk-2": 0.023341837804268115,
+        "advice-hover-sensitive-001::chunk-1": 0.020493177281637277,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.09200349792648636,
+        "advice-high-wind-change-task-002::chunk-2": 0.004502453768303836,
+        "policy-registration-activation-001::chunk-1": 0.013299299239985522
+      },
+      {
+        "advice-humidity-equipment-002::chunk-1": 0.5905877474931276,
+        "policy-national-regulation-check-001::chunk-1": 0.0018504576443733713,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.05532552859376548,
+        "advice-thunderstorm-delay-001::chunk-1": 0.028402143346967185,
+        "advice-high-wind-change-task-002::chunk-1": 0.002218578913188037,
+        "advice-humidity-equipment-002::chunk-2": 0.023341837804268115,
+        "advice-hover-sensitive-001::chunk-1": 0.020493177281637277,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.09200349792648636,
+        "advice-high-wind-change-task-002::chunk-2": 0.004502453768303836,
+        "policy-registration-activation-001::chunk-1": 0.013299299239985522
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "scores": [
+      {
+        "advice-warning-yellow-caution-001::chunk-1": 0.9985842553986589,
+        "advice-warning-orange-cancel-002::chunk-1": 0.8451584279621512,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.15517038565289829,
+        "advice-thunderstorm-delay-001::chunk-1": 0.6847520544507961,
+        "policy-geozone-check-001::chunk-1": 0.0004905159383846198,
+        "advice-rainfall-delay-001::chunk-1": 0.019937992205613646,
+        "policy-national-regulation-check-001::chunk-1": 0.08474465072717792
+      },
+      {
+        "advice-warning-yellow-caution-001::chunk-1": 0.9985842553986589,
+        "advice-warning-orange-cancel-002::chunk-1": 0.8451584279621512,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.15517038565289829,
+        "advice-thunderstorm-delay-001::chunk-1": 0.6847520544507961,
+        "policy-geozone-check-001::chunk-1": 0.0004905159383846198,
+        "advice-rainfall-delay-001::chunk-1": 0.019937992205613646,
+        "policy-national-regulation-check-001::chunk-1": 0.08474465072717792
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "scores": [
+      {
+        "advice-warning-yellow-caution-001::chunk-1": 0.9345196914465762,
+        "policy-national-regulation-check-001::chunk-1": 0.00936170372526016,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2087658894226306,
+        "advice-rainfall-delay-001::chunk-1": 0.03611199884603226,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.16653042766469126,
+        "advice-warning-orange-cancel-002::chunk-1": 0.05822951164764463,
+        "policy-geozone-check-001::chunk-1": 0.004789970266991012,
+        "policy-registration-activation-001::chunk-1": 0.009294417142045805
+      },
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.00936170372526016,
+        "advice-warning-yellow-caution-001::chunk-1": 0.9345196914465762,
+        "policy-registration-activation-001::chunk-1": 0.009294417142045805,
+        "policy-geozone-check-001::chunk-1": 0.004789970266991012,
+        "advice-thunderstorm-delay-001::chunk-1": 0.2087658894226306,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.16653042766469126,
+        "advice-warning-orange-cancel-002::chunk-1": 0.05822951164764463,
+        "advice-rainfall-delay-001::chunk-1": 0.03611199884603226
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "scores": [
+      {
+        "advice-warning-orange-cancel-002::chunk-1": 0.9998476151622065,
+        "advice-warning-yellow-caution-001::chunk-1": 0.9221493884690287,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.010526244963532843,
+        "advice-thunderstorm-delay-001::chunk-1": 0.41054074310558747,
+        "policy-geozone-check-001::chunk-1": 0.0007801187929980241,
+        "policy-national-regulation-check-001::chunk-1": 0.035123032323673566,
+        "advice-rainfall-delay-001::chunk-1": 0.0018578697084210146
+      },
+      {
+        "advice-warning-orange-cancel-002::chunk-1": 0.9998476151622065,
+        "advice-warning-yellow-caution-001::chunk-1": 0.9221493884690287,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.010526244963532843,
+        "advice-thunderstorm-delay-001::chunk-1": 0.41054074310558747,
+        "policy-geozone-check-001::chunk-1": 0.0007801187929980241,
+        "policy-national-regulation-check-001::chunk-1": 0.035123032323673566,
+        "advice-rainfall-delay-001::chunk-1": 0.0018578697084210146
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "scores": [
+      {
+        "advice-warning-orange-cancel-002::chunk-1": 0.7381187642313052,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0878710300634107,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03969226783775081,
+        "advice-rainfall-delay-001::chunk-1": 0.001372471946664832,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.00870424310699079,
+        "policy-geozone-check-001::chunk-1": 3.963477146956627e-05,
+        "policy-registration-activation-001::chunk-1": 3.8426046671732655e-05,
+        "policy-national-regulation-check-001::chunk-1": 3.791621571156782e-05
+      },
+      {
+        "advice-warning-orange-cancel-002::chunk-1": 0.7381187642313052,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0878710300634107,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03969226783775081,
+        "advice-rainfall-delay-001::chunk-1": 0.001372471946664832,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.00870424310699079,
+        "policy-geozone-check-001::chunk-1": 3.963477146956627e-05,
+        "policy-registration-activation-001::chunk-1": 3.8426046671732655e-05,
+        "policy-national-regulation-check-001::chunk-1": 3.791621571156782e-05
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "scores": [
+      {
+        "advice-hover-sensitive-001::chunk-1": 0.9992998976418415,
+        "advice-hover-sensitive-001::chunk-2": 0.9934840386307842,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.9675109796779252,
+        "advice-high-wind-change-task-002::chunk-1": 0.3869189848041465,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.08740379064750935,
+        "advice-high-wind-change-task-002::chunk-2": 0.010701539388329077,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.18385254514679583,
+        "advice-warning-yellow-caution-001::chunk-1": 0.053274119164561824,
+        "advice-thunderstorm-delay-001::chunk-1": 0.07695727905450021,
+        "advice-rainfall-delay-001::chunk-1": 0.13869658132778503
+      },
+      {
+        "advice-hover-sensitive-001::chunk-1": 0.9992998976418415,
+        "advice-hover-sensitive-001::chunk-2": 0.9934840386307842,
+        "advice-high-wind-change-task-002::chunk-1": 0.3869189848041465,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.9675109796779252,
+        "advice-high-wind-change-task-002::chunk-2": 0.010701539388329077,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.08740379064750935,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.18385254514679583,
+        "advice-warning-yellow-caution-001::chunk-1": 0.053274119164561824,
+        "advice-thunderstorm-delay-001::chunk-1": 0.07695727905450021,
+        "advice-rainfall-delay-001::chunk-1": 0.13869658132778503
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "scores": [
+      {
+        "advice-hover-sensitive-001::chunk-1": 0.8743785497145669,
+        "policy-national-regulation-check-001::chunk-1": 0.004200033562710986,
+        "advice-hover-sensitive-001::chunk-2": 0.2819241784907968,
+        "advice-high-wind-change-task-002::chunk-1": 0.5761200865790023,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.05928961444956217,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.045552864891299824,
+        "advice-humidity-equipment-002::chunk-1": 0.015592361924087214,
+        "advice-rainfall-delay-001::chunk-1": 0.002196399093062883,
+        "advice-thunderstorm-delay-001::chunk-1": 0.01068360762042283,
+        "policy-geozone-check-001::chunk-1": 0.0010751452922766773
+      },
+      {
+        "advice-hover-sensitive-001::chunk-1": 0.8743785497145669,
+        "policy-national-regulation-check-001::chunk-1": 0.004200033562710986,
+        "advice-hover-sensitive-001::chunk-2": 0.2819241784907968,
+        "advice-high-wind-change-task-002::chunk-1": 0.5761200865790023,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.05928961444956217,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.045552864891299824,
+        "advice-humidity-equipment-002::chunk-1": 0.015592361924087214,
+        "advice-rainfall-delay-001::chunk-1": 0.002196399093062883,
+        "advice-thunderstorm-delay-001::chunk-1": 0.01068360762042283,
+        "policy-geozone-check-001::chunk-1": 0.0010751452922766773
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "scores": [
+      {
+        "advice-survey-precision-002::chunk-2": 0.9988110677659516,
+        "advice-survey-precision-002::chunk-1": 0.9997039570964568,
+        "advice-high-wind-change-task-002::chunk-1": 0.37044377401081047,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.15313696348465144,
+        "advice-high-wind-change-task-002::chunk-2": 0.005954102153208436,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.001289908031705193,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03433831824694449,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.010672993738017543,
+        "advice-rainfall-delay-001::chunk-1": 0.006159623546450116,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0018034565251175561
+      },
+      {
+        "advice-survey-precision-002::chunk-2": 0.9988110677659516,
+        "advice-survey-precision-002::chunk-1": 0.9997039570964568,
+        "advice-high-wind-change-task-002::chunk-1": 0.37044377401081047,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.15313696348465144,
+        "advice-high-wind-change-task-002::chunk-2": 0.005954102153208436,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.001289908031705193,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03433831824694449,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.010672993738017543,
+        "advice-rainfall-delay-001::chunk-1": 0.006159623546450116,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0018034565251175561
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "scores": [
+      {
+        "advice-survey-precision-002::chunk-1": 0.7015197642868198,
+        "advice-thunderstorm-delay-001::chunk-1": 0.17662605336406506,
+        "policy-national-regulation-check-001::chunk-1": 0.00954864680463168,
+        "advice-high-wind-change-task-002::chunk-2": 0.017576463338581722,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.052996548325690285,
+        "advice-humidity-equipment-002::chunk-1": 0.047782485383340276,
+        "advice-high-wind-change-task-002::chunk-1": 0.043500662389381495,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.002674291505574475,
+        "advice-rainfall-delay-001::chunk-1": 0.006193776723071374,
+        "advice-survey-precision-002::chunk-2": 0.020695314341186797
+      },
+      {
+        "advice-survey-precision-002::chunk-1": 0.7015197642868198,
+        "advice-thunderstorm-delay-001::chunk-1": 0.17662605336406506,
+        "policy-national-regulation-check-001::chunk-1": 0.00954864680463168,
+        "advice-high-wind-change-task-002::chunk-2": 0.017576463338581722,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.052996548325690285,
+        "advice-humidity-equipment-002::chunk-1": 0.047782485383340276,
+        "advice-high-wind-change-task-002::chunk-1": 0.043500662389381495,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.002674291505574475,
+        "advice-rainfall-delay-001::chunk-1": 0.006193776723071374,
+        "advice-survey-precision-002::chunk-2": 0.020695314341186797
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "scores": [
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.9997367799998198,
+        "policy-geozone-check-001::chunk-1": 0.7595913585632481,
+        "policy-registration-activation-001::chunk-1": 0.46038363099377627,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.6383815787894755,
+        "advice-thunderstorm-delay-001::chunk-1": 0.5245198237127863
+      },
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.9997367799998198,
+        "policy-registration-activation-001::chunk-1": 0.46038363099377627,
+        "policy-geozone-check-001::chunk-1": 0.7595913585632481,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.6383815787894755,
+        "advice-thunderstorm-delay-001::chunk-1": 0.5245198237127863
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "scores": [
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.5954851261416404,
+        "policy-registration-activation-001::chunk-1": 0.4463971387820489,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.16829509080650285,
+        "policy-geozone-check-001::chunk-1": 0.030510457925449118,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03588575169576187,
+        "advice-warning-yellow-caution-001::chunk-1": 0.012448064955375095,
+        "advice-warning-orange-cancel-002::chunk-1": 0.007004226427804333,
+        "advice-rainfall-delay-001::chunk-1": 0.006513853418792113
+      },
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.5954851261416404,
+        "policy-registration-activation-001::chunk-1": 0.4463971387820489,
+        "policy-geozone-check-001::chunk-1": 0.030510457925449118,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.16829509080650285,
+        "advice-thunderstorm-delay-001::chunk-1": 0.03588575169576187,
+        "advice-warning-yellow-caution-001::chunk-1": 0.012448064955375095,
+        "advice-warning-orange-cancel-002::chunk-1": 0.007004226427804333,
+        "advice-rainfall-delay-001::chunk-1": 0.006513853418792113
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.9994190722562968,
+        "policy-national-regulation-check-001::chunk-1": 0.8145718813584419,
+        "policy-geozone-check-001::chunk-1": 0.10519877608736371,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5464463615444417
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.9994190722562968,
+        "policy-national-regulation-check-001::chunk-1": 0.8145718813584419,
+        "policy-geozone-check-001::chunk-1": 0.10519877608736371,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.5464463615444417
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.8851591169346875,
+        "policy-national-regulation-check-001::chunk-1": 0.03931683008899139,
+        "policy-geozone-check-001::chunk-1": 0.0005032091701856209,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.009947148003824695,
+        "advice-thunderstorm-delay-001::chunk-1": 0.002827835785235349,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0008531562248932675,
+        "advice-rainfall-delay-001::chunk-1": 3.9790802099121284e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0007103378964873517
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.8851591169346875,
+        "policy-national-regulation-check-001::chunk-1": 0.03931683008899139,
+        "policy-geozone-check-001::chunk-1": 0.0005032091701856209,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.009947148003824695,
+        "advice-thunderstorm-delay-001::chunk-1": 0.002827835785235349,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0008531562248932675,
+        "advice-rainfall-delay-001::chunk-1": 3.9790802099121284e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0007103378964873517
+      }
+    ]
+  },
+  {
+    "id": "D13",
+    "scores": [
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9936693564663797,
+        "policy-national-regulation-check-001::chunk-1": 0.11879302613863689,
+        "policy-geozone-check-001::chunk-1": 0.08666939047309077,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022117382899268692,
+        "policy-registration-activation-001::chunk-1": 0.0640859070916628,
+        "advice-warning-orange-cancel-002::chunk-1": 0.011860914115185339,
+        "advice-thunderstorm-delay-001::chunk-1": 0.015874536447497457,
+        "advice-warning-yellow-caution-001::chunk-1": 0.008665296613441675,
+        "advice-rainfall-delay-001::chunk-1": 0.003102705740765798
+      },
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9936693564663797,
+        "policy-national-regulation-check-001::chunk-1": 0.11879302613863689,
+        "policy-geozone-check-001::chunk-1": 0.08666939047309077,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.022117382899268692,
+        "policy-registration-activation-001::chunk-1": 0.0640859070916628,
+        "advice-warning-orange-cancel-002::chunk-1": 0.011860914115185339,
+        "advice-thunderstorm-delay-001::chunk-1": 0.015874536447497457,
+        "advice-warning-yellow-caution-001::chunk-1": 0.008665296613441675,
+        "advice-rainfall-delay-001::chunk-1": 0.003102705740765798
+      }
+    ]
+  },
+  {
+    "id": "P13",
+    "scores": [
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9057192311437348,
+        "policy-national-regulation-check-001::chunk-1": 0.12671315738736322,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.1730647708066548,
+        "policy-registration-activation-001::chunk-1": 0.06826411878762259,
+        "policy-geozone-check-001::chunk-1": 0.1346213002644844,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1529038827016461,
+        "advice-warning-yellow-caution-001::chunk-1": 0.004539584405628269,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00361190958754095,
+        "advice-rainfall-delay-001::chunk-1": 0.00011165297863543268
+      },
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.9057192311437348,
+        "policy-national-regulation-check-001::chunk-1": 0.12671315738736322,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.1730647708066548,
+        "policy-registration-activation-001::chunk-1": 0.06826411878762259,
+        "policy-geozone-check-001::chunk-1": 0.1346213002644844,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1529038827016461,
+        "advice-warning-yellow-caution-001::chunk-1": 0.004539584405628269,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00361190958754095,
+        "advice-rainfall-delay-001::chunk-1": 0.00011165297863543268
+      }
+    ]
+  },
+  {
+    "id": "D14",
+    "scores": [
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.9851261674282824,
+        "policy-national-regulation-check-001::chunk-1": 0.00714587717792265,
+        "policy-geozone-check-001::chunk-1": 0.00014018305446613066,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00048562984436941587,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0006539087133425467,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0020769857810835914,
+        "advice-warning-orange-cancel-002::chunk-1": 0.003334746132486117,
+        "policy-registration-activation-001::chunk-1": 0.00013212951521406058,
+        "advice-rainfall-delay-001::chunk-1": 0.00047198261413845257
+      },
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.9851261674282824,
+        "policy-national-regulation-check-001::chunk-1": 0.00714587717792265,
+        "policy-geozone-check-001::chunk-1": 0.00014018305446613066,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0006539087133425467,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00048562984436941587,
+        "policy-registration-activation-001::chunk-1": 0.00013212951521406058,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0020769857810835914,
+        "advice-warning-orange-cancel-002::chunk-1": 0.003334746132486117,
+        "advice-rainfall-delay-001::chunk-1": 0.00047198261413845257
+      }
+    ]
+  },
+  {
+    "id": "P14",
+    "scores": [
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.00982419538193534,
+        "policy-national-regulation-check-001::chunk-1": 0.0012295897440457817,
+        "policy-registration-activation-001::chunk-1": 0.007982502517075293,
+        "policy-geozone-check-001::chunk-1": 3.918405230473873e-05,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0002613913599366885,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00032391200671549696,
+        "advice-thunderstorm-delay-001::chunk-1": 8.81690507749578e-05,
+        "advice-rainfall-delay-001::chunk-1": 3.807441215900374e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 9.427103607015677e-05
+      },
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.00982419538193534,
+        "policy-national-regulation-check-001::chunk-1": 0.0012295897440457817,
+        "policy-registration-activation-001::chunk-1": 0.007982502517075293,
+        "policy-geozone-check-001::chunk-1": 3.918405230473873e-05,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0002613913599366885,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00032391200671549696,
+        "advice-thunderstorm-delay-001::chunk-1": 8.81690507749578e-05,
+        "advice-rainfall-delay-001::chunk-1": 3.807441215900374e-05,
+        "advice-warning-yellow-caution-001::chunk-1": 9.427103607015677e-05
+      }
+    ]
+  },
+  {
+    "id": "D15",
+    "scores": [
+      {
+        "policy-geozone-check-001::chunk-1": 0.9996904802892547,
+        "policy-national-regulation-check-001::chunk-1": 0.25159313130882194,
+        "advice-warning-orange-cancel-002::chunk-1": 0.23066815604670865,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.40995111182067673,
+        "advice-warning-yellow-caution-001::chunk-1": 0.08227716489945028
+      },
+      {
+        "policy-geozone-check-001::chunk-1": 0.9996904802892547,
+        "policy-national-regulation-check-001::chunk-1": 0.25159313130882194,
+        "advice-warning-orange-cancel-002::chunk-1": 0.23066815604670865,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.40995111182067673,
+        "advice-warning-yellow-caution-001::chunk-1": 0.08227716489945028
+      }
+    ]
+  },
+  {
+    "id": "P15",
+    "scores": [
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.7260863465409552,
+        "policy-geozone-check-001::chunk-1": 0.8932804987863954,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1823440182946839,
+        "policy-registration-activation-001::chunk-1": 0.5940069489574171,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.3270672624569344,
+        "advice-warning-orange-cancel-002::chunk-1": 0.15138396211822894,
+        "advice-rainfall-delay-001::chunk-1": 0.002048744964293357,
+        "advice-warning-yellow-caution-001::chunk-1": 0.11677773448583578
+      },
+      {
+        "policy-national-regulation-check-001::chunk-1": 0.7260863465409552,
+        "policy-geozone-check-001::chunk-1": 0.8932804987863954,
+        "advice-thunderstorm-delay-001::chunk-1": 0.1823440182946839,
+        "policy-registration-activation-001::chunk-1": 0.5940069489574171,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.3270672624569344,
+        "advice-warning-orange-cancel-002::chunk-1": 0.15138396211822894,
+        "advice-rainfall-delay-001::chunk-1": 0.002048744964293357,
+        "advice-warning-yellow-caution-001::chunk-1": 0.11677773448583578
+      }
+    ]
+  },
+  {
+    "id": "NA3",
+    "scores": [
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.014948890141343587,
+        "policy-registration-activation-001::chunk-1": 0.0028432855355090027,
+        "policy-national-regulation-check-001::chunk-1": 0.003788459976688745,
+        "policy-geozone-check-001::chunk-1": 7.8803457071626e-05,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0020702691005230586,
+        "advice-warning-yellow-caution-001::chunk-1": 5.458334170635577e-05,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00012239999344887913
+      },
+      {
+        "policy-shenzhen-airspace-check-001::chunk-1": 0.014948890141343587,
+        "policy-national-regulation-check-001::chunk-1": 0.003788459976688745,
+        "policy-registration-activation-001::chunk-1": 0.0028432855355090027,
+        "policy-geozone-check-001::chunk-1": 7.8803457071626e-05,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0020702691005230586,
+        "advice-warning-yellow-caution-001::chunk-1": 5.458334170635577e-05,
+        "advice-warning-orange-cancel-002::chunk-1": 0.00012239999344887913,
+        "advice-thunderstorm-delay-001::chunk-1": 0.0002686123988294999,
+        "advice-rainfall-delay-001::chunk-1": 3.861475142161206e-05
+      }
+    ]
+  },
+  {
+    "id": "NA4",
+    "scores": [
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.41351427063131235,
+        "policy-national-regulation-check-001::chunk-1": 0.013062305025559605,
+        "policy-geozone-check-001::chunk-1": 0.028508770021361277,
+        "policy-registration-activation-001::chunk-1": 0.00373419418103316,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.052069094732804126,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0030654213382105507,
+        "advice-thunderstorm-delay-001::chunk-1": 0.0031424088017170874
+      },
+      {
+        "policy-guangzhou-controlled-airspace-001::chunk-1": 0.41351427063131235,
+        "policy-national-regulation-check-001::chunk-1": 0.013062305025559605,
+        "policy-geozone-check-001::chunk-1": 0.028508770021361277,
+        "policy-registration-activation-001::chunk-1": 0.00373419418103316,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.052069094732804126,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0030654213382105507,
+        "advice-thunderstorm-delay-001::chunk-1": 0.0031424088017170874
+      }
+    ]
+  },
+  {
+    "id": "NA5",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.001945243811941071,
+        "policy-national-regulation-check-001::chunk-1": 0.0019246817461984196,
+        "advice-thunderstorm-delay-001::chunk-1": 0.008805264071368262,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.01817815722963291,
+        "policy-geozone-check-001::chunk-1": 0.00042179718427050967,
+        "advice-rainfall-delay-001::chunk-1": 0.0012493225959481894,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0012310387680033025,
+        "advice-warning-yellow-caution-001::chunk-1": 0.00041360993011799695
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.001945243811941071,
+        "policy-national-regulation-check-001::chunk-1": 0.0019246817461984196,
+        "advice-thunderstorm-delay-001::chunk-1": 0.008805264071368262,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.01817815722963291,
+        "policy-geozone-check-001::chunk-1": 0.00042179718427050967,
+        "advice-rainfall-delay-001::chunk-1": 0.0012493225959481894,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0012310387680033025,
+        "advice-warning-yellow-caution-001::chunk-1": 0.00041360993011799695
+      }
+    ]
+  },
+  {
+    "id": "NA6",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.0004932355453528426,
+        "policy-national-regulation-check-001::chunk-1": 0.002324489136400935,
+        "advice-survey-precision-002::chunk-1": 0.0007389262283936552,
+        "advice-high-wind-change-task-002::chunk-1": 0.0012888838144967422,
+        "advice-survey-precision-002::chunk-2": 0.0013865259639788852,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.006267897479227386,
+        "advice-high-wind-change-task-002::chunk-2": 0.0006601516923597408,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.0011921682306976647,
+        "advice-humidity-equipment-002::chunk-1": 0.0006362251665131183,
+        "policy-geozone-check-001::chunk-1": 5.923768581410703e-05
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.0004932355453528426,
+        "policy-national-regulation-check-001::chunk-1": 0.002324489136400935,
+        "advice-survey-precision-002::chunk-1": 0.0007389262283936552,
+        "advice-high-wind-change-task-002::chunk-1": 0.0012888838144967422,
+        "advice-survey-precision-002::chunk-2": 0.0013865259639788852,
+        "advice-thunderstorm-cancel-002::chunk-1": 0.006267897479227386,
+        "advice-high-wind-change-task-002::chunk-2": 0.0006601516923597408,
+        "advice-thunderstorm-cancel-002::chunk-2": 0.0011921682306976647,
+        "advice-humidity-equipment-002::chunk-1": 0.0006362251665131183,
+        "policy-geozone-check-001::chunk-1": 5.923768581410703e-05
+      }
+    ]
+  },
+  {
+    "id": "NA7",
+    "scores": [
+      {
+        "policy-geozone-check-001::chunk-1": 0.019902829959737835,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0004660681696096786,
+        "policy-national-regulation-check-001::chunk-1": 0.0007559226737857556,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0001494876272808507,
+        "advice-thunderstorm-delay-001::chunk-1": 8.359482821927265e-05,
+        "policy-registration-activation-001::chunk-1": 0.0007245077373235732,
+        "advice-warning-yellow-caution-001::chunk-1": 5.427316423134538e-05,
+        "advice-rainfall-delay-001::chunk-1": 3.782502570743137e-05
+      },
+      {
+        "policy-geozone-check-001::chunk-1": 0.019902829959737835,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0004660681696096786,
+        "policy-national-regulation-check-001::chunk-1": 0.0007559226737857556,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0001494876272808507,
+        "advice-thunderstorm-delay-001::chunk-1": 8.359482821927265e-05,
+        "policy-registration-activation-001::chunk-1": 0.0007245077373235732,
+        "advice-warning-yellow-caution-001::chunk-1": 5.427316423134538e-05,
+        "advice-rainfall-delay-001::chunk-1": 3.782502570743137e-05
+      }
+    ]
+  },
+  {
+    "id": "NA8",
+    "scores": [
+      {
+        "policy-registration-activation-001::chunk-1": 0.0009627604761687438,
+        "policy-national-regulation-check-001::chunk-1": 0.016326261563501168,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0033602460200609003,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0001015253217956033,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0008303021314404182,
+        "policy-geozone-check-001::chunk-1": 0.0003574494346951694,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00014199561000823992,
+        "advice-rainfall-delay-001::chunk-1": 3.7970854148724444e-05
+      },
+      {
+        "policy-registration-activation-001::chunk-1": 0.0009627604761687438,
+        "policy-national-regulation-check-001::chunk-1": 0.016326261563501168,
+        "advice-high-wind-reduce-risk-001::chunk-1": 0.0033602460200609003,
+        "advice-warning-yellow-caution-001::chunk-1": 0.0001015253217956033,
+        "advice-warning-orange-cancel-002::chunk-1": 0.0008303021314404182,
+        "policy-geozone-check-001::chunk-1": 0.0003574494346951694,
+        "advice-thunderstorm-delay-001::chunk-1": 0.00014199561000823992,
+        "advice-rainfall-delay-001::chunk-1": 3.7970854148724444e-05
+      }
+    ]
+  }
+]

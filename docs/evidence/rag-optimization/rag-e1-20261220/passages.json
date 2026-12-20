@@ -1,0 +1,170 @@
+[
+  {
+    "id": "advice-thunderstorm-delay-001::chunk-1",
+    "content": "标题: 延后执行并避开强对流窗口\n片段: 出现雷暴或强对流风险时，不建议继续按原窗口执行任务。优先延后或切换到更稳定时段，避免在对流活跃时段起飞。\n适用于所有任务类型的高风险天气建议\n知识类型: risk_advice\n任务类型: all\n风险标签: thunderstorm\n适用地区: \n关键词: 雷暴 强对流 改期 延后执行"
+  },
+  {
+    "id": "advice-thunderstorm-cancel-002::chunk-1",
+    "content": "标题: 高敏感任务建议取消当前窗口\n片段: 悬停拍摄和测绘任务对气流稳定性要求更高，遇到雷暴或强对流时不应勉强执行，应直接取消当前窗口。\n知识类型: sop\n任务类型: hover survey\n风险标签: thunderstorm\n适用地区: \n关键词: 悬停拍摄 测绘 取消 强对流"
+  },
+  {
+    "id": "advice-thunderstorm-cancel-002::chunk-2",
+    "content": "标题: 高敏感任务建议取消当前窗口\n片段: 针对高敏感任务的更严格建议\n知识类型: sop\n任务类型: hover survey\n风险标签: thunderstorm\n适用地区: \n关键词: 悬停拍摄 测绘 取消 强对流"
+  },
+  {
+    "id": "advice-high-wind-reduce-risk-001::chunk-1",
+    "content": "标题: 优先缩短任务窗口并降低暴露时长\n片段: 在风速偏高但尚未达到绝对禁飞条件时，应优先缩短任务窗口，减少悬停和长距离暴露时段，并重新确认返航余量。\n慎飞条件下的控制建议\n知识类型: risk_advice\n任务类型: all\n风险标签: high_wind\n适用地区: \n关键词: 高风速 缩短窗口 返航余量"
+  },
+  {
+    "id": "advice-high-wind-change-task-002::chunk-1",
+    "content": "标题: 必要时切换到更低敏感任务类型\n片段: 若必须在当前时段执行，应优先选择对稳定性要求相对较低的任务，避免进行悬停拍摄或高精度测绘。\n知识类型: sop\n任务类型: hover survey\n风险标签: high_wind\n适用地区: \n关键词: 切换任务 悬停拍摄 测绘 高风速"
+  },
+  {
+    "id": "advice-high-wind-change-task-002::chunk-2",
+    "content": "标题: 必要时切换到更低敏感任务类型\n片段: 适合任务切换建议\n知识类型: sop\n任务类型: hover survey\n风险标签: high_wind\n适用地区: \n关键词: 切换任务 悬停拍摄 测绘 高风速"
+  },
+  {
+    "id": "advice-rainfall-delay-001::chunk-1",
+    "content": "标题: 降水条件下优先改期或后移窗口\n片段: 降水会增加姿态稳定、镜头成像和设备防护风险，出现持续降水时应优先改期，避免在降水窗口中继续执行任务。\n适用于雨天条件\n知识类型: risk_advice\n任务类型: all\n风险标签: rainfall\n适用地区: \n关键词: 降水 小雨 改期 后移窗口"
+  },
+  {
+    "id": "advice-humidity-equipment-002::chunk-1",
+    "content": "标题: 高湿环境下加强设备与镜头检查\n片段: 高湿环境下应重点检查镜头结露、电池状态和设备外部防护，必要时在起飞前增加短时待机观察。\n知识类型: sop\n任务类型: survey hover\n风险标签: high_humidity\n适用地区: \n关键词: 高湿 结露 镜头 电池检查"
+  },
+  {
+    "id": "advice-humidity-equipment-002::chunk-2",
+    "content": "标题: 高湿环境下加强设备与镜头检查\n片段: 更偏执行前准备建议\n知识类型: sop\n任务类型: survey hover\n风险标签: high_humidity\n适用地区: \n关键词: 高湿 结露 镜头 电池检查"
+  },
+  {
+    "id": "advice-warning-yellow-caution-001::chunk-1",
+    "content": "标题: 黄色高风险预警下不建议按原计划执行\n片段: 即使当前仍存在局部可执行窗口，黄色高风险预警也意味着环境不稳定，建议优先转向推荐窗口或降低任务强度。\n与当前预警修正规则配套\n知识类型: risk_advice\n任务类型: all\n风险标签: \n适用地区: \n关键词: 黄色预警 降低任务强度 推荐窗口"
+  },
+  {
+    "id": "advice-warning-orange-cancel-002::chunk-1",
+    "content": "标题: 橙色及以上高风险预警建议取消当前任务\n片段: 橙色及以上高风险预警对应明显危险环境，不应继续执行当前任务，应直接取消当前窗口并重新规划任务时间。\n适用于高风险预警场景\n知识类型: risk_advice\n任务类型: all\n风险标签: \n适用地区: \n关键词: 橙色预警 红色预警 取消任务"
+  },
+  {
+    "id": "advice-hover-sensitive-001::chunk-1",
+    "content": "标题: 悬停拍摄任务优先选择更稳定窗口\n片段: 悬停拍摄对风和姿态稳定性更敏感，遇到中等偏高风速或不稳定天气时，应优先等待更平稳窗口，而不是勉强执行。\n知识类型: sop\n任务类型: hover\n风险标签: \n适用地区: \n关键词: 悬停拍摄 稳定窗口 风敏感"
+  },
+  {
+    "id": "advice-hover-sensitive-001::chunk-2",
+    "content": "标题: 悬停拍摄任务优先选择更稳定窗口\n片段: 针对悬停拍摄的保守建议\n知识类型: sop\n任务类型: hover\n风险标签: \n适用地区: \n关键词: 悬停拍摄 稳定窗口 风敏感"
+  },
+  {
+    "id": "advice-survey-precision-002::chunk-1",
+    "content": "标题: 测绘任务应优先保证连续稳定时段\n片段: 测绘任务比一般巡航更依赖连续稳定时段。若当前仅存在碎片化可飞小时，建议优先等待更长的连续低风险窗口。\n知识类型: sop\n任务类型: survey\n风险标签: \n适用地区: \n关键词: 测绘 连续窗口 稳定时段"
+  },
+  {
+    "id": "advice-survey-precision-002::chunk-2",
+    "content": "标题: 测绘任务应优先保证连续稳定时段\n片段: 适用于推荐与调度增强\n知识类型: sop\n任务类型: survey\n风险标签: \n适用地区: \n关键词: 测绘 连续窗口 稳定时段"
+  },
+  {
+    "id": "advice-recommend-window-001::chunk-1",
+    "content": "标题: 优先按系统推荐窗口执行\n片段: 若系统已给出推荐窗口，应优先使用推荐窗口而非原始计划时段，以减少执行阶段的天气不确定性。\n知识类型: sop\n任务类型: all\n风险标签: \n适用地区: \n关键词: 推荐窗口 执行时段 优先使用"
+  },
+  {
+    "id": "advice-recommend-window-001::chunk-2",
+    "content": "标题: 优先按系统推荐窗口执行\n片段: 适用于推荐结果增强\n知识类型: sop\n任务类型: all\n风险标签: \n适用地区: \n关键词: 推荐窗口 执行时段 优先使用"
+  },
+  {
+    "id": "advice-compare-topk-002::chunk-1",
+    "content": "标题: 多地点任务优先按排序前列依次规划\n片段: 在多地点场景下，不建议只依赖单一首选地点，应同时保留 Top-K 备选地点，便于根据实时环境变化快速切换任务次序。\n知识类型: sop\n任务类型: all\n风险标签: \n适用地区: \n关键词: 多地点 Top-K 备选地点 快速切换"
+  },
+  {
+    "id": "advice-compare-topk-002::chunk-2",
+    "content": "标题: 多地点任务优先按排序前列依次规划\n片段: 适用于比选结果增强\n知识类型: sop\n任务类型: all\n风险标签: \n适用地区: \n关键词: 多地点 Top-K 备选地点 快速切换"
+  },
+  {
+    "id": "policy-national-regulation-check-001::chunk-1",
+    "content": "标题: 无人驾驶航空器飞行管理暂行条例适用提示\n片段: 执行无人机低空任务前，应核查飞行活动是否符合实名登记、适飞空域、飞行计划和现场安全管理要求。涉及管制空域、敏感区域或高风险任务时，应优先以主管部门和空域管理平台的最新要求为准。\n用于全国通用的合规提示，不替代具体审批结论。\n知识类型: policy_hint\n任务类型: all\n风险标签: \n适用地区: 全国\n关键词: 无人驾驶航空器 飞行管理 实名登记 飞行计划 空域"
+  },
+  {
+    "id": "policy-registration-activation-001::chunk-1",
+    "content": "标题: 无人机实名登记与激活提示\n片段: 执行飞行任务前，应确认无人机已按要求完成实名登记、设备激活和必要信息更新。若机型、用途或运营主体发生变化，应重新核对登记信息和适用要求。\n用于提醒用户核查登记和激活状态。\n知识类型: policy_hint\n任务类型: all\n风险标签: \n适用地区: 全国\n关键词: 实名登记 设备激活 无人机 运营主体 登记信息"
+  },
+  {
+    "id": "policy-shenzhen-airspace-check-001::chunk-1",
+    "content": "标题: 深圳地区无人机飞行空域核查提示\n片段: 在深圳执行无人机任务前，应核查任务区域是否涉及管制空域、机场净空保护区、人口密集区或临时管控区域。无法确认空域状态时，应降低自动放行倾向，提示用户查询官方平台或联系主管部门确认。\n用于深圳地区政策提示，强调先核查空域再执行任务。\n知识类型: policy_hint\n任务类型: all\n风险标签: \n适用地区: 广东 深圳 深圳\n关键词: 深圳 管制空域 净空区 临时管控 空域核查 低空飞行"
+  },
+  {
+    "id": "policy-guangzhou-controlled-airspace-001::chunk-1",
+    "content": "标题: 广州地区无人机管控区域提示\n片段: 在广州执行无人机任务前，应关注禁飞区、限飞区、重点单位周边、临时安保区域和大型活动区域等限制条件。涉及管控区域时，应提示用户以官方公告和审批要求为准。\n用于广州地区政策提示，避免将通用建议误用于本地管控区域。\n知识类型: policy_hint\n任务类型: all\n风险标签: \n适用地区: 广东 广州 广州\n关键词: 广州 管控区域 禁飞区 限飞区 大型活动"
+  },
+  {
+    "id": "policy-geozone-check-001::chunk-1",
+    "content": "标题: DJI FlySafe 地理围栏核查提示\n片段: 使用 DJI 设备执行任务前，应检查 DJI FlySafe 或相关地理围栏提示。若设备侧提示禁飞、限飞或需解禁，应在任务评估中作为额外限制条件处理。\n用于补充设备侧飞行限制提示。\n知识类型: policy_hint\n任务类型: all\n风险标签: \n适用地区: 全国\n关键词: 地理围栏 DJI FlySafe 禁飞区 限飞区 解禁申请"
+  },
+  {
+    "id": "numeric-cruise-prohibited_precip_mm::chunk-1",
+    "content": "标题: 巡航的小时降水量禁飞阈值\n片段: 在项目内置的巡航逐小时规则中，小时降水量达到或超过 0.3毫米 时触发禁飞判定。\n知识类型: faq\n任务类型: cruise\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-cruise-prohibited_pop_percent::chunk-1",
+    "content": "标题: 巡航的降水概率禁飞阈值\n片段: 在项目内置的巡航逐小时规则中，降水概率达到或超过 70% 时触发禁飞判定。\n知识类型: faq\n任务类型: cruise\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-cruise-caution_humidity_percent::chunk-1",
+    "content": "标题: 巡航的相对湿度慎飞阈值\n片段: 在项目内置的巡航逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 85% 时触发慎飞判定。\n知识类型: faq\n任务类型: cruise\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-cruise-prohibited_wind_speed_kmh::chunk-1",
+    "content": "标题: 巡航的风速禁飞阈值\n片段: 在项目内置的巡航逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。\n知识类型: faq\n任务类型: cruise\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-inspection-prohibited_precip_mm::chunk-1",
+    "content": "标题: 设备巡检的小时降水量禁飞阈值\n片段: 在项目内置的设备巡检逐小时规则中，小时降水量达到或超过 0.25毫米 时触发禁飞判定。\n知识类型: faq\n任务类型: inspection\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-inspection-prohibited_pop_percent::chunk-1",
+    "content": "标题: 设备巡检的降水概率禁飞阈值\n片段: 在项目内置的设备巡检逐小时规则中，降水概率达到或超过 65% 时触发禁飞判定。\n知识类型: faq\n任务类型: inspection\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-inspection-caution_humidity_percent::chunk-1",
+    "content": "标题: 设备巡检的相对湿度慎飞阈值\n片段: 在项目内置的设备巡检逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。\n知识类型: faq\n任务类型: inspection\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-inspection-prohibited_wind_speed_kmh::chunk-1",
+    "content": "标题: 设备巡检的风速禁飞阈值\n片段: 在项目内置的设备巡检逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。\n知识类型: faq\n任务类型: inspection\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-hover-prohibited_precip_mm::chunk-1",
+    "content": "标题: 定点悬停拍摄的小时降水量禁飞阈值\n片段: 在项目内置的定点悬停拍摄逐小时规则中，小时降水量达到或超过 0.2毫米 时触发禁飞判定。\n知识类型: faq\n任务类型: hover\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-hover-prohibited_pop_percent::chunk-1",
+    "content": "标题: 定点悬停拍摄的降水概率禁飞阈值\n片段: 在项目内置的定点悬停拍摄逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。\n知识类型: faq\n任务类型: hover\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-hover-caution_humidity_percent::chunk-1",
+    "content": "标题: 定点悬停拍摄的相对湿度慎飞阈值\n片段: 在项目内置的定点悬停拍摄逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。\n知识类型: faq\n任务类型: hover\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-hover-prohibited_wind_speed_kmh::chunk-1",
+    "content": "标题: 定点悬停拍摄的风速禁飞阈值\n片段: 在项目内置的定点悬停拍摄逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。\n知识类型: faq\n任务类型: hover\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-survey-prohibited_precip_mm::chunk-1",
+    "content": "标题: 低空测绘的小时降水量禁飞阈值\n片段: 在项目内置的低空测绘逐小时规则中，小时降水量达到或超过 0.22毫米 时触发禁飞判定。\n知识类型: faq\n任务类型: survey\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-survey-prohibited_pop_percent::chunk-1",
+    "content": "标题: 低空测绘的降水概率禁飞阈值\n片段: 在项目内置的低空测绘逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。\n知识类型: faq\n任务类型: survey\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-survey-caution_humidity_percent::chunk-1",
+    "content": "标题: 低空测绘的相对湿度慎飞阈值\n片段: 在项目内置的低空测绘逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 78% 时触发慎飞判定。\n知识类型: faq\n任务类型: survey\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-survey-prohibited_wind_speed_kmh::chunk-1",
+    "content": "标题: 低空测绘的风速禁飞阈值\n片段: 在项目内置的低空测绘逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。\n知识类型: faq\n任务类型: survey\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-scan_hours::chunk-1",
+    "content": "标题: 推荐窗口扫描时长配置\n片段: 项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。\n知识类型: faq\n任务类型: all\n风险标签: \n适用地区: \n关键词: "
+  },
+  {
+    "id": "numeric-min_window_hours::chunk-1",
+    "content": "标题: 推荐窗口最短连续时长配置\n片段: 项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。\n知识类型: faq\n任务类型: all\n风险标签: \n适用地区: \n关键词: "
+  }
+]

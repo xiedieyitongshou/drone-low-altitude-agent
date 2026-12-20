@@ -1,0 +1,9 @@
+FROM opinion-backend:local-review AS deps
+USER root
+WORKDIR /usr/local/lib/python3.11/site-packages
+RUN mkdir /ml && cp -a torch torch-*.dist-info torchgen functorch transformers transformers-*.dist-info tokenizers* safetensors* huggingface_hub* filelock* fsspec* sympy* mpmath* networkx* jinja2* tqdm* yaml _yaml *yaml-*.dist-info /ml/
+
+FROM drone-low-altitude-agent-app:latest
+COPY --from=deps /ml/ /usr/local/lib/python3.11/site-packages/
+ENV HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/hf OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+ENTRYPOINT ["python","-B","-u"]

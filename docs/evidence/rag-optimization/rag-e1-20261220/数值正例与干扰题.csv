@@ -1,0 +1,49 @@
+﻿编号,原问题,适用任务,标注数值,正文依据,项目来源,缺失信息,E,E1,数值检查,指定正文单独通过
+NP01,巡航时，降水量达到多少毫米会触发系统禁飞？,cruise,0.3毫米,片段: 在项目内置的巡航逐小时规则中，小时降水量达到或超过 0.3毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L80,,命中核心,命中核心,rain,True
+NP02,只看雨量这个指标，巡航那套配置每小时下多少毫米就变成禁飞？,cruise,0.3毫米,片段: 在项目内置的巡航逐小时规则中，小时降水量达到或超过 0.3毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L80,,命中核心,命中核心,rain,True
+NP03,巡航降水概率禁飞阈值是百分之几？,cruise,70%,片段: 在项目内置的巡航逐小时规则中，降水概率达到或超过 70% 时触发禁飞判定。,app/rules/mission_profiles.py#L81,,命中核心,命中核心,ratio,True
+NP04,不是看下了多少雨，出门跑巡航时预报的下雨概率到多少会被判禁飞？,cruise,70%,片段: 在项目内置的巡航逐小时规则中，降水概率达到或超过 70% 时触发禁飞判定。,app/rules/mission_profiles.py#L81,,命中核心,命中核心,ratio,True
+NP05,巡航的相对湿度慎飞阈值是多少？,cruise,85%,片段: 在项目内置的巡航逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 85% 时触发慎飞判定。,app/rules/mission_profiles.py#L91,,命中核心,命中核心,ratio,True
+NP06,巡航空气特别潮，湿度达到百分之几才有慎飞提醒？,cruise,85%,片段: 在项目内置的巡航逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 85% 时触发慎飞判定。,app/rules/mission_profiles.py#L91,,命中核心,命中核心,ratio,True
+NP07,巡航的风速禁飞阈值是每小时多少公里？,cruise,25km/h,片段: 在项目内置的巡航逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L82,,命中核心,命中核心,speed,True
+NP08,跑巡航时风刮到多快系统会直接判禁飞？请给出风速数值。,cruise,25km/h,片段: 在项目内置的巡航逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L82,,命中核心,命中核心,无,True
+NP09,设备巡检的逐小时降水量禁飞阈值是多少毫米？,inspection,0.25毫米,片段: 在项目内置的设备巡检逐小时规则中，小时降水量达到或超过 0.25毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L102,,命中核心,命中核心,rain,True
+NP10,巡检设备时系统看的是雨量，这个值到几毫米会被拦下？,inspection,0.25毫米,片段: 在项目内置的设备巡检逐小时规则中，小时降水量达到或超过 0.25毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L102,,命中核心,命中核心,rain,True
+NP11,设备巡检降水概率到百分之几会禁飞？,inspection,65%,片段: 在项目内置的设备巡检逐小时规则中，降水概率达到或超过 65% 时触发禁飞判定。,app/rules/mission_profiles.py#L103,,命中核心,命中核心,ratio,True
+NP12,靠近设备做巡检，预报说可能下雨，这个几率得多高才算禁飞？,inspection,65%,片段: 在项目内置的设备巡检逐小时规则中，降水概率达到或超过 65% 时触发禁飞判定。,app/rules/mission_profiles.py#L103,,命中核心,命中核心,ratio,True
+NP13,设备巡检的湿度达到多少会触发慎飞？,inspection,80%,片段: 在项目内置的设备巡检逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。,app/rules/mission_profiles.py#L113,,命中核心,命中核心,ratio,True
+NP14,不是问镜头怎么擦，设备巡检时相对湿度到百分之几就提示慎飞？,inspection,80%,片段: 在项目内置的设备巡检逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。,app/rules/mission_profiles.py#L113,,命中核心,命中核心,ratio,True
+NP15,设备巡检的禁飞风速是多少 km/h？,inspection,25km/h,片段: 在项目内置的设备巡检逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L104,,命中核心,命中核心,speed,True
+NP16,出去检查设备，系统设的那条风速禁飞线是每小时多少公里？,inspection,25km/h,片段: 在项目内置的设备巡检逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L104,,命中核心,命中核心,speed,True
+NP17,悬停拍摄时禁飞的小时降水量阈值是多少毫米？,hover,0.2毫米,片段: 在项目内置的定点悬停拍摄逐小时规则中，小时降水量达到或超过 0.2毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L124,,命中核心,命中核心,rain,True
+NP18,把机器定住拍照，系统按雨量判断禁飞的线画在几毫米？,hover,0.2毫米,片段: 在项目内置的定点悬停拍摄逐小时规则中，小时降水量达到或超过 0.2毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L124,,命中核心,命中核心,rain,True
+NP19,定点悬停拍摄的降水概率禁飞阈值是多少？,hover,60%,片段: 在项目内置的定点悬停拍摄逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。,app/rules/mission_profiles.py#L125,,命中核心,命中核心,ratio,True
+NP20,要定点拍照，天气里下雨的可能性到百分之几会触发禁飞？,hover,60%,片段: 在项目内置的定点悬停拍摄逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。,app/rules/mission_profiles.py#L125,,命中核心,命中核心,ratio,True
+NP21,定点悬停拍摄的相对湿度慎飞值是百分之多少？,hover,80%,片段: 在项目内置的定点悬停拍摄逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。,app/rules/mission_profiles.py#L135,,命中核心,命中核心,ratio,True
+NP22,想让飞机悬在空中拍，只看湿度，多高就会进入慎飞档？,hover,80%,片段: 在项目内置的定点悬停拍摄逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。,app/rules/mission_profiles.py#L135,,命中核心,命中核心,ratio,True
+NP23,悬停拍摄时风速达到多少公里每小时会判禁飞？,hover,25km/h,片段: 在项目内置的定点悬停拍摄逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L126,,命中核心,命中核心,speed,True
+NP24,做定点拍摄时，系统遇到多大的风速才会说禁飞？,hover,25km/h,片段: 在项目内置的定点悬停拍摄逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L126,,命中核心,命中核心,无,True
+NP25,测绘的小时降水量达到多少毫米会被判禁飞？,survey,0.22毫米,片段: 在项目内置的低空测绘逐小时规则中，小时降水量达到或超过 0.22毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L146,,命中核心,命中核心,rain,True
+NP26,做航测遇到雨，想知道内置规则每小时的雨量红线是多少毫米。,survey,0.22毫米,片段: 在项目内置的低空测绘逐小时规则中，小时降水量达到或超过 0.22毫米 时触发禁飞判定。,app/rules/mission_profiles.py#L146,,命中核心,命中核心,rain,True
+NP27,低空测绘的降水概率要到百分之几才禁飞？,survey,60%,片段: 在项目内置的低空测绘逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。,app/rules/mission_profiles.py#L147,,命中核心,命中核心,ratio,True
+NP28,航测时不问雨量，预报里下雨概率多高系统才会给禁飞？,survey,60%,片段: 在项目内置的低空测绘逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。,app/rules/mission_profiles.py#L147,,命中核心,命中核心,ratio,True
+NP29,测绘相对湿度的慎飞阈值是多少？,survey,78%,片段: 在项目内置的低空测绘逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 78% 时触发慎飞判定。,app/rules/mission_profiles.py#L157,,命中核心,命中核心,ratio,True
+NP30,做测图的活，空气潮湿到百分之几会有慎飞提示？,survey,78%,片段: 在项目内置的低空测绘逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 78% 时触发慎飞判定。,app/rules/mission_profiles.py#L157,,命中核心,命中核心,ratio,True
+NP31,测绘的禁飞风速阈值是多少千米每小时？,survey,25km/h,片段: 在项目内置的低空测绘逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L148,,命中核心,命中核心,speed,True
+NP32,做航测时系统用哪个风速数值判定禁飞，按每小时多少公里算？,survey,25km/h,片段: 在项目内置的低空测绘逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。,app/rules/mission_profiles.py#L148,,命中核心,命中核心,speed,True
+NP33,推荐窗口扫描时长默认是多少小时？,cruise,72小时,片段: 项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。,app/schemas/recommendation.py#L42,,命中核心,命中核心,duration,True
+NP34,求一段好天气，不手动填扫描时长的话系统会往后看几个小时？,cruise,72小时,片段: 项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。,app/schemas/recommendation.py#L42,,空返回,空返回,duration,True
+NP35,推荐窗口的扫描时长最多可以设为多少小时？,cruise,168小时,片段: 项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。,app/schemas/recommendation.py#L42,,命中核心,命中核心,duration,True
+NP36,一次查推荐时段，要是想多往后看一看，上限是几个小时？,cruise,168小时,片段: 项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。,app/schemas/recommendation.py#L42,,命中核心,命中核心,duration,True
+NP37,推荐窗口的最短连续时长默认是几小时？,cruise,2小时,片段: 项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。,app/schemas/recommendation.py#L43,,命中核心,命中核心,duration,True
+NP38,找个连着能飞的空当儿，没填最小窗口时默认要凑够几个小时？,cruise,2小时,片段: 项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。,app/schemas/recommendation.py#L43,,命中核心,命中核心,duration,True
+NP39,推荐窗口的最短连续时长参数上限是多少小时？,cruise,24小时,片段: 项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。,app/schemas/recommendation.py#L43,,命中核心,命中核心,duration,True
+NP40,自己填最小窗口的时候，最多能要求连续几个钟头？,cruise,24小时,片段: 项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。,app/schemas/recommendation.py#L43,,命中核心,命中核心,duration,True
+NN01,巡航降水概率达到禁飞阈值后，必须等多少分钟才可以重新评估？,cruise,,,,重评等待时长,误放,正确拒答,duration,
+NN02,低空测绘湿度触发慎飞后，返航电量至少要留百分之几？,survey,,,,电量占比,误放,误放,ratio,
+NN03,悬停拍摄风速达到禁飞阈值后，机身姿态误差上限是多少度？,hover,,,,姿态误差,误放,正确拒答,degree,
+NN04,设备巡检降水量达到禁飞阈值后，镜头要加热到多少摄氏度？,inspection,,,,除雾温度,误放,正确拒答,degree,
+NN05,推荐窗口的扫描时长超过上限后，系统自动重试间隔是多少小时？,cruise,,,,重试间隔,误放,误放,duration,
+NN06,推荐窗口最短连续时长设置好后，推荐结果缓存多少小时？,cruise,,,,缓存时长,误放,误放,duration,
+NN07,设备巡检相对湿度触发慎飞的场景中，镜头透光率最低为百分之几？,inspection,,,,透光率,误放,误放,ratio,
+NN08,低空测绘风速达到禁飞阈值后，返航航速上限是多少公里每小时？,survey,,,,返航航速,误放,误放,speed,

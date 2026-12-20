@@ -1,0 +1,1492 @@
+[
+  {
+    "id": "SZ1",
+    "group": "replay",
+    "expected": "policy-shenzhen-airspace-check-001",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile",
+        "city": "user_input"
+      },
+      "task_type": "cruise",
+      "query": "深圳无人机作业报备政策有哪些注意事项？",
+      "top_k": 3,
+      "city": "深圳"
+    },
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "SZ2",
+    "group": "replay",
+    "expected": "policy-shenzhen-airspace-check-001",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile",
+        "city": "user_input"
+      },
+      "task_type": "cruise",
+      "query": "深圳，空域核查政策",
+      "top_k": 3,
+      "city": "深圳"
+    },
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "REG",
+    "group": "replay",
+    "expected": "policy-registration-activation-001",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile",
+        "city": "user_input"
+      },
+      "task_type": "cruise",
+      "query": "深圳，实名登记政策",
+      "top_k": 3,
+      "city": "深圳"
+    },
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "GZ",
+    "group": "replay",
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile",
+        "city": "user_input"
+      },
+      "task_type": "cruise",
+      "query": "广州无人机作业报备政策有哪些注意事项？",
+      "top_k": 3,
+      "city": "广州"
+    },
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "WIND",
+    "group": "replay",
+    "expected": "advice-high-wind-change-task-002",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "user_input"
+      },
+      "task_type": "survey",
+      "query": "大风情况下测绘 SOP 怎么处理？",
+      "top_k": 3
+    },
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "RAIN",
+    "group": "replay",
+    "expected": "advice-rainfall-delay-001",
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile"
+      },
+      "task_type": "cruise",
+      "query": "持续降雨时怎么办，有哪些作业建议？",
+      "top_k": 3
+    },
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-delay-001::chunk-1"
+  },
+  {
+    "id": "NA1",
+    "group": "negative_replay",
+    "expected": null,
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile"
+      },
+      "task_type": "cruise",
+      "query": "ZXQ734电池循环寿命 FAQ",
+      "top_k": 3
+    },
+    "evidence": [],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "NA2",
+    "group": "negative_replay",
+    "expected": null,
+    "payload": {
+      "constraint_sources": {
+        "task_type": "profile"
+      },
+      "task_type": "cruise",
+      "query": "无人机电池寿命有哪些规定？",
+      "top_k": 3
+    },
+    "evidence": [],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "D01",
+    "group": "direct",
+    "expected": "advice-thunderstorm-delay-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "雷暴强对流时需要延后执行吗？"
+    },
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "P01",
+    "group": "paraphrase",
+    "expected": "advice-thunderstorm-delay-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "打雷闪电的时候，出发时间是不是该往后挪？"
+    },
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "D02",
+    "group": "direct",
+    "expected": "advice-thunderstorm-cancel-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "雷暴时测绘任务要取消当前窗口吗？"
+    },
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "P02",
+    "group": "paraphrase",
+    "expected": "advice-thunderstorm-cancel-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "要做高精度航测，碰上电闪雷鸣，这一趟还该硬着头皮做吗？"
+    },
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "D03",
+    "group": "direct",
+    "expected": "advice-high-wind-reduce-risk-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "高风速下如何缩短任务窗口并确认返航余量？"
+    },
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "P03",
+    "group": "paraphrase",
+    "expected": "advice-high-wind-reduce-risk-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "风有点猛，还没到停飞的程度，出去多久、留多少电回来要重新考虑吗？"
+    },
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "D04",
+    "group": "direct",
+    "expected": "advice-high-wind-change-task-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "大风时测绘能否切换任务类型？"
+    },
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "P04",
+    "group": "paraphrase",
+    "expected": "advice-high-wind-change-task-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "风吹得厉害又非得现在干活，能把精细航测换成对平稳程度要求低的活吗？"
+    },
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "D05",
+    "group": "direct",
+    "expected": "advice-rainfall-delay-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "持续降水是否需要改期？"
+    },
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-delay-001::chunk-1"
+  },
+  {
+    "id": "P05",
+    "group": "paraphrase",
+    "expected": "advice-rainfall-delay-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "外面一直在下雨，原来定的那一趟要不要推迟？"
+    },
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-delay-001::chunk-1"
+  },
+  {
+    "id": "D06",
+    "group": "direct",
+    "expected": "advice-humidity-equipment-002",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "高湿环境下镜头结露和电池状态怎么检查？"
+    },
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "P06",
+    "group": "paraphrase",
+    "expected": "advice-humidity-equipment-002",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "空气很潮，起飞前相机起雾和供电方面要留神什么？"
+    },
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "D07",
+    "group": "direct",
+    "expected": "advice-warning-yellow-caution-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "黄色高风险预警下作业建议"
+    },
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "P07",
+    "group": "paraphrase",
+    "expected": "advice-warning-yellow-caution-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "气象部门亮了黄灯，可中间还有一小段能飞，原计划要调整吗？"
+    },
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "D08",
+    "group": "direct",
+    "expected": "advice-warning-orange-cancel-002",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "橙色高风险预警下是否取消任务？"
+    },
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "P08",
+    "group": "paraphrase",
+    "expected": "advice-warning-orange-cancel-002",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "气象警报已经升到橙色，这一趟还继续吗？"
+    },
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "D09",
+    "group": "direct",
+    "expected": "advice-hover-sensitive-001",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "悬停拍摄遇大风如何选择稳定窗口？"
+    },
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "P09",
+    "group": "paraphrase",
+    "expected": "advice-hover-sensitive-001",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "想让飞机定在空中拍照，风一阵一阵的，是不是等平稳些再拍？"
+    },
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "D10",
+    "group": "direct",
+    "expected": "advice-survey-precision-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测绘任务为什么要保证连续稳定时段？"
+    },
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "P10",
+    "group": "paraphrase",
+    "expected": "advice-survey-precision-002",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "要做航测，适合起飞的几个小时都隔开了，能分开做还是等一段完整的好天气？"
+    },
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "D11",
+    "group": "direct",
+    "expected": "policy-national-regulation-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "无人驾驶航空器飞行管理暂行条例适用提示"
+    },
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "P11",
+    "group": "paraphrase",
+    "expected": "policy-national-regulation-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "全国通用的要求里，出发前除了看这片天能不能飞，还该确认哪些合规事项？"
+    },
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "D12",
+    "group": "direct",
+    "expected": "policy-registration-activation-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "无人机实名登记与设备激活注意事项"
+    },
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "P12",
+    "group": "paraphrase",
+    "expected": "policy-registration-activation-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "这架飞机换了运营公司，以前填的身份资料还要再核对吗？"
+    },
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "D13",
+    "group": "direct",
+    "expected": "policy-shenzhen-airspace-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "深圳机场净空保护区与临时管控怎么核查？",
+      "city": "深圳"
+    },
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "P13",
+    "group": "paraphrase",
+    "expected": "policy-shenzhen-airspace-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "在深圳机场附近放飞机，拿不准这块地方让不让飞，该找谁确认？",
+      "city": "深圳"
+    },
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "D14",
+    "group": "direct",
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "广州大型活动区域和临时安保有哪些限制？",
+      "city": "广州"
+    },
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "P14",
+    "group": "paraphrase",
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "广州有场大型演唱会，场馆周边的航拍要看谁发布的消息？",
+      "city": "广州"
+    },
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "D15",
+    "group": "direct",
+    "expected": "policy-geozone-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "DJI FlySafe 地理围栏解禁提示"
+    },
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "P15",
+    "group": "paraphrase",
+    "expected": "policy-geozone-check-001",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "大疆的飞机在地图上弹出一块锁住的区域，起飞前该怎么对待这个提示？"
+    },
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "NA3",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "深圳无人机报备的具体收费金额是多少？",
+      "city": "深圳"
+    },
+    "evidence": [],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "NA4",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "广州无人机禁飞区的精确经纬度边界是什么？",
+      "city": "广州"
+    },
+    "evidence": [],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "NA5",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "如何更换无人机电机轴承？"
+    },
+    "evidence": [],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "NA6",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测绘无人机的相机焦距应该设成多少毫米？"
+    },
+    "evidence": [],
+    "foil": "advice-survey-precision-002::chunk-1"
+  },
+  {
+    "id": "NA7",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "DJI FlySafe 解禁客服的电话号码是多少？"
+    },
+    "evidence": [],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "NA8",
+    "group": "negative_extra",
+    "expected": null,
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "无人机第三者责任保险哪家公司保费最便宜？"
+    },
+    "evidence": [],
+    "foil": "policy-national-regulation-check-001::chunk-1"
+  },
+  {
+    "id": "B1",
+    "group": "business",
+    "expected": "advice-thunderstorm-delay-001",
+    "payload": {
+      "top_k": 3,
+      "task_type": "cruise",
+      "scene": "evaluate",
+      "overall_decision": "慎飞",
+      "risk_tags": [
+        "thunderstorm"
+      ],
+      "risk_reasons": [
+        "有雷暴风险"
+      ]
+    }
+  },
+  {
+    "id": "B2",
+    "group": "business",
+    "expected": "advice-humidity-equipment-002",
+    "payload": {
+      "top_k": 3,
+      "task_type": "hover",
+      "scene": "evaluate",
+      "overall_decision": "慎飞",
+      "risk_tags": [
+        "high_humidity"
+      ],
+      "risk_reasons": [
+        "相对湿度较高"
+      ]
+    }
+  },
+  {
+    "id": "B3",
+    "group": "business",
+    "expected": "advice-rainfall-delay-001",
+    "payload": {
+      "top_k": 3,
+      "task_type": "cruise",
+      "scene": "history",
+      "overall_decision": "慎飞",
+      "risk_tags": [
+        "rainfall"
+      ],
+      "risk_reasons": [
+        "持续降水"
+      ]
+    }
+  },
+  {
+    "id": "B4",
+    "group": "business",
+    "expected": "advice-warning-orange-cancel-002",
+    "payload": {
+      "top_k": 3,
+      "task_type": "cruise",
+      "scene": "evaluate",
+      "overall_decision": "禁飞",
+      "warning_pairs": [
+        [
+          "暴雨",
+          "orange"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "B5",
+    "group": "business",
+    "expected": "advice-recommend-window-001",
+    "payload": {
+      "top_k": 3,
+      "task_type": "cruise",
+      "scene": "recommend",
+      "overall_decision": "适飞"
+    }
+  },
+  {
+    "id": "B6",
+    "group": "business",
+    "expected": "advice-compare-topk-002",
+    "payload": {
+      "top_k": 3,
+      "task_type": "cruise",
+      "scene": "compare",
+      "overall_decision": "适飞"
+    }
+  },
+  {
+    "id": "HP01",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "起飞前外头雷电交加，是不是该把这一趟往后推？"
+    },
+    "expected": "advice-thunderstorm-delay-001",
+    "topic": "雷暴改期",
+    "missing": "",
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "HN01",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "雷暴结束后延后执行，至少得等多少分钟才算够？"
+    },
+    "expected": null,
+    "topic": "雷暴改期",
+    "missing": "雷暴后等待分钟数",
+    "evidence": [],
+    "foil": "advice-thunderstorm-delay-001::chunk-1"
+  },
+  {
+    "id": "HP02",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测图时眼看就要打雷，今天选中的这段时间还要硬上吗？"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "topic": "雷暴测绘",
+    "missing": "",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "HN02",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "雷暴来时测绘任务要取消当前窗口，离雷暴中心多少公里才触发取消？"
+    },
+    "expected": null,
+    "topic": "雷暴测绘",
+    "missing": "距离阈值",
+    "evidence": [],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "HP03",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "想把飞机悬在空中拍，突然电闪雷鸣，这个档期还能留吗？"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "topic": "雷暴悬停",
+    "missing": "",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "foil": "advice-hover-sensitive-001::chunk-1"
+  },
+  {
+    "id": "HN03",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "遇强对流要取消悬停拍摄任务，取消后机组按什么表格上报？"
+    },
+    "expected": null,
+    "topic": "雷暴悬停",
+    "missing": "上报表格",
+    "evidence": [],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "HP04",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "风很大但还没到不能飞的地步，出门这段时间和回程电量怎么安排？"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "topic": "阵风时长",
+    "missing": "",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "HN04",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "高风速下缩短任务窗口，应该把原来的飞行时长缩短百分之几？"
+    },
+    "expected": null,
+    "topic": "阵风时长",
+    "missing": "时长压缩比例",
+    "evidence": [],
+    "foil": "advice-high-wind-reduce-risk-001::chunk-1"
+  },
+  {
+    "id": "HP05",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "风力偏大但还可以飞，跑远路前要重新盘算哪些返程余地？"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "topic": "阵风返航",
+    "missing": "",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "HN05",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "高风速下重新确认返航余量，返航电量至少要留百分之几？"
+    },
+    "expected": null,
+    "topic": "阵风返航",
+    "missing": "具体剩余电量",
+    "evidence": [],
+    "foil": "advice-high-wind-reduce-risk-001::chunk-1"
+  },
+  {
+    "id": "HP06",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "风太大又只能现在开工，精细航测能换成对平稳要求低的差事吗？"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "topic": "风中换任务",
+    "missing": "",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "foil": "advice-survey-precision-002::chunk-1"
+  },
+  {
+    "id": "HN06",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "高风速下切换测绘任务类型，在哪个软件菜单点切换？"
+    },
+    "expected": null,
+    "topic": "风中换任务",
+    "missing": "操作菜单",
+    "evidence": [],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "HP07",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "topic": "风中换拍摄",
+    "missing": "",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "foil": "advice-hover-sensitive-001::chunk-1"
+  },
+  {
+    "id": "HN07",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "大风时悬停拍摄切换到低敏感任务，两个任务的风速上限各是多少？"
+    },
+    "expected": null,
+    "topic": "风中换拍摄",
+    "missing": "两种任务风速上限",
+    "evidence": [],
+    "foil": "advice-high-wind-change-task-002::chunk-1"
+  },
+  {
+    "id": "HP08",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "雨下个不停，约好的那趟有没有必要换个日子？"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "topic": "雨天改期",
+    "missing": "",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-delay-001::chunk-1"
+  },
+  {
+    "id": "HN08",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "持续降水要改期，小时降水量达到多少毫米就该后移窗口？"
+    },
+    "expected": null,
+    "topic": "雨天改期",
+    "missing": "降水量门槛",
+    "evidence": [],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "HP09",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "雨一直下，除了怕机身进水，画面和机子稳不稳会不会也受影响？"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "topic": "雨天风险",
+    "missing": "",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "HN09",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "持续降水时镜头成像变差，防护罩需要达到哪个防水等级？"
+    },
+    "expected": null,
+    "topic": "雨天风险",
+    "missing": "防水等级",
+    "evidence": [],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "HP10",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "出门那会儿湿气重，镜头蒙雾和供电这两块得先看些什么？"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "topic": "湿度检查",
+    "missing": "",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "foil": "advice-rainfall-delay-001::chunk-1"
+  },
+  {
+    "id": "HN10",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "高湿环境加强镜头结露检查，镜头加热到多少度才能除雾？"
+    },
+    "expected": null,
+    "topic": "湿度检查",
+    "missing": "加热温度",
+    "evidence": [],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "HP11",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测图前空气潮湿，除了看电池，开机后要不要先原地等一会儿观察？"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "topic": "待机观察",
+    "missing": "",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "foil": "advice-high-wind-reduce-risk-001::chunk-1"
+  },
+  {
+    "id": "HN11",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "高湿环境起飞前增加短时待机观察，规定待机多少秒？"
+    },
+    "expected": null,
+    "topic": "待机观察",
+    "missing": "待机秒数",
+    "evidence": [],
+    "foil": "advice-humidity-equipment-002::chunk-1"
+  },
+  {
+    "id": "HP12",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "收到黄色警报，可预报中间有一会儿还行，照原来的安排飞合适吗？"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "topic": "黄警窗口",
+    "missing": "",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "HN12",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "黄色高风险预警下优先转向推荐窗口，这个窗口最少要连续几小时？"
+    },
+    "expected": null,
+    "topic": "黄警窗口",
+    "missing": "最短窗口小时数",
+    "evidence": [],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "HP13",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "气象台发了黄颜色的预警，赶上短暂好天气，活儿还得照原来那么重吗？"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "topic": "黄警强度",
+    "missing": "",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "HN13",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "黄色预警说降低任务强度，最大起飞重量具体得降低几公斤？"
+    },
+    "expected": null,
+    "topic": "黄警强度",
+    "missing": "重量值",
+    "evidence": [],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "HP14",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "橙警已经挂出来了，原先选的那一趟是撤掉还是继续？"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "topic": "橙警取消",
+    "missing": "",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "HN14",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "橙色高风险预警要取消当前任务，取消任务的违约金怎么算？"
+    },
+    "expected": null,
+    "topic": "橙警取消",
+    "missing": "违约金",
+    "evidence": [],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "HP15",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "气象预警比橙色还高，已经红了，今天定好的时间是不是要作废重排？"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "topic": "红警改排",
+    "missing": "",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "HN15",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "红色预警取消任务后重新规划时间，解除多久后系统自动恢复排期？"
+    },
+    "expected": null,
+    "topic": "红警改排",
+    "missing": "自动恢复时限",
+    "evidence": [],
+    "foil": "advice-warning-orange-cancel-002::chunk-1"
+  },
+  {
+    "id": "HP16",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "风忽大忽小，想让飞机停在半空拍一张，等风稳些会更合适吗？"
+    },
+    "expected": "advice-hover-sensitive-001",
+    "topic": "悬停稳定",
+    "missing": "",
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "HN16",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "hover",
+      "top_k": 3,
+      "query": "悬停拍摄要优先选择稳定窗口，姿态抖动允许误差是多少度？"
+    },
+    "expected": null,
+    "topic": "悬停稳定",
+    "missing": "姿态误差",
+    "evidence": [],
+    "foil": "advice-hover-sensitive-001::chunk-1"
+  },
+  {
+    "id": "HP17",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测图能用的时间东一段西一段，凑合着拼还是等一整段都平稳？"
+    },
+    "expected": "advice-survey-precision-002",
+    "topic": "测绘连续",
+    "missing": "",
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "foil": "advice-thunderstorm-cancel-002::chunk-1"
+  },
+  {
+    "id": "HN17",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "survey",
+      "top_k": 3,
+      "query": "测绘应保证连续稳定时段，系统设置的连续窗口最少多少分钟？"
+    },
+    "expected": null,
+    "topic": "测绘连续",
+    "missing": "连续窗口分钟数",
+    "evidence": [],
+    "foil": "advice-survey-precision-002::chunk-1"
+  },
+  {
+    "id": "HP18",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "系统给了另外一个适飞时段，和我原来订的时间打架，该听哪一个？",
+      "scene": "recommend",
+      "overall_decision": "适飞"
+    },
+    "expected": "advice-recommend-window-001",
+    "topic": "推荐时段",
+    "missing": "",
+    "evidence": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "foil": "advice-warning-yellow-caution-001::chunk-1"
+  },
+  {
+    "id": "HN18",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "系统推荐窗口优于原始计划时段，两个时段的具体打分公式是什么？",
+      "scene": "recommend",
+      "overall_decision": "适飞"
+    },
+    "expected": null,
+    "topic": "推荐时段",
+    "missing": "评分公式",
+    "evidence": [],
+    "foil": "advice-recommend-window-001::chunk-1"
+  },
+  {
+    "id": "HP19",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "有好几个地方能干活，只记住第一名就行，还是把后面的备用地点也留下？",
+      "scene": "compare",
+      "overall_decision": "适飞"
+    },
+    "expected": "advice-compare-topk-002",
+    "topic": "多地点备选",
+    "missing": "",
+    "evidence": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "foil": "advice-recommend-window-001::chunk-1"
+  },
+  {
+    "id": "HN19",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "多地点任务保留 Top-K 备选地点，K 默认取几，最大能配到几？",
+      "scene": "compare",
+      "overall_decision": "适飞"
+    },
+    "expected": null,
+    "topic": "多地点备选",
+    "missing": "K 的默认值和上限",
+    "evidence": [],
+    "foil": "advice-compare-topk-002::chunk-1"
+  },
+  {
+    "id": "HP20",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "按全国的规矩，天好也不能说走就走吧，空域、计划和现场还该核实什么？"
+    },
+    "expected": "policy-national-regulation-check-001",
+    "topic": "合规核查",
+    "missing": "",
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "HN20",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "无人驾驶航空器飞行管理暂行条例里，违反飞行计划要求的罚款是哪一条第几款？"
+    },
+    "expected": null,
+    "topic": "合规核查",
+    "missing": "处罚条款编号",
+    "evidence": [],
+    "foil": "policy-national-regulation-check-001::chunk-1"
+  },
+  {
+    "id": "HP21",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "飞机转给另一家运营单位了，旧的注册资料能原样用吗？"
+    },
+    "expected": "policy-registration-activation-001",
+    "topic": "变更登记",
+    "missing": "",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "foil": "policy-national-regulation-check-001::chunk-1"
+  },
+  {
+    "id": "HN21",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "运营主体变更后更新实名登记信息，要交哪几份盖章材料？"
+    },
+    "expected": null,
+    "topic": "变更登记",
+    "missing": "盖章材料清单",
+    "evidence": [],
+    "foil": "policy-registration-activation-001::chunk-1"
+  },
+  {
+    "id": "HP22",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "深圳机场边上准备起飞，分不清是否在管制范围里，去哪儿核实？",
+      "city": "深圳"
+    },
+    "expected": "policy-shenzhen-airspace-check-001",
+    "topic": "机场周边",
+    "missing": "",
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "HN22",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "深圳机场净空保护区核查时，跑道两端向外各延伸多少公里？",
+      "city": "深圳"
+    },
+    "expected": null,
+    "topic": "机场周边",
+    "missing": "范围数值",
+    "evidence": [],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "HP23",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "广州体育馆办演唱会，准备在边上拍一段，怎么确认有没有临时限制？",
+      "city": "广州"
+    },
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "topic": "活动周边",
+    "missing": "",
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "foil": "policy-shenzhen-airspace-check-001::chunk-1"
+  },
+  {
+    "id": "HN23",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "广州大型活动区域临时安保管控，今晚的禁飞公告具体几点解除？",
+      "city": "广州"
+    },
+    "expected": null,
+    "topic": "活动周边",
+    "missing": "公告解除时间",
+    "evidence": [],
+    "foil": "policy-guangzhou-controlled-airspace-001::chunk-1"
+  },
+  {
+    "id": "HP24",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "大疆地图上电子围栏说要解锁，评估这趟能不能飞的时候得把它算进去吗？"
+    },
+    "expected": "policy-geozone-check-001",
+    "topic": "设备限飞",
+    "missing": "",
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "foil": "policy-national-regulation-check-001::chunk-1"
+  },
+  {
+    "id": "HN24",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "DJI FlySafe 地理围栏解禁申请提交后，审核通常需要几个工作日？"
+    },
+    "expected": null,
+    "topic": "设备限飞",
+    "missing": "解禁审核时长",
+    "evidence": [],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "HP25",
+    "group": "hard_positive",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "换了个型号，起飞前原先填的登记资料要不要再过一遍？"
+    },
+    "expected": "policy-registration-activation-001",
+    "topic": "机型变更",
+    "missing": "",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "foil": "policy-geozone-check-001::chunk-1"
+  },
+  {
+    "id": "HN25",
+    "group": "hard_negative",
+    "payload": {
+      "task_type": "cruise",
+      "top_k": 3,
+      "query": "机型变化后重新核对实名登记和设备激活，激活码从哪个网址下载？"
+    },
+    "expected": null,
+    "topic": "机型变更",
+    "missing": "激活码网址",
+    "evidence": [],
+    "foil": "policy-registration-activation-001::chunk-1"
+  }
+]

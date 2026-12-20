@@ -1,0 +1,29 @@
+{
+  "cases": "f77edc778f46931f6bcd0557c707f5df52c6175dd7514c21b6d5df2d2d020103",
+  "docs": "ef8fe31d90d06663d2e785a1a5f195b43b04422e4806f60d12a64f2e7b8d2528",
+  "sources": {
+    "app/rules/mission_profiles.py": "eec3ad9f446738c6e39f29a6cb823ce5b1be03d2434d305ac3264d38b9f650a8",
+    "app/rules/cruise.py": "5d6ce6434320523721b5ccd68e5b4b2450d8d223e2da2ca78dd48fed00e206c0",
+    "app/schemas/recommendation.py": "b3e97fd2abda24d3feb60d202555807b0c9967521ff43db3359f8a5f69904efb"
+  },
+  "references": {
+    "numeric-cruise-prohibited_precip_mm": "app/rules/mission_profiles.py#L80",
+    "numeric-cruise-prohibited_pop_percent": "app/rules/mission_profiles.py#L81",
+    "numeric-cruise-caution_humidity_percent": "app/rules/mission_profiles.py#L91",
+    "numeric-cruise-prohibited_wind_speed_kmh": "app/rules/mission_profiles.py#L82",
+    "numeric-inspection-prohibited_precip_mm": "app/rules/mission_profiles.py#L102",
+    "numeric-inspection-prohibited_pop_percent": "app/rules/mission_profiles.py#L103",
+    "numeric-inspection-caution_humidity_percent": "app/rules/mission_profiles.py#L113",
+    "numeric-inspection-prohibited_wind_speed_kmh": "app/rules/mission_profiles.py#L104",
+    "numeric-hover-prohibited_precip_mm": "app/rules/mission_profiles.py#L124",
+    "numeric-hover-prohibited_pop_percent": "app/rules/mission_profiles.py#L125",
+    "numeric-hover-caution_humidity_percent": "app/rules/mission_profiles.py#L135",
+    "numeric-hover-prohibited_wind_speed_kmh": "app/rules/mission_profiles.py#L126",
+    "numeric-survey-prohibited_precip_mm": "app/rules/mission_profiles.py#L146",
+    "numeric-survey-prohibited_pop_percent": "app/rules/mission_profiles.py#L147",
+    "numeric-survey-caution_humidity_percent": "app/rules/mission_profiles.py#L157",
+    "numeric-survey-prohibited_wind_speed_kmh": "app/rules/mission_profiles.py#L148",
+    "numeric-scan_hours": "app/schemas/recommendation.py#L42",
+    "numeric-min_window_hours": "app/schemas/recommendation.py#L43"
+  }
+}

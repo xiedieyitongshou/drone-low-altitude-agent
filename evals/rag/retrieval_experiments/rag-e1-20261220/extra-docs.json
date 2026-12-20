@@ -1,0 +1,272 @@
+[
+  {
+    "id": "numeric-cruise-prohibited_precip_mm",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "cruise"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "巡航的小时降水量禁飞阈值",
+    "advice_text": "在项目内置的巡航逐小时规则中，小时降水量达到或超过 0.3毫米 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L80"
+  },
+  {
+    "id": "numeric-cruise-prohibited_pop_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "cruise"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "巡航的降水概率禁飞阈值",
+    "advice_text": "在项目内置的巡航逐小时规则中，降水概率达到或超过 70% 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L81"
+  },
+  {
+    "id": "numeric-cruise-caution_humidity_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "cruise"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "巡航的相对湿度慎飞阈值",
+    "advice_text": "在项目内置的巡航逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 85% 时触发慎飞判定。",
+    "source": "app/rules/mission_profiles.py#L91"
+  },
+  {
+    "id": "numeric-cruise-prohibited_wind_speed_kmh",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "cruise"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "巡航的风速禁飞阈值",
+    "advice_text": "在项目内置的巡航逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L82"
+  },
+  {
+    "id": "numeric-inspection-prohibited_precip_mm",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "inspection"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "设备巡检的小时降水量禁飞阈值",
+    "advice_text": "在项目内置的设备巡检逐小时规则中，小时降水量达到或超过 0.25毫米 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L102"
+  },
+  {
+    "id": "numeric-inspection-prohibited_pop_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "inspection"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "设备巡检的降水概率禁飞阈值",
+    "advice_text": "在项目内置的设备巡检逐小时规则中，降水概率达到或超过 65% 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L103"
+  },
+  {
+    "id": "numeric-inspection-caution_humidity_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "inspection"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "设备巡检的相对湿度慎飞阈值",
+    "advice_text": "在项目内置的设备巡检逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。",
+    "source": "app/rules/mission_profiles.py#L113"
+  },
+  {
+    "id": "numeric-inspection-prohibited_wind_speed_kmh",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "inspection"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "设备巡检的风速禁飞阈值",
+    "advice_text": "在项目内置的设备巡检逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L104"
+  },
+  {
+    "id": "numeric-hover-prohibited_precip_mm",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "hover"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "定点悬停拍摄的小时降水量禁飞阈值",
+    "advice_text": "在项目内置的定点悬停拍摄逐小时规则中，小时降水量达到或超过 0.2毫米 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L124"
+  },
+  {
+    "id": "numeric-hover-prohibited_pop_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "hover"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "定点悬停拍摄的降水概率禁飞阈值",
+    "advice_text": "在项目内置的定点悬停拍摄逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L125"
+  },
+  {
+    "id": "numeric-hover-caution_humidity_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "hover"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "定点悬停拍摄的相对湿度慎飞阈值",
+    "advice_text": "在项目内置的定点悬停拍摄逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 80% 时触发慎飞判定。",
+    "source": "app/rules/mission_profiles.py#L135"
+  },
+  {
+    "id": "numeric-hover-prohibited_wind_speed_kmh",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "hover"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "定点悬停拍摄的风速禁飞阈值",
+    "advice_text": "在项目内置的定点悬停拍摄逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L126"
+  },
+  {
+    "id": "numeric-survey-prohibited_precip_mm",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "survey"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "低空测绘的小时降水量禁飞阈值",
+    "advice_text": "在项目内置的低空测绘逐小时规则中，小时降水量达到或超过 0.22毫米 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L146"
+  },
+  {
+    "id": "numeric-survey-prohibited_pop_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "survey"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "低空测绘的降水概率禁飞阈值",
+    "advice_text": "在项目内置的低空测绘逐小时规则中，降水概率达到或超过 60% 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L147"
+  },
+  {
+    "id": "numeric-survey-caution_humidity_percent",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "survey"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "低空测绘的相对湿度慎飞阈值",
+    "advice_text": "在项目内置的低空测绘逐小时规则中，未触发禁飞条件时，相对湿度达到或超过 78% 时触发慎飞判定。",
+    "source": "app/rules/mission_profiles.py#L157"
+  },
+  {
+    "id": "numeric-survey-prohibited_wind_speed_kmh",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "survey"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "低空测绘的风速禁飞阈值",
+    "advice_text": "在项目内置的低空测绘逐小时规则中，风速达到或超过 25km/h 时触发禁飞判定。",
+    "source": "app/rules/mission_profiles.py#L148"
+  },
+  {
+    "id": "numeric-scan_hours",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "all"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "推荐窗口扫描时长配置",
+    "advice_text": "项目的推荐窗口扫描时长参数默认值为 72小时，下限为 1小时，上限为 168小时。",
+    "source": "app/schemas/recommendation.py#L42"
+  },
+  {
+    "id": "numeric-min_window_hours",
+    "category": "execution_advice",
+    "knowledge_type": "faq",
+    "task_type": [
+      "all"
+    ],
+    "priority": "medium",
+    "applicable_scenes": [
+      "knowledge"
+    ],
+    "title": "推荐窗口最短连续时长配置",
+    "advice_text": "项目的推荐窗口最短连续时长参数默认值为 2小时，下限为 1小时，上限为 24小时。",
+    "source": "app/schemas/recommendation.py#L43"
+  }
+]

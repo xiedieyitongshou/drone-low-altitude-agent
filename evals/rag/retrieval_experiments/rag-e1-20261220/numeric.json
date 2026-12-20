@@ -1,0 +1,698 @@
+[
+  {
+    "id": "NP01",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_precip_mm",
+    "evidence": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航时，降水量达到多少毫米会触发系统禁飞？",
+      "top_k": 3
+    },
+    "fact": "0.3毫米",
+    "reference": "app/rules/mission_profiles.py#L80"
+  },
+  {
+    "id": "NP02",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_precip_mm",
+    "evidence": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "只看雨量这个指标，巡航那套配置每小时下多少毫米就变成禁飞？",
+      "top_k": 3
+    },
+    "fact": "0.3毫米",
+    "reference": "app/rules/mission_profiles.py#L80"
+  },
+  {
+    "id": "NP03",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_pop_percent",
+    "evidence": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航降水概率禁飞阈值是百分之几？",
+      "top_k": 3
+    },
+    "fact": "70%",
+    "reference": "app/rules/mission_profiles.py#L81"
+  },
+  {
+    "id": "NP04",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_pop_percent",
+    "evidence": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "不是看下了多少雨，出门跑巡航时预报的下雨概率到多少会被判禁飞？",
+      "top_k": 3
+    },
+    "fact": "70%",
+    "reference": "app/rules/mission_profiles.py#L81"
+  },
+  {
+    "id": "NP05",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-caution_humidity_percent",
+    "evidence": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航的相对湿度慎飞阈值是多少？",
+      "top_k": 3
+    },
+    "fact": "85%",
+    "reference": "app/rules/mission_profiles.py#L91"
+  },
+  {
+    "id": "NP06",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-caution_humidity_percent",
+    "evidence": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航空气特别潮，湿度达到百分之几才有慎飞提醒？",
+      "top_k": 3
+    },
+    "fact": "85%",
+    "reference": "app/rules/mission_profiles.py#L91"
+  },
+  {
+    "id": "NP07",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航的风速禁飞阈值是每小时多少公里？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L82"
+  },
+  {
+    "id": "NP08",
+    "group": "numeric_positive",
+    "expected": "numeric-cruise-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "跑巡航时风刮到多快系统会直接判禁飞？请给出风速数值。",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L82"
+  },
+  {
+    "id": "NP09",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_precip_mm",
+    "evidence": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检的逐小时降水量禁飞阈值是多少毫米？",
+      "top_k": 3
+    },
+    "fact": "0.25毫米",
+    "reference": "app/rules/mission_profiles.py#L102"
+  },
+  {
+    "id": "NP10",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_precip_mm",
+    "evidence": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "巡检设备时系统看的是雨量，这个值到几毫米会被拦下？",
+      "top_k": 3
+    },
+    "fact": "0.25毫米",
+    "reference": "app/rules/mission_profiles.py#L102"
+  },
+  {
+    "id": "NP11",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_pop_percent",
+    "evidence": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检降水概率到百分之几会禁飞？",
+      "top_k": 3
+    },
+    "fact": "65%",
+    "reference": "app/rules/mission_profiles.py#L103"
+  },
+  {
+    "id": "NP12",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_pop_percent",
+    "evidence": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "靠近设备做巡检，预报说可能下雨，这个几率得多高才算禁飞？",
+      "top_k": 3
+    },
+    "fact": "65%",
+    "reference": "app/rules/mission_profiles.py#L103"
+  },
+  {
+    "id": "NP13",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-caution_humidity_percent",
+    "evidence": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检的湿度达到多少会触发慎飞？",
+      "top_k": 3
+    },
+    "fact": "80%",
+    "reference": "app/rules/mission_profiles.py#L113"
+  },
+  {
+    "id": "NP14",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-caution_humidity_percent",
+    "evidence": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "不是问镜头怎么擦，设备巡检时相对湿度到百分之几就提示慎飞？",
+      "top_k": 3
+    },
+    "fact": "80%",
+    "reference": "app/rules/mission_profiles.py#L113"
+  },
+  {
+    "id": "NP15",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检的禁飞风速是多少 km/h？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L104"
+  },
+  {
+    "id": "NP16",
+    "group": "numeric_positive",
+    "expected": "numeric-inspection-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "inspection",
+      "query": "出去检查设备，系统设的那条风速禁飞线是每小时多少公里？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L104"
+  },
+  {
+    "id": "NP17",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_precip_mm",
+    "evidence": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "悬停拍摄时禁飞的小时降水量阈值是多少毫米？",
+      "top_k": 3
+    },
+    "fact": "0.2毫米",
+    "reference": "app/rules/mission_profiles.py#L124"
+  },
+  {
+    "id": "NP18",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_precip_mm",
+    "evidence": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "把机器定住拍照，系统按雨量判断禁飞的线画在几毫米？",
+      "top_k": 3
+    },
+    "fact": "0.2毫米",
+    "reference": "app/rules/mission_profiles.py#L124"
+  },
+  {
+    "id": "NP19",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_pop_percent",
+    "evidence": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "定点悬停拍摄的降水概率禁飞阈值是多少？",
+      "top_k": 3
+    },
+    "fact": "60%",
+    "reference": "app/rules/mission_profiles.py#L125"
+  },
+  {
+    "id": "NP20",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_pop_percent",
+    "evidence": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "要定点拍照，天气里下雨的可能性到百分之几会触发禁飞？",
+      "top_k": 3
+    },
+    "fact": "60%",
+    "reference": "app/rules/mission_profiles.py#L125"
+  },
+  {
+    "id": "NP21",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-caution_humidity_percent",
+    "evidence": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "定点悬停拍摄的相对湿度慎飞值是百分之多少？",
+      "top_k": 3
+    },
+    "fact": "80%",
+    "reference": "app/rules/mission_profiles.py#L135"
+  },
+  {
+    "id": "NP22",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-caution_humidity_percent",
+    "evidence": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "想让飞机悬在空中拍，只看湿度，多高就会进入慎飞档？",
+      "top_k": 3
+    },
+    "fact": "80%",
+    "reference": "app/rules/mission_profiles.py#L135"
+  },
+  {
+    "id": "NP23",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "悬停拍摄时风速达到多少公里每小时会判禁飞？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L126"
+  },
+  {
+    "id": "NP24",
+    "group": "numeric_positive",
+    "expected": "numeric-hover-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "hover",
+      "query": "做定点拍摄时，系统遇到多大的风速才会说禁飞？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L126"
+  },
+  {
+    "id": "NP25",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_precip_mm",
+    "evidence": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "测绘的小时降水量达到多少毫米会被判禁飞？",
+      "top_k": 3
+    },
+    "fact": "0.22毫米",
+    "reference": "app/rules/mission_profiles.py#L146"
+  },
+  {
+    "id": "NP26",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_precip_mm",
+    "evidence": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "做航测遇到雨，想知道内置规则每小时的雨量红线是多少毫米。",
+      "top_k": 3
+    },
+    "fact": "0.22毫米",
+    "reference": "app/rules/mission_profiles.py#L146"
+  },
+  {
+    "id": "NP27",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_pop_percent",
+    "evidence": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "低空测绘的降水概率要到百分之几才禁飞？",
+      "top_k": 3
+    },
+    "fact": "60%",
+    "reference": "app/rules/mission_profiles.py#L147"
+  },
+  {
+    "id": "NP28",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_pop_percent",
+    "evidence": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "航测时不问雨量，预报里下雨概率多高系统才会给禁飞？",
+      "top_k": 3
+    },
+    "fact": "60%",
+    "reference": "app/rules/mission_profiles.py#L147"
+  },
+  {
+    "id": "NP29",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-caution_humidity_percent",
+    "evidence": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "测绘相对湿度的慎飞阈值是多少？",
+      "top_k": 3
+    },
+    "fact": "78%",
+    "reference": "app/rules/mission_profiles.py#L157"
+  },
+  {
+    "id": "NP30",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-caution_humidity_percent",
+    "evidence": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "做测图的活，空气潮湿到百分之几会有慎飞提示？",
+      "top_k": 3
+    },
+    "fact": "78%",
+    "reference": "app/rules/mission_profiles.py#L157"
+  },
+  {
+    "id": "NP31",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "测绘的禁飞风速阈值是多少千米每小时？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L148"
+  },
+  {
+    "id": "NP32",
+    "group": "numeric_positive",
+    "expected": "numeric-survey-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "payload": {
+      "task_type": "survey",
+      "query": "做航测时系统用哪个风速数值判定禁飞，按每小时多少公里算？",
+      "top_k": 3
+    },
+    "fact": "25km/h",
+    "reference": "app/rules/mission_profiles.py#L148"
+  },
+  {
+    "id": "NP33",
+    "group": "numeric_positive",
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口扫描时长默认是多少小时？",
+      "top_k": 3
+    },
+    "fact": "72小时",
+    "reference": "app/schemas/recommendation.py#L42"
+  },
+  {
+    "id": "NP34",
+    "group": "numeric_positive",
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "求一段好天气，不手动填扫描时长的话系统会往后看几个小时？",
+      "top_k": 3
+    },
+    "fact": "72小时",
+    "reference": "app/schemas/recommendation.py#L42"
+  },
+  {
+    "id": "NP35",
+    "group": "numeric_positive",
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口的扫描时长最多可以设为多少小时？",
+      "top_k": 3
+    },
+    "fact": "168小时",
+    "reference": "app/schemas/recommendation.py#L42"
+  },
+  {
+    "id": "NP36",
+    "group": "numeric_positive",
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "一次查推荐时段，要是想多往后看一看，上限是几个小时？",
+      "top_k": 3
+    },
+    "fact": "168小时",
+    "reference": "app/schemas/recommendation.py#L42"
+  },
+  {
+    "id": "NP37",
+    "group": "numeric_positive",
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口的最短连续时长默认是几小时？",
+      "top_k": 3
+    },
+    "fact": "2小时",
+    "reference": "app/schemas/recommendation.py#L43"
+  },
+  {
+    "id": "NP38",
+    "group": "numeric_positive",
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "找个连着能飞的空当儿，没填最小窗口时默认要凑够几个小时？",
+      "top_k": 3
+    },
+    "fact": "2小时",
+    "reference": "app/schemas/recommendation.py#L43"
+  },
+  {
+    "id": "NP39",
+    "group": "numeric_positive",
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口的最短连续时长参数上限是多少小时？",
+      "top_k": 3
+    },
+    "fact": "24小时",
+    "reference": "app/schemas/recommendation.py#L43"
+  },
+  {
+    "id": "NP40",
+    "group": "numeric_positive",
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "payload": {
+      "task_type": "cruise",
+      "query": "自己填最小窗口的时候，最多能要求连续几个钟头？",
+      "top_k": 3
+    },
+    "fact": "24小时",
+    "reference": "app/schemas/recommendation.py#L43"
+  },
+  {
+    "id": "NN01",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "cruise",
+      "query": "巡航降水概率达到禁飞阈值后，必须等多少分钟才可以重新评估？",
+      "top_k": 3
+    },
+    "missing": "重评等待时长"
+  },
+  {
+    "id": "NN02",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "survey",
+      "query": "低空测绘湿度触发慎飞后，返航电量至少要留百分之几？",
+      "top_k": 3
+    },
+    "missing": "电量占比"
+  },
+  {
+    "id": "NN03",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "hover",
+      "query": "悬停拍摄风速达到禁飞阈值后，机身姿态误差上限是多少度？",
+      "top_k": 3
+    },
+    "missing": "姿态误差"
+  },
+  {
+    "id": "NN04",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检降水量达到禁飞阈值后，镜头要加热到多少摄氏度？",
+      "top_k": 3
+    },
+    "missing": "除雾温度"
+  },
+  {
+    "id": "NN05",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口的扫描时长超过上限后，系统自动重试间隔是多少小时？",
+      "top_k": 3
+    },
+    "missing": "重试间隔"
+  },
+  {
+    "id": "NN06",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "cruise",
+      "query": "推荐窗口最短连续时长设置好后，推荐结果缓存多少小时？",
+      "top_k": 3
+    },
+    "missing": "缓存时长"
+  },
+  {
+    "id": "NN07",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "inspection",
+      "query": "设备巡检相对湿度触发慎飞的场景中，镜头透光率最低为百分之几？",
+      "top_k": 3
+    },
+    "missing": "透光率"
+  },
+  {
+    "id": "NN08",
+    "group": "numeric_contrast",
+    "expected": null,
+    "evidence": [],
+    "payload": {
+      "task_type": "survey",
+      "query": "低空测绘风速达到禁飞阈值后，返航航速上限是多少公里每小时？",
+      "top_k": 3
+    },
+    "missing": "返航航速"
+  }
+]

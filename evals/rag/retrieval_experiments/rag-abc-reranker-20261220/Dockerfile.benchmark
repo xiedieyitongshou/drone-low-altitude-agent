@@ -1,0 +1,8 @@
+FROM opinion-backend:local-review AS deps
+USER root
+WORKDIR /usr/local/lib/python3.11/site-packages
+RUN mkdir /extra && cp -a onnxruntime* sentencepiece* sentence_transformers* google protobuf* flatbuffers* coloredlogs* humanfriendly* /extra/
+FROM drone-bge-bench:local-20261220
+COPY --from=deps /extra/ /usr/local/lib/python3.11/site-packages/
+ENV HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/hf OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+ENTRYPOINT ["python","-B","-u"]
