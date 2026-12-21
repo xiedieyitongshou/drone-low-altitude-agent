@@ -104,19 +104,19 @@ class LocalEmbeddingKnowledgeStore:
 
         control = read_control(self._snapshot.root)
         self._ensure_index()
-        index = self._load_index()
         chunks = [
             IndexedKnowledgeChunk(**item)
             for item in json.loads(self.documents_path.read_text(encoding="utf-8-sig"))
         ]
-        if len(chunks) != len(index.embeddings):
+        vectors = self._document_vectors(chunks)
+        if len(chunks) != len(vectors):
             raise ValueError("Embedding index/document count mismatch")
         query_embedding = self.provider.embed_texts([query_text])[0]
         if not query_embedding:
             return []
 
         scored_chunks: list[tuple[float, float, IndexedKnowledgeChunk]] = []
-        for chunk, embedding in zip(chunks, index.embeddings, strict=True):
+        for chunk, embedding in zip(chunks, vectors, strict=True):
             if not document_allowed(chunk.knowledge_id, access_context, control, self._snapshot.version):
                 continue
             if not is_document_retrievable(chunk.metadata, access_context, business_context, document_id=chunk.id):
@@ -152,6 +152,9 @@ class LocalEmbeddingKnowledgeStore:
     def _ensure_index(self) -> None:
         if not self.index_path.exists() or not self.documents_path.exists() or not self.metadata_path.exists():
             raise RuntimeError("知识索引版本不完整，请重新发布。")
+
+    def _document_vectors(self, chunks: list[IndexedKnowledgeChunk]) -> list[list[float]]:
+        return self._load_index().embeddings
 
     def _load_index(self) -> EmbeddingIndex:
         with self.index_path.open("rb") as file:

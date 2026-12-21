@@ -1,0 +1,7 @@
+# Optional local inference only. Install the CPU build of PyTorch first.
+torch==2.8.0+cpu
+transformers==4.57.6
+onnxruntime==1.20.1
+sentencepiece==0.2.0
+protobuf==7.36.2
+safetensors==0.8.0

@@ -1,0 +1,5 @@
+# Extend a freshly built application image without changing its default dependencies.
+FROM drone-rag-base:local
+COPY requirements-rag-bge.txt .
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu \
+    && pip install --no-cache-dir -r requirements-rag-bge.txt

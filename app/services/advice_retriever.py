@@ -6,6 +6,7 @@ from contextlib import nullcontext
 from app.services.run_observability import timed_stage, trace_summary
 from pathlib import Path
 
+from app.services import rag_bge, rag_e1_plus
 from app.schemas.advice import (
     AdviceRetrievalContext,
     AdviceSuggestion,
@@ -329,6 +330,12 @@ def _retrieve_knowledge_by_request(
             context=context, retrieval_status="fallback", retrieval_metadata=retrieval_metadata,
             retrieval_message="请补充查询所需的地区或适用日期。",
         )
+    e1_plus = rag_e1_plus.enabled()
+    question = payload.query
+    if e1_plus:
+        retrieval_metadata["pipeline"] = "e1_plus"
+        if question:
+            question = rag_e1_plus.normalize(question)
     query_text = build_knowledge_retrieval_query(
         task_type=context.task_type,
         overall_decision=context.overall_decision,
@@ -338,15 +345,18 @@ def _retrieve_knowledge_by_request(
         region=payload.region,
         province=payload.province,
         city=payload.city,
-        query=payload.query,
+        query=question,
     )
     try:
-        active_retriever = retriever or create_default_knowledge_retriever()
+        active_retriever = retriever or (
+            rag_bge.create_bge_retriever() if e1_plus else create_default_knowledge_retriever()
+        )
         retrieval_metadata["retriever"] = active_retriever.name
         if not payload.query:
             advice = retrieve_advice(context, business_context=business_context, access_context=access_context)
         candidate_limit = max(10, payload.top_k * 3)
         retrieval_metadata["candidate_limit"] = candidate_limit
+        pools = []
         for attempt in (1, 2):
             business_context.rejection_counts.clear()
             business_context.rejected_candidates.clear()
@@ -370,8 +380,18 @@ def _retrieve_knowledge_by_request(
                 else:
                     accepted.append(snippet)
             review_status = "not_needed"
-            if payload.query:
-                accepted, irrelevant, review_status = assess_candidate_relevance(payload.query, accepted, business_context)
+            if question:
+                if e1_plus:
+                    # Save only candidates that passed applicability, access and confidence checks.
+                    pools.append(accepted)
+                    accepted, irrelevant, review_status = assess_candidate_relevance(
+                        question, accepted, business_context, allow_llm=False,
+                    )
+                    if not accepted and attempt == 2:
+                        accepted, pool = rag_e1_plus.supplement(question, pools, access_context)
+                        retrieval_metadata["rerank_pool"] = pool
+                else:
+                    accepted, irrelevant, review_status = assess_candidate_relevance(question, accepted, business_context)
                 rejections.extend(irrelevant)
             reason = "accepted" if accepted else "no_candidates"
             status = "success" if accepted else decision.status
@@ -379,7 +399,9 @@ def _retrieve_knowledge_by_request(
                 reason, status = "insufficient_relevance", "no_answer"
             elif snippets and not decision.is_confident:
                 reason = "low_confidence"
-            elif business_context.rejection_counts:
+            # Preserve the legacy response when disabled. In E1+ rejected siblings
+            # do not invalidate an accepted lexical match or a recovered result.
+            elif business_context.rejection_counts and not (e1_plus and accepted):
                 reason = "no_applicable_knowledge"
             retrieval_metadata["reason_code"] = reason
             retrieval_metadata["attempts"].append({
@@ -389,9 +411,19 @@ def _retrieve_knowledge_by_request(
                 "filter_counts": dict(business_context.rejection_counts), "llm_review_status": review_status,
             })
             if accepted:
+                selected = accepted[:payload.top_k]
+                if e1_plus and payload.query:
+                    selected, evidence = rag_e1_plus.check_evidence(payload.query, selected)
+                    retrieval_metadata["evidence_check"] = evidence
+                    if not selected:
+                        retrieval_metadata["reason_code"] = "insufficient_numeric_evidence"
+                        return KnowledgeRetrievalResponse(
+                            context=context, retrieval_status="fallback", retrieval_metadata=retrieval_metadata,
+                            retrieval_message="当前知识库没有找到能支持所问数值的依据，请补充具体指标或查询条件。",
+                        )
                 return KnowledgeRetrievalResponse(
                     context=context, advice=advice,
-                    snippets=_mark_rag_attempt(accepted[:payload.top_k], attempt=attempt, query_rewritten=attempt == 2),
+                    snippets=_mark_rag_attempt(selected, attempt=attempt, query_rewritten=attempt == 2),
                     retrieval_status="success" if attempt == 1 else "rewritten_success",
                     retrieval_metadata=retrieval_metadata,
                 )
@@ -401,6 +433,12 @@ def _retrieve_knowledge_by_request(
                     warning_types=context.warning_types, warning_levels=context.warning_levels,
                 )
                 retrieval_metadata.update(query_rewritten=True, rewrite_query=query_text)
+    except rag_bge.BgeUnavailable as exc:
+        retrieval_metadata.update(reason_code="bge_unavailable", stage=str(exc), error_type=type(exc.__cause__).__name__)
+        return KnowledgeRetrievalResponse(
+            context=context, advice=advice, retrieval_status="error", retrieval_metadata=retrieval_metadata,
+            retrieval_message="本地知识检索模型暂时不可用，请联系管理员检查模型与依赖。",
+        )
     except (OSError, ValueError, TypeError, RuntimeError, EOFError, IndexError, pickle.UnpicklingError) as exc:
         retrieval_metadata.update(reason_code="retrieval_error", error_type=type(exc).__name__)
         return KnowledgeRetrievalResponse(

@@ -6,3 +6,4 @@ docs/evidence/session-reliability-20261121/*.log -whitespace
 app/services/semantic_parser_core.py text eol=lf
 
 evals/semantic_parser/suite.json text eol=lf
+app/services/rag_aliases.json text eol=lf

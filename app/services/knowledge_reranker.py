@@ -57,14 +57,19 @@ def query_content_terms(query: str, business_context: KnowledgeBusinessContext) 
     return terms
 
 
+def required_identifiers(query: str) -> set[str]:
+    return set(re.findall(r"(?<![a-z0-9_-])[a-z]+[a-z0-9_-]*\d[a-z0-9_-]*(?![a-z0-9_-])", query.lower()))
+
+
 @trace_context(llm_purpose="knowledge_relevance")
 def assess_candidate_relevance(
-    query: str, snippets: list[RetrievedKnowledgeSnippet], business_context: KnowledgeBusinessContext
+    query: str, snippets: list[RetrievedKnowledgeSnippet], business_context: KnowledgeBusinessContext,
+    *, allow_llm: bool = True,
 ) -> tuple[list[RetrievedKnowledgeSnippet], list[dict[str, object]], str]:
     from app.services.embedding_providers import SEMANTIC_EXPANSIONS
 
     terms = query_content_terms(query, business_context)
-    identifiers = set(re.findall(r"(?<![a-z0-9_-])[a-z]+[a-z0-9_-]*\d[a-z0-9_-]*(?![a-z0-9_-])", query.lower()))
+    identifiers = required_identifiers(query)
     accepted: list[RetrievedKnowledgeSnippet] = []
     rejected: list[dict[str, object]] = []
     uncertain: list[tuple[RetrievedKnowledgeSnippet, dict[str, object]]] = []
@@ -94,7 +99,7 @@ def assess_candidate_relevance(
 
     review_status = "not_needed"
     judgements: dict[str, CandidateRelevanceJudgement] = {}
-    if uncertain and is_llm_enabled():
+    if uncertain and allow_llm and is_llm_enabled():
         review_status = "unavailable"
         try:
             content = generate_text(
