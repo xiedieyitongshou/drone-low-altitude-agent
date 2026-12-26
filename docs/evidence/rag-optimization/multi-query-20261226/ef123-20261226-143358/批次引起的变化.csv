@@ -1,0 +1,11 @@
+﻿方案,题号,问题,常规8结论,常规8返回,交错4结论,交错4返回,混批8结论,混批8返回
+F,HN20,无人驾驶航空器飞行管理暂行条例里，违反飞行计划要求的罚款是哪一条第几款？,正确拒答,,正确拒答,,误放,policy-national-regulation-check-001::chunk-1
+F,HP02,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,核心命中,advice-thunderstorm-cancel-002::chunk-1,仅非核心,advice-thunderstorm-delay-001::chunk-1,核心命中,advice-thunderstorm-cancel-002::chunk-1
+F,HP07,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,仅非核心,advice-hover-sensitive-001::chunk-1,仅非核心,advice-hover-sensitive-001::chunk-2,仅非核心,advice-hover-sensitive-001::chunk-2
+F,NA4,广州无人机禁飞区的精确经纬度边界是什么？,误放,policy-guangzhou-controlled-airspace-001::chunk-1,正确拒答,,正确拒答,
+F,NP26,做航测遇到雨，想知道内置规则每小时的雨量红线是多少毫米。,核心命中,numeric-survey-prohibited_precip_mm::chunk-1,核心命中,numeric-survey-prohibited_precip_mm::chunk-1,误杀,
+F,P14,广州有场大型演唱会，场馆周边的航拍要看谁发布的消息？,核心命中,policy-guangzhou-controlled-airspace-001::chunk-1,核心命中,policy-guangzhou-controlled-airspace-001::chunk-1,误杀,
+F2,HP02,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,核心命中,advice-thunderstorm-cancel-002::chunk-1,仅非核心,advice-thunderstorm-delay-001::chunk-1,核心命中,advice-thunderstorm-cancel-002::chunk-1
+F2,HP07,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,仅非核心,advice-hover-sensitive-001::chunk-1,仅非核心,advice-hover-sensitive-001::chunk-2,仅非核心,advice-hover-sensitive-001::chunk-2
+F3,HP02,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,核心命中,advice-thunderstorm-cancel-002::chunk-1,仅非核心,advice-thunderstorm-delay-001::chunk-1,核心命中,advice-thunderstorm-cancel-002::chunk-1
+F3,HP07,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,仅非核心,advice-hover-sensitive-001::chunk-1,仅非核心,advice-hover-sensitive-001::chunk-2,仅非核心,advice-hover-sensitive-001::chunk-2
