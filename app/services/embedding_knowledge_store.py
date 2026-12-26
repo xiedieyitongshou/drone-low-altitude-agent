@@ -103,15 +103,11 @@ class LocalEmbeddingKnowledgeStore:
         from app.services.knowledge_runtime_control import document_allowed, read_control
 
         control = read_control(self._snapshot.root)
-        self._ensure_index()
-        chunks = [
-            IndexedKnowledgeChunk(**item)
-            for item in json.loads(self.documents_path.read_text(encoding="utf-8-sig"))
-        ]
+        chunks = self._read_documents()
         vectors = self._document_vectors(chunks)
         if len(chunks) != len(vectors):
             raise ValueError("Embedding index/document count mismatch")
-        query_embedding = self.provider.embed_texts([query_text])[0]
+        query_embedding = self._query_vector(query_text)
         if not query_embedding:
             return []
 
@@ -148,6 +144,17 @@ class LocalEmbeddingKnowledgeStore:
             )
             for score, rerank_boost, chunk in scored_chunks[:top_k]
         ]
+
+    def _query_vector(self, query_text: str) -> list[float]:
+        return self.provider.embed_texts([query_text])[0]
+
+    def _read_documents(self):
+        self._ensure_index()
+        chunks = [
+            IndexedKnowledgeChunk(**item)
+            for item in json.loads(self.documents_path.read_text(encoding="utf-8-sig"))
+        ]
+        return chunks
 
     def _ensure_index(self) -> None:
         if not self.index_path.exists() or not self.documents_path.exists() or not self.metadata_path.exists():

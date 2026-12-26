@@ -34,6 +34,7 @@ def supplement(
     query: str,
     pools: list[list[RetrievedKnowledgeSnippet]],
     access: KnowledgeAccessContext | None,
+    *, score_candidates=None,
 ) -> tuple[list[RetrievedKnowledgeSnippet], int | None]:
     """Only the first two failed lexical pools participate. Reuse scores within this request."""
     required = required_identifiers(query)
@@ -47,13 +48,18 @@ def supplement(
                 continue
             eligible.append(item)
             pairs.append((query, INDEX_LABELS.sub("", item.content).strip()))
-        unseen = list(dict.fromkeys(p for p in pairs if p not in scores))
-        if unseen:
-            scores.update(zip(unseen, rag_bge.models().rerank(unseen), strict=True))
         if not pairs:
             continue
-        best = max(range(len(pairs)), key=lambda i: scores[pairs[i]])
-        score = scores[pairs[best]]
+        if score_candidates is None:
+            unseen = list(dict.fromkeys(p for p in pairs if p not in scores))
+            if unseen:
+                scores.update(zip(unseen, rag_bge.models().rerank(unseen), strict=True))
+            values = [scores[pair] for pair in pairs]
+        else:
+            # Two documents may have identical body text but different associated questions.
+            values = score_candidates(pairs, eligible)
+        best = max(range(len(pairs)), key=values.__getitem__)
+        score = values[best]
         if score >= CUTOFF:
             item = eligible[best]
             return [

@@ -173,6 +173,10 @@ def test_agent_query_passes_original_question_and_city_to_rag(agent_api, monkeyp
     assert tool_input["query"] == query
     assert tool_input["city"] == "深圳"
     result = payload["result"]["tool_results"]["query_knowledge_snippets"]["data"]
+    from app.services import rag_ef1b
+    if rag_ef1b.enabled():
+        assert result["retrieval_metadata"]["pipeline"] == "ef1b"
+        assert result["retrieval_metadata"]["retriever"] == "hybrid"
     search_text = result["retrieval_metadata"]["attempts"][0]["query"]
     assert search_text == query
     assert result["retrieval_metadata"]["constraint_sources"]["city"] == "user_input"
@@ -388,3 +392,25 @@ def test_mixed_orchestration_modify_recomputes_state_from_session():
     assert result["tool_input"]["location"] == "广州"
     assert result["tool_input"]["date"] == "2026-08-03"
     assert response.agent_runtime["context_merge"]["modified_fields"] == ["location"]
+
+
+def test_ef1b_real_rerank_through_agent(agent_api):
+    from app.services import rag_ef1b
+
+    if not rag_ef1b.enabled():
+        pytest.skip("requires the optional Docker BGE runtime")
+    headers = _login(agent_api, "ef1b-knowledge")
+    query = "知识库，打雷闪电的时候，出发时间是不是该往后挪？"
+    response = agent_api.post("/agent/query", json={"query": query, "session_id": "ef1b"}, headers=headers)
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["intent"] == "knowledge" and payload["success"], payload.get("message")
+    data = payload["result"]["tool_results"]["query_knowledge_snippets"]["data"]
+    assert data["retrieval_metadata"]["pipeline"] == "ef1b"
+    assert data["snippets"], data["retrieval_metadata"]
+    first = data["snippets"][0]
+    assert first["metadata"]["relevance_method"] == "bge_onnx"
+    assert first["id"] == "advice-thunderstorm-delay-001"
+    trace = agent_api.get(f"/agent/traces/{payload['trace_id']}", headers=headers)
+    assert trace.status_code == 200
+    assert any(e["event_type"] == "tool_call" for e in trace.json()["events"])

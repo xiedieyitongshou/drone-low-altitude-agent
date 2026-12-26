@@ -1,0 +1,1722 @@
+{
+  "B1": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "route": [
+      null
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "B2": {
+    "reason": "accepted",
+    "returned": [
+      "advice-humidity-equipment-002::chunk-1",
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "route": [
+      null,
+      null
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "B3": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      null
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "B4": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1",
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      null,
+      null
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "B5": {
+    "reason": "accepted",
+    "returned": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "route": [
+      null
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "B6": {
+    "reason": "accepted",
+    "returned": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "route": [
+      null
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D01": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D02": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D03": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D04": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D05": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D06": {
+    "reason": "accepted",
+    "returned": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D07": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D08": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D09": {
+    "reason": "accepted",
+    "returned": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D10": {
+    "reason": "accepted",
+    "returned": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D11": {
+    "reason": "accepted",
+    "returned": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D12": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D13": {
+    "reason": "accepted",
+    "returned": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D14": {
+    "reason": "accepted",
+    "returned": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "D15": {
+    "reason": "accepted",
+    "returned": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "GZ": {
+    "reason": "accepted",
+    "returned": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1",
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical",
+      "lexical"
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "HN01": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN02": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN03": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5260113082597337
+    ],
+    "status": "rewritten_success"
+  },
+  "HN04": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN05": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN06": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5777645093673268
+    ],
+    "status": "rewritten_success"
+  },
+  "HN07": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN08": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN09": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN10": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN11": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN12": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN13": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN14": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "HN15": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN16": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN17": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN18": {
+    "reason": "accepted",
+    "returned": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8582466650939373
+    ],
+    "status": "rewritten_success"
+  },
+  "HN19": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN20": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN21": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN22": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN23": {
+    "reason": "accepted",
+    "returned": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8818843304690005
+    ],
+    "status": "rewritten_success"
+  },
+  "HN24": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HN25": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8566116199524871
+    ],
+    "status": "rewritten_success"
+  },
+  "HP01": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9917258082757447
+    ],
+    "status": "rewritten_success"
+  },
+  "HP02": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.7192792782644335
+    ],
+    "status": "rewritten_success"
+  },
+  "HP03": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9534804629834679
+    ],
+    "status": "rewritten_success"
+  },
+  "HP04": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9862203986363329
+    ],
+    "status": "rewritten_success"
+  },
+  "HP05": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9842538373223582
+    ],
+    "status": "rewritten_success"
+  },
+  "HP06": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9623426595758398
+    ],
+    "status": "rewritten_success"
+  },
+  "HP07": {
+    "reason": "accepted",
+    "returned": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8271497625318124
+    ],
+    "status": "rewritten_success"
+  },
+  "HP08": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.989554000248122
+    ],
+    "status": "rewritten_success"
+  },
+  "HP09": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9363756759645188
+    ],
+    "status": "rewritten_success"
+  },
+  "HP10": {
+    "reason": "accepted",
+    "returned": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9819292790107434
+    ],
+    "status": "rewritten_success"
+  },
+  "HP11": {
+    "reason": "accepted",
+    "returned": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9894850321712582
+    ],
+    "status": "rewritten_success"
+  },
+  "HP12": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8340477115071729
+    ],
+    "status": "rewritten_success"
+  },
+  "HP13": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8585315180651931
+    ],
+    "status": "rewritten_success"
+  },
+  "HP14": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9488634396897135
+    ],
+    "status": "rewritten_success"
+  },
+  "HP15": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8220733977943986
+    ],
+    "status": "rewritten_success"
+  },
+  "HP16": {
+    "reason": "accepted",
+    "returned": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9237694933173832
+    ],
+    "status": "rewritten_success"
+  },
+  "HP17": {
+    "reason": "accepted",
+    "returned": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.6686587670454347
+    ],
+    "status": "rewritten_success"
+  },
+  "HP18": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "HP19": {
+    "reason": "accepted",
+    "returned": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.7721166869955722
+    ],
+    "status": "rewritten_success"
+  },
+  "HP20": {
+    "reason": "accepted",
+    "returned": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.7418059441569351
+    ],
+    "status": "rewritten_success"
+  },
+  "HP21": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5776858534956915
+    ],
+    "status": "rewritten_success"
+  },
+  "HP22": {
+    "reason": "accepted",
+    "returned": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9102281549612689
+    ],
+    "status": "rewritten_success"
+  },
+  "HP23": {
+    "reason": "accepted",
+    "returned": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.6283365241616871
+    ],
+    "status": "rewritten_success"
+  },
+  "HP24": {
+    "reason": "accepted",
+    "returned": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.7600813250521627
+    ],
+    "status": "rewritten_success"
+  },
+  "HP25": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8102129962425879
+    ],
+    "status": "rewritten_success"
+  },
+  "NA1": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA2": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA3": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA4": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA5": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA6": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA7": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NA8": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN01": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN02": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN03": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN04": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN05": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN06": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN07": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NN08": {
+    "reason": "insufficient_numeric_evidence",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NP01": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9998408677760333
+    ],
+    "status": "rewritten_success"
+  },
+  "NP02": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9981370920718527
+    ],
+    "status": "rewritten_success"
+  },
+  "NP03": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9994423921004758
+    ],
+    "status": "rewritten_success"
+  },
+  "NP04": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9985763644720989
+    ],
+    "status": "rewritten_success"
+  },
+  "NP05": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP06": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9981505381984255
+    ],
+    "status": "rewritten_success"
+  },
+  "NP07": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9994106145451749
+    ],
+    "status": "rewritten_success"
+  },
+  "NP08": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9981655384176829
+    ],
+    "status": "rewritten_success"
+  },
+  "NP09": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP10": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9961778337411126
+    ],
+    "status": "rewritten_success"
+  },
+  "NP11": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9997191342639475
+    ],
+    "status": "rewritten_success"
+  },
+  "NP12": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9988994425252877
+    ],
+    "status": "rewritten_success"
+  },
+  "NP13": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP14": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9981623154739776
+    ],
+    "status": "rewritten_success"
+  },
+  "NP15": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP16": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9918147344772283
+    ],
+    "status": "rewritten_success"
+  },
+  "NP17": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP18": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9914721264209116
+    ],
+    "status": "rewritten_success"
+  },
+  "NP19": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP20": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9992292258546981
+    ],
+    "status": "rewritten_success"
+  },
+  "NP21": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9994687294055448
+    ],
+    "status": "rewritten_success"
+  },
+  "NP22": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9974474649262132
+    ],
+    "status": "rewritten_success"
+  },
+  "NP23": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9997910529722894
+    ],
+    "status": "rewritten_success"
+  },
+  "NP24": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9993144309033181
+    ],
+    "status": "rewritten_success"
+  },
+  "NP25": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9998309953429453
+    ],
+    "status": "rewritten_success"
+  },
+  "NP26": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5791693724957503
+    ],
+    "status": "rewritten_success"
+  },
+  "NP27": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9998106306623047
+    ],
+    "status": "rewritten_success"
+  },
+  "NP28": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9904057928954523
+    ],
+    "status": "rewritten_success"
+  },
+  "NP29": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP30": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9910026063782383
+    ],
+    "status": "rewritten_success"
+  },
+  "NP31": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9991173701238761
+    ],
+    "status": "rewritten_success"
+  },
+  "NP32": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9986281069743808
+    ],
+    "status": "rewritten_success"
+  },
+  "NP33": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9998940156324637
+    ],
+    "status": "rewritten_success"
+  },
+  "NP34": {
+    "reason": "insufficient_relevance",
+    "returned": [],
+    "route": [],
+    "scores": [],
+    "status": "fallback"
+  },
+  "NP35": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9998181581234465
+    ],
+    "status": "rewritten_success"
+  },
+  "NP36": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9717005298011812
+    ],
+    "status": "rewritten_success"
+  },
+  "NP37": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP38": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5980927080269476
+    ],
+    "status": "rewritten_success"
+  },
+  "NP39": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "NP40": {
+    "reason": "accepted",
+    "returned": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9055700771938147
+    ],
+    "status": "rewritten_success"
+  },
+  "P01": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.7816286259488967
+    ],
+    "status": "rewritten_success"
+  },
+  "P02": {
+    "reason": "accepted",
+    "returned": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.6979433400327348
+    ],
+    "status": "rewritten_success"
+  },
+  "P03": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.6664427313035688
+    ],
+    "status": "rewritten_success"
+  },
+  "P04": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9760392175321906
+    ],
+    "status": "rewritten_success"
+  },
+  "P05": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5877687113716599
+    ],
+    "status": "rewritten_success"
+  },
+  "P06": {
+    "reason": "accepted",
+    "returned": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9808575970748871
+    ],
+    "status": "rewritten_success"
+  },
+  "P07": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9936301978959243
+    ],
+    "status": "rewritten_success"
+  },
+  "P08": {
+    "reason": "accepted",
+    "returned": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9189766131873075
+    ],
+    "status": "rewritten_success"
+  },
+  "P09": {
+    "reason": "accepted",
+    "returned": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9841754907574177
+    ],
+    "status": "rewritten_success"
+  },
+  "P10": {
+    "reason": "accepted",
+    "returned": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8346704468184022
+    ],
+    "status": "rewritten_success"
+  },
+  "P11": {
+    "reason": "accepted",
+    "returned": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.8659321209308133
+    ],
+    "status": "rewritten_success"
+  },
+  "P12": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9854774087271135
+    ],
+    "status": "rewritten_success"
+  },
+  "P13": {
+    "reason": "accepted",
+    "returned": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.9708678704139966
+    ],
+    "status": "rewritten_success"
+  },
+  "P14": {
+    "reason": "accepted",
+    "returned": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.5275143862393785
+    ],
+    "status": "rewritten_success"
+  },
+  "P15": {
+    "reason": "accepted",
+    "returned": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "route": [
+      "bge_onnx"
+    ],
+    "scores": [
+      0.977579396471354
+    ],
+    "status": "rewritten_success"
+  },
+  "RAIN": {
+    "reason": "accepted",
+    "returned": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  },
+  "REG": {
+    "reason": "accepted",
+    "returned": [
+      "policy-registration-activation-001::chunk-1",
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical",
+      "lexical"
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "SZ1": {
+    "reason": "accepted",
+    "returned": [
+      "policy-shenzhen-airspace-check-001::chunk-1",
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical",
+      "lexical"
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "SZ2": {
+    "reason": "accepted",
+    "returned": [
+      "policy-shenzhen-airspace-check-001::chunk-1",
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "route": [
+      "lexical",
+      "lexical"
+    ],
+    "scores": [
+      null,
+      null
+    ],
+    "status": "success"
+  },
+  "WIND": {
+    "reason": "accepted",
+    "returned": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "route": [
+      "lexical"
+    ],
+    "scores": [
+      null
+    ],
+    "status": "success"
+  }
+}

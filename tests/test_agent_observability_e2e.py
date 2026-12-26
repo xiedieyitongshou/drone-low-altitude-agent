@@ -338,3 +338,28 @@ def test_legacy_fallback_shares_trace_and_saves_only_one_evaluation(traced_agent
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(TaskRequest)) == 1
     capture("legacy-fallback", response=payload, trace=trace)
+
+
+@pytest.mark.parametrize(("query", "tool"), [
+    ("广州未来72小时什么时候最适合航测", "recommend_flight_windows"),
+    ("广州明天什么时候最适合航测", "recommend_flight_windows"),
+    ("深圳、广州和珠海明天下午哪个更适合低空巡航", "compare_flight_locations"),
+])
+def test_weather_workflows_through_agent_api(traced_agent, query, tool):
+    client, _, _, transport = traced_agent
+    headers = login(client, "flight-flow")
+    response = client.post("/agent/query", json={"query": query}, headers=headers)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["success"], body.get("message")
+    assert body["result"]["tool_results"][tool]["data"]
+    assert any(path.endswith("/72h") for path in transport["calls"])
+    trace = client.get(f"/agent/traces/{body['trace_id']}", headers=headers).json()
+    assert_trace_complete(trace, user_id=body["user_id"])
+    if "未来72小时" in query:
+        assert body["warnings"] == ["未显式识别日期，已默认使用今天"]
+        assert trace["outcome"] == "degraded"
+    else:
+        assert trace["outcome"] == "success", body.get("warnings")
+    assert not body["agent_runtime"]["fallback_used"]
+    assert not any(stage["failures"] for stage in trace["timings"]["stages"].values())

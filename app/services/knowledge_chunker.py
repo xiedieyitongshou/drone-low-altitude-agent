@@ -18,12 +18,16 @@ class IndexedKnowledgeChunk:
     metadata: dict[str, object]
 
 
-def build_indexed_chunks(library: KnowledgeAdviceLibrary) -> list[IndexedKnowledgeChunk]:
+def build_indexed_chunks(library: KnowledgeAdviceLibrary, *, merge_sop_notes: bool = False) -> list[IndexedKnowledgeChunk]:
     documents = {document.id: document for document in build_indexed_documents(library)}
     chunks: list[IndexedKnowledgeChunk] = []
     for item in library.items:
         document = documents[item.id]
         chunk_texts = _chunk_item(item)
+        # Merge a standalone note only. Preserve actual multi-step procedures.
+        if (merge_sop_notes and item.knowledge_type.value == "sop" and item.notes
+                and chunk_texts == [item.advice_text.strip(), item.notes.strip()]):
+            chunk_texts = ["\n".join(chunk_texts)]
         for index, chunk_text in enumerate(chunk_texts):
             chunk_type = _chunk_type_for_knowledge(item.knowledge_type.value)
             chunk_id = f"{item.id}::chunk-{index + 1}"

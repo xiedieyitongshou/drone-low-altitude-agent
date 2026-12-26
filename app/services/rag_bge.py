@@ -88,6 +88,13 @@ class LocalBge:
                 self._snapshot_dir, self._vectors = directory, vectors
             return self._vectors
 
+    @lru_cache(maxsize=1)
+    def question_vectors(self, questions: tuple[str, ...]) -> list[list[float]]:
+        try:
+            return self._encode(list(questions))
+        except Exception as exc:
+            raise BgeUnavailable("question_embedding") from exc
+
     def rerank(self, pairs: list[tuple[str, str]]) -> list[float]:
         scores = []
         try:

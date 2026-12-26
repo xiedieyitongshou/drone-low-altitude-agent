@@ -6,7 +6,7 @@ from contextlib import nullcontext
 from app.services.run_observability import timed_stage, trace_summary
 from pathlib import Path
 
-from app.services import rag_bge, rag_e1_plus
+from app.services import rag_bge, rag_e1_plus, rag_ef1b
 from app.schemas.advice import (
     AdviceRetrievalContext,
     AdviceSuggestion,
@@ -330,10 +330,11 @@ def _retrieve_knowledge_by_request(
             context=context, retrieval_status="fallback", retrieval_metadata=retrieval_metadata,
             retrieval_message="请补充查询所需的地区或适用日期。",
         )
-    e1_plus = rag_e1_plus.enabled()
+    ef1b = rag_ef1b.enabled()
+    e1_plus = ef1b or rag_e1_plus.enabled()
     question = payload.query
     if e1_plus:
-        retrieval_metadata["pipeline"] = "e1_plus"
+        retrieval_metadata["pipeline"] = "ef1b" if ef1b else "e1_plus"
         if question:
             question = rag_e1_plus.normalize(question)
     query_text = build_knowledge_retrieval_query(
@@ -349,6 +350,7 @@ def _retrieve_knowledge_by_request(
     )
     try:
         active_retriever = retriever or (
+            rag_ef1b.create_retriever() if ef1b else
             rag_bge.create_bge_retriever() if e1_plus else create_default_knowledge_retriever()
         )
         retrieval_metadata["retriever"] = active_retriever.name
@@ -388,7 +390,10 @@ def _retrieve_knowledge_by_request(
                         question, accepted, business_context, allow_llm=False,
                     )
                     if not accepted and attempt == 2:
-                        accepted, pool = rag_e1_plus.supplement(question, pools, access_context)
+                        scorer = active_retriever.embedding_store.score_candidates if ef1b and retriever is None else None
+                        accepted, pool = rag_e1_plus.supplement(
+                            question, pools, access_context, score_candidates=scorer,
+                        )
                         retrieval_metadata["rerank_pool"] = pool
                 else:
                     accepted, irrelevant, review_status = assess_candidate_relevance(question, accepted, business_context)

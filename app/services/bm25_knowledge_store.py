@@ -58,6 +58,17 @@ class LocalBm25KnowledgeStore:
     def _build_index(self) -> int:
         library = self._load_library()
         chunks = build_indexed_chunks(library)
+        index = self.index_chunks(chunks)
+        with self.index_path.open("wb") as file:
+            pickle.dump(index, file)
+        self.documents_path.write_text(
+            json.dumps([chunk.__dict__ for chunk in chunks], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return len(chunks)
+
+    @staticmethod
+    def index_chunks(chunks: list[IndexedKnowledgeChunk]) -> Bm25Index:
         doc_tokens = [_tokenize_chunk(chunk) for chunk in chunks]
         doc_term_freqs = [dict(Counter(tokens)) for tokens in doc_tokens]
         doc_lengths = [len(tokens) for tokens in doc_tokens]
@@ -67,21 +78,13 @@ class LocalBm25KnowledgeStore:
             term: math.log(1 + (len(chunks) - frequency + 0.5) / (frequency + 0.5))
             for term, frequency in document_frequency.items()
         }
-        index = Bm25Index(
+        return Bm25Index(
             doc_tokens=doc_tokens,
             doc_term_freqs=doc_term_freqs,
             doc_lengths=doc_lengths,
             avg_doc_length=avg_doc_length,
             idf=idf,
         )
-
-        with self.index_path.open("wb") as file:
-            pickle.dump(index, file)
-        self.documents_path.write_text(
-            json.dumps([chunk.__dict__ for chunk in chunks], ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        return len(chunks)
 
     def retrieve(
         self,
@@ -105,12 +108,7 @@ class LocalBm25KnowledgeStore:
         from app.services.knowledge_runtime_control import document_allowed, read_control
 
         control = read_control(self._snapshot.root)
-        self._ensure_index()
-        index = self._load_index()
-        chunks = [
-            IndexedKnowledgeChunk(**item)
-            for item in json.loads(self.documents_path.read_text(encoding="utf-8-sig"))
-        ]
+        index, chunks = self._read_documents()
         if len(chunks) != len(index.doc_term_freqs) or len(chunks) != len(index.doc_lengths):
             raise ValueError("BM25 index/document count mismatch")
         query_tokens = tokenize_text(query_text)
@@ -149,6 +147,15 @@ class LocalBm25KnowledgeStore:
             )
             for score, rerank_boost, chunk in scored_chunks[:top_k]
         ]
+
+    def _read_documents(self):
+        self._ensure_index()
+        index = self._load_index()
+        chunks = [
+            IndexedKnowledgeChunk(**item)
+            for item in json.loads(self.documents_path.read_text(encoding="utf-8-sig"))
+        ]
+        return index, chunks
 
     def _ensure_index(self) -> None:
         if not self.index_path.exists() or not self.documents_path.exists():
