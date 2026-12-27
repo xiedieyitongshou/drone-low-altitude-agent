@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { queryAgent } from '../api/agent'
 import { AgentRuntimePanel } from '../components/AgentRuntimePanel'
 import { JsonDetails } from '../components/JsonDetails'
@@ -273,7 +274,7 @@ function AgentReadableAnswer({ response }: { response: AgentQueryResponse }) {
     )
   }
 
-  if (response.intent === 'evaluate' || toolName === 'evaluate_flight_risk') {
+  if (response.intent === 'evaluate' || toolName === 'evaluate_flight_risk' || toolName === 'evaluate_mission_task' || toolName === 'preflight_check_mission_task') {
     return <EvaluationAnswer response={response} payload={payload} explanation={explanation} />
   }
 
@@ -492,6 +493,35 @@ function HistoryAnswer({ payload, explanation }: { payload: Record<string, unkno
   )
 }
 
+function TaskNavigation({ response, disabled, select }: {
+  response: AgentQueryResponse
+  disabled: boolean
+  select: (input: string) => void
+}) {
+  const options = getRecordField(response.fallback, 'task_choices')
+  const batch = options?.batch
+  const history = response.fallback?.page === '/history'
+  const rows = Array.isArray(options?.items) ? options.items.filter(isRecord) : []
+  return (
+    <div className="agent-answer-panel">
+      <span>{rows.length ? '确认后继续原操作' : 'Agent 提示'}</span>
+      <p style={{ whiteSpace: 'pre-line' }}>{rows.length ? response.message.split('\n')[0] : response.message}</p>
+      {rows.length > 0 && typeof batch === 'string' && (
+        <ol>
+          {rows.map((row, index) => (
+            <li key={String(row.id)}>
+              <button type="button" disabled={disabled} onClick={() => select(`第${index + 1}个任务#${batch}`)}>
+                {String(row.title)} · {String(row.location)} · {String(row.date)} {String(row.start)}–{String(row.end)}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      <Link to={history ? '/history' : '/tasks'}>{history ? '查看历史记录' : '打开任务单'}</Link>
+    </div>
+  )
+}
+
 export function AgentPage() {
   const { user } = useAuth()
   const [pending] = useState(() => latestPendingSubmission<AgentQueryRequest>('agent.query', user?.id ?? ''))
@@ -510,7 +540,12 @@ export function AgentPage() {
     event.preventDefault()
     if (!user || isSubmitting) return
 
-    const trimmedQuery = query.trim()
+    await submitQuery(query)
+  }
+
+  async function submitQuery(input: string) {
+    if (!user || isSubmitting) return
+    const trimmedQuery = input.trim()
     if (!trimmedQuery) {
       return
     }
@@ -639,7 +674,7 @@ export function AgentPage() {
             <article className="message-card" key={message.id}>
               <div className="message-query">
                 <span>用户输入</span>
-                <p>{message.query}</p>
+                <p>{message.query.replace(/^(第\d+个任务)#[a-f0-9]{12}$/, '$1')}</p>
               </div>
 
               {message.error ? (
@@ -651,7 +686,11 @@ export function AgentPage() {
                     queryInput.current?.focus()
                     queryInput.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
                   }} />
-                  <AgentReadableAnswer response={message.response} />
+                  {message.response.fallback?.page ? (
+                    <TaskNavigation response={message.response}
+                      disabled={isSubmitting || message.response !== latestResponse || message.response.session_id !== sessionId.trim()}
+                      select={submitQuery} />
+                  ) : <AgentReadableAnswer response={message.response} />}
 
                   <div className="explanation-panel compact">
                     <span>运行说明</span>
@@ -668,7 +707,7 @@ export function AgentPage() {
                   </div>
 
                   <WarningPanel warnings={message.response.warnings} />
-                  <FallbackPanel response={message.response} />
+                  {!message.response.fallback?.page && <FallbackPanel response={message.response} />}
                   <TraceTimeline traceId={message.response.agent_runtime?.trace_id} />
                   <AgentRuntimePanel response={message.response} />
 

@@ -189,7 +189,8 @@ def parse_request(query: str, *, context: dict | None = None, reference_time=Non
 def merge_final_candidate(result: ParsedTaskRequest, *, prior_context: dict | None = None):
     from app.agent.context_manager import AgentContextMergeResult, resolve_invalidated_tools
     metadata = result.semantic_validation
-    sources = {k: "session" if v == "context" else "user_input" for k, v in metadata["field_sources"].items()}
+    source_names = {"context": "session", "task_search": "task_search"}
+    sources = {k: source_names.get(v, "user_input") for k, v in metadata["field_sources"].items()}
     for key in result.parsed:
         sources.setdefault(key, "user_input")
     # The semantic core already merged these values. Report the diff only,
@@ -246,6 +247,9 @@ def save_context(store, *, session_id, user_id, query, intent, parsed, metadata)
                                        "issues": deepcopy(metadata.get("diagnostics", {}).get("validation_issues", []))}
         store.set(session_id, record, user_id=user_id, title=query[:80])
         return
+    if metadata.get("task_binding"):
+        # A newly resolved operation starts without previous windows, drafts or search permissions.
+        previous = {}
     current = build_parser_context(previous) or {}
     state = advance_context(current, intent, parsed, metadata["status"])
     if parsed.get("task_id") and intent in core.TASK_ACTIONS | {"create_task"}:

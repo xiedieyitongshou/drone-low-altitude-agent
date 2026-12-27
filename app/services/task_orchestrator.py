@@ -659,7 +659,19 @@ def _orchestrate_task_query_with_agent_loop(
                           if semantic_parser.enabled() else build_agent_parser_context(session_context=cached_context, profile=profile))
     knowledge_city = cached_context.get("city") if cached_context else None
     try:
-        parsed_result = _parse_task_query(query, context=parser_context, defer_context_merge=True)
+        from app.services.task_reference import resolve, unsafe_inheritance
+        resolved = resolve(query, cached_context or {}, session_memory_store,
+                           ToolExecutionContext(user_id=normalized_user_id, db=db), session_id)
+        if isinstance(resolved, OrchestratorResponse):
+            return resolved
+        parsed_result = resolved or _parse_task_query(query, context=parser_context, defer_context_merge=True)
+        binding = (parsed_result.semantic_validation or {}).get("task_binding")
+        if not resolved and unsafe_inheritance(query, parsed_result):
+            return OrchestratorResponse(success=False, session_id=session_id, user_id=normalized_user_id,
+                intent=parsed_result.intent, target_endpoint="/agent/query", parsed={},
+                message="无法确认目标任务，请明确任务地点、创建日期和单项操作，或到任务单页面处理。",
+                fallback={"page": "/tasks", "missing_fields": ["task_id"]},
+                agent_runtime={"mode": "loop", "status": "needs_clarification", "fallback_used": False})
     except NaturalLanguageParseError as exc:
         return _handle_agent_parse_error(
             query=query,
@@ -713,7 +725,7 @@ def _orchestrate_task_query_with_agent_loop(
         missing_fields=context_result.missing_fields,
         parser_metadata=parsed_result.semantic_validation if semantic_parser.is_semantic(parsed_result.semantic_validation) else None,
     )
-    if semantic_parser.is_semantic(parsed_result.semantic_validation):
+    if not binding and semantic_parser.is_semantic(parsed_result.semantic_validation):
         from app.agent.guardrail import check_input_guardrail
         if check_input_guardrail(state).allowed:
             semantic_parser.save_context(session_memory_store, session_id=session_id, user_id=normalized_user_id, query=query,
@@ -727,8 +739,8 @@ def _orchestrate_task_query_with_agent_loop(
     loop_result = AgentLoop(fallback_handler=legacy_handler).run(
         state,
         context=ToolExecutionContext(user_id=normalized_user_id, tenant_id="public", role="user", db=db,
-                                     task_version=_trusted_task_version(cached_context, parsed_result.parsed),
-                                     has_recommended_windows=_trusted_task_windows(cached_context, parsed_result.parsed)),
+                                     task_version=binding["version"] if binding else _trusted_task_version(cached_context, parsed_result.parsed),
+                                     has_recommended_windows=not binding and _trusted_task_windows(cached_context, parsed_result.parsed)),
     )
     if isinstance(loop_result.fallback_result, OrchestratorResponse):
         return _with_agent_runtime_debug(
@@ -793,6 +805,9 @@ def _orchestrate_task_query_with_agent_loop(
         response.fallback = {"error_code": conflict.error_code, "retryable": False, "message": conflict.message}
     if parsed_result.intent == "knowledge" and context_result.field_sources.get("city") == "user_input":
         knowledge_city = session_parsed["city"]
+    if binding:
+        response.message = f"任务「{binding['title']}」 · {response.message}"
+        response.agent_runtime["task_binding"] = binding
     if loop_result.success:
         _save_completed_context(response, query=query, knowledge_city=knowledge_city)
     elif any(result.error_code in WEATHER_FAILURE_CODES for result in loop_result.final_state.tool_results.values()):

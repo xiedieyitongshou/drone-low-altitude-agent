@@ -279,6 +279,11 @@ def create_default_tool_registry() -> ToolRegistry:
         _explain_risk_rules,
     )
     registry.register(
+        ToolSpec(name="search_mission_tasks", description="Resolve the user's own task for a business operation.",
+                 side_effect="read_only", risk_level="low"),
+        _search_mission_tasks,
+    )
+    registry.register(
         ToolSpec(
             name="query_user_history",
             description="Query current user's conversation history by list or detail mode.",
@@ -414,6 +419,16 @@ def _retrieve_rag_advice(payload: dict[str, Any], context: ToolExecutionContext)
 
 def _explain_risk_rules(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
     return explain_risk_rules(payload)
+
+
+def _search_mission_tasks(payload, context):
+    from app.services.task_reference import search_owned
+
+    def call(db):
+        user = _get_current_tool_user(db, context)
+        return search_owned(db, user.id, payload)
+
+    return _with_tool_db(context, call)
 
 
 def _query_user_history(payload: dict[str, Any], context: ToolExecutionContext) -> Any:
