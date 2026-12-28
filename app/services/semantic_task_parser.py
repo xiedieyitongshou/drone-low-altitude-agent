@@ -25,17 +25,24 @@ CONTRACT = "semantic_v1"
 STATE_KEY = "_semantic_state"
 
 
+def v2_enabled() -> bool:
+    return os.getenv("NL_PARSER_STRATEGY", "").strip().lower() == "semantic_v2" and enabled()
+
+
 def enabled() -> bool:
-    return (os.getenv("NL_PARSER_STRATEGY", "legacy").strip().lower() == CONTRACT
+    return (os.getenv("NL_PARSER_STRATEGY", "legacy").strip().lower() in {CONTRACT, "semantic_v2"}
             and os.getenv("NL_PARSER_MODE", "rule").strip().lower() in {"llm", "hybrid"})
 
 
 def is_semantic(metadata: dict | None) -> bool:
-    return bool(metadata and metadata.get("contract") == CONTRACT)
+    return bool(metadata and metadata.get("contract") in {CONTRACT, "semantic_v2"})
 
 
 def build_parser_context(session_context: dict | None, profile=None) -> dict | None:
     source = session_context or {}
+    if v2_enabled():
+        from app.agent.context_resolution import project
+        return project(source)
     draft = source.get("_semantic_pending")
     if isinstance(draft, dict):
         reusable = assembly.allowed(draft["intent"]) | {"current_task_id", "task_id", "last_recommended_windows", "candidate_locations"}
@@ -73,6 +80,9 @@ def build_parser_context(session_context: dict | None, profile=None) -> dict | N
 def model_context(context: dict) -> dict:
     """Describe completed state as history; only a pending draft is active."""
     projected = deepcopy(context)
+    if v2_enabled():
+        projected.pop("request_id", None)
+        return projected
     if projected.get("intent") and not projected.get("pending_task_intent"):
         projected["previous_intent"] = projected.pop("intent")
     return projected
@@ -92,11 +102,14 @@ def _generate(query: str, context: dict, reference_time) -> dict:
     if not model or (not native and not key):
         raise RuntimeError("Semantic parser model configuration is incomplete")
     today = reference_time.date()
-    schema = core.output_schema()
+    protocol = core
+    if v2_enabled():
+        from app.agent import context_resolution as protocol
+    schema = protocol.output_schema()
     request = {"query": query, "context": model_context(context), "current_date": today.isoformat(),
                "relative_dates": {word: (today + timedelta(days=n)).isoformat() for n, word in enumerate(("今天", "明天", "后天", "大后天"))},
                "output_schema": schema}
-    messages = [{"role": "system", "content": core.PROMPT},
+    messages = [{"role": "system", "content": protocol.PROMPT},
                 {"role": "user", "content": json.dumps(request, ensure_ascii=False)}]
     if native:
         endpoint = base.removesuffix("/v1").removesuffix("/api") + "/api/chat"
@@ -134,19 +147,37 @@ def _generate(query: str, context: dict, reference_time) -> dict:
 
 def parse_request(query: str, *, context: dict | None = None, reference_time=None) -> ParsedTaskRequest:
     reference_time = reference_time or now_in_app_timezone()
-    metadata = {"contract": CONTRACT, "checks": [], "requires_clarification": False}
+    contract = "semantic_v2" if v2_enabled() else CONTRACT
+    metadata = {"contract": contract, "checks": [], "requires_clarification": False}
     if not isinstance(query, str) or not query.strip():
-        raise NaturalLanguageParseError("请输入具体请求。", missing_fields=["query"], parser_source=CONTRACT,
+        raise NaturalLanguageParseError("请输入具体请求。", missing_fields=["query"], parser_source=contract,
                                         semantic_validation={**metadata, "error_kind": "input"})
     try:
         raw = _generate(query, deepcopy(context or {}), reference_time)
     except Exception as exc:
         kind = "output_contract" if isinstance(exc, (json.JSONDecodeError, TypeError, ValueError)) else "transport"
-        raise NaturalLanguageParseError(str(exc), missing_fields=["intent"], parser_source=CONTRACT,
+        raise NaturalLanguageParseError(str(exc), missing_fields=["intent"], parser_source=contract,
                                         semantic_validation={**metadata, "error_kind": kind, "status": "failed"}) from exc
     diagnostics = {"rejected_fields": [], "current_date": reference_time.date().isoformat()}
     try:
-        parsed, sources, status = assembly.assemble(raw, query, deepcopy(context or {}), diagnostics=diagnostics)
+        if contract == "semantic_v2":
+            from app.agent.context_resolution import transition
+            parsed, sources, status = transition(raw, query, context or {}, diagnostics)
+            metadata.update(diagnostics["transition"])
+            if metadata.get("resume_search"):
+                from app.services.recommendation_language import parse_search_followup
+                followup = parse_search_followup(query, context)
+                if followup:
+                    fields = {k: v for k, v in followup.parsed.items() if k in {
+                        "task_id", "search_id", "search_revision", "expected_version", "allow_location_change",
+                        "candidate_locations", "location", "date", "start_time", "end_time", "task_type"}}
+                    sources = {k: "context" if (context or {}).get(k) == v else "query" for k,v in fields.items()}
+                    metadata.update(action="resume_search", status="ready", field_sources=sources,
+                                    missing_fields=[], preserve=False, clarification_message=None)
+                    return ParsedTaskRequest(followup.intent, followup.target_endpoint, fields, [], context_used=True,
+                                             parser_source=contract, semantic_validation=metadata)
+        else:
+            parsed, sources, status = assembly.assemble(raw, query, deepcopy(context or {}), diagnostics=diagnostics)
         # Validate the final project contract without taking Pydantic's implicit
         # location/locations copying back into the already assembled payload.
         from app.services.llm_task_parser import LLMParsedTaskPayload
@@ -154,7 +185,7 @@ def parse_request(query: str, *, context: dict | None = None, reference_time=Non
     except (core.ParseFailure, ValueError, TypeError) as exc:
         domain = any(s in str(exc) for s in ("Invalid clock", "End time must", "positive integer", "out of range", "month must", "day must", "hour must", "Invalid isoformat", "does not match format"))
         kind = "business_value" if domain and not isinstance(exc, ValidationError) else "output_contract"
-        raise NaturalLanguageParseError(str(exc), missing_fields=["intent"], parser_source=CONTRACT,
+        raise NaturalLanguageParseError(str(exc), missing_fields=["intent"], parser_source=contract,
                                         semantic_validation={**metadata, "error_kind": kind, "status": "rejected", "diagnostics": diagnostics}) from exc
     intent = parsed.pop("intent") or "unknown"
     missing = parsed.pop("missing_fields")
@@ -182,7 +213,7 @@ def parse_request(query: str, *, context: dict | None = None, reference_time=Non
     route = get_business_route(intent)
     return ParsedTaskRequest(intent, route.target_endpoint if route else "/agent/query", parsed, [],
                              context_used=any(v == "context" for v in sources.values()),
-                             parser_source=CONTRACT, semantic_validation=metadata)
+                             parser_source=contract, semantic_validation=metadata)
 
 
 @timed_stage("context_merge")
@@ -228,6 +259,9 @@ def advance_context(context: dict, intent: str, parsed: dict, status: str) -> di
 def save_context(store, *, session_id, user_id, query, intent, parsed, metadata):
     if not session_id or not is_semantic(metadata):
         return
+    if metadata["contract"] == "semantic_v2":
+        from app.agent.context_resolution import save
+        return save(store, session_id, user_id, query, intent, parsed, metadata)
     if metadata.get("status") not in {"ready", "needs_clarification"}:
         return
     if intent == "knowledge":

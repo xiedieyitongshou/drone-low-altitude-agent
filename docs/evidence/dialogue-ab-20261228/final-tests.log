@@ -1,0 +1,28 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 82%]
+...........................................................              [100%]
+=============================== warnings summary ===============================
+tests/test_task_reference.py::test_unique_switches_owner_and_clears_windows
+tests/test_task_reference.py::test_multi_select
+tests/test_task_reference.py::test_candidate_batch_and_explicit_window_are_distinct
+tests/test_mission_task_versioning.py::test_agent_retry_after_interrupted_commit_cannot_upgrade_its_bound_version
+  /usr/local/lib/python3.11/site-packages/pydantic/main.py:475: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='request', input_value=1, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='request', input_value=1, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='request', input_value=2, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='request', input_value=2, input_type=int])
+    return self.__pydantic_serializer__.to_python(
+
+tests/test_mission_task_versioning.py::test_switching_tasks_cannot_reuse_the_previous_tasks_window_list[False]
+tests/test_mission_task_versioning.py::test_switching_tasks_cannot_reuse_the_previous_tasks_window_list[True]
+  /usr/local/lib/python3.11/site-packages/pydantic/main.py:475: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='request', input_value=2, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='request', input_value=2, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `str` - serialized value may not be as expected [field_name='request', input_value=3, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `bool` - serialized value may not be as expected [field_name='request', input_value=3, input_type=int])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+347 passed, 6 warnings in 74.87s (0:01:14)

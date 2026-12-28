@@ -665,8 +665,26 @@ def _orchestrate_task_query_with_agent_loop(
         if isinstance(resolved, OrchestratorResponse):
             return resolved
         parsed_result = resolved or _parse_task_query(query, context=parser_context, defer_context_merge=True)
+        meta = parsed_result.semantic_validation or {}
+        if semantic_parser.v2_enabled() and meta.get("lookup"):
+            resolved = resolve(query, cached_context or {}, session_memory_store,
+                               ToolExecutionContext(user_id=normalized_user_id, db=db), session_id,
+                               structured=(meta["lookup"]["intent"], meta["lookup"]["filters"]))
+            if isinstance(resolved, OrchestratorResponse):
+                resolved.parser_source = "semantic_v2"
+                resolved.semantic_validation = {
+                    **meta, "status": "ready" if resolved.success else "needs_clarification",
+                    "requires_clarification": not resolved.success,
+                    "missing_fields": [] if resolved.success else ["task_id"],
+                    "field_sources": {"task_id": "task_search"} if resolved.success else {},
+                }
+                return resolved
+            resolved.semantic_validation["raw_action"] = meta["raw_action"]
+            resolved.semantic_validation["action"] = "switch"
+            resolved.parser_source = "semantic_v2"
+            parsed_result = resolved
         binding = (parsed_result.semantic_validation or {}).get("task_binding")
-        if not resolved and unsafe_inheritance(query, parsed_result):
+        if not semantic_parser.v2_enabled() and not resolved and unsafe_inheritance(query, parsed_result):
             return OrchestratorResponse(success=False, session_id=session_id, user_id=normalized_user_id,
                 intent=parsed_result.intent, target_endpoint="/agent/query", parsed={},
                 message="无法确认目标任务，请明确任务地点、创建日期和单项操作，或到任务单页面处理。",
@@ -727,6 +745,10 @@ def _orchestrate_task_query_with_agent_loop(
     )
     if not binding and semantic_parser.is_semantic(parsed_result.semantic_validation):
         from app.agent.guardrail import check_input_guardrail
+        if semantic_parser.v2_enabled() and observation:
+            observation.emit("state_update", metadata={"source": "context_transition", **{
+                k: meta.get(k) for k in ("raw_action", "action", "field_sources", "cleared_fields",
+                                         "invalidated_fields", "clarification_reason", "missing_fields")}})
         if check_input_guardrail(state).allowed:
             semantic_parser.save_context(session_memory_store, session_id=session_id, user_id=normalized_user_id, query=query,
                                          intent=parsed_result.intent, parsed=parsed_result.parsed, metadata=parsed_result.semantic_validation)
@@ -810,7 +832,7 @@ def _orchestrate_task_query_with_agent_loop(
         response.agent_runtime["task_binding"] = binding
     if loop_result.success:
         _save_completed_context(response, query=query, knowledge_city=knowledge_city)
-    elif any(result.error_code in WEATHER_FAILURE_CODES for result in loop_result.final_state.tool_results.values()):
+    elif not semantic_parser.v2_enabled() and any(result.error_code in WEATHER_FAILURE_CODES for result in loop_result.final_state.tool_results.values()):
         _save_weather_retry_context(response, cached_context=cached_context, query=query)
     return _with_conversation_record(query=query, user_id=normalized_user_id, response=response)
 
@@ -861,7 +883,9 @@ def _handle_agent_parse_error(
         if isinstance(loop_result.output, dict):
             loop_result.output.update(message=str(error), error_code="SEMANTIC_VALIDATION_REQUIRED")
 
-    if semantic_blocked:
+    if semantic_parser.v2_enabled():
+        loop_result.message = "未能可靠解析本轮输入，请重新描述。之前的任务未变更。"
+    elif semantic_blocked:
         # An action/identity conflict must not replace the trusted current task.
         # For field corrections keep only validated values, without letting an
         # older completed value refill the field that still needs clarification.
@@ -1158,6 +1182,8 @@ def _parse_task_query(
     query: str, *, context: dict[str, object] | None = None, defer_context_merge: bool = False
 ) -> ParsedTaskRequest:
     from app.services.recommendation_language import search_options, without_candidates, parse_search_followup, DURATION_PATTERN
+    if semantic_parser.v2_enabled():
+        return semantic_parser.parse_request(query, context=context, reference_time=now_in_app_timezone())
     followup = parse_search_followup(query, context)
     if followup:
         return followup

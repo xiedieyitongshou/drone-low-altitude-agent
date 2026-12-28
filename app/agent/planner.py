@@ -145,7 +145,7 @@ def _resolve_missing_fields(state: AgentState) -> list[str]:
 
 def _route_input(state, route):
     payload = build_route_tool_input(route, state.task_draft)
-    if state.parser_metadata.get("contract") == "semantic_v1":
+    if state.parser_metadata.get("contract") in {"semantic_v1", "semantic_v2"}:
         from app.services.semantic_task_parser import execution_payload
         payload = execution_payload(route.intent, payload, state.parser_metadata)
     return payload

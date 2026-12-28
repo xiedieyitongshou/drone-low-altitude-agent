@@ -104,7 +104,9 @@ def mark_parsed(
         if value in (None, "") or (value == [] and field_name not in {"warning_types", "warning_levels"}):
             continue
         task_draft[field_name] = value
-        confirmed_fields.add(field_name)
+        meta = parser_metadata or {}
+        if meta.get("contract") != "semantic_v2" or meta.get("field_sources", {}).get(field_name) == "query":
+            confirmed_fields.add(field_name)
 
     next_missing_fields = list(missing_fields or [])
     next_status = AgentStatus.NEEDS_CLARIFICATION if next_missing_fields else AgentStatus.READY_TO_PLAN

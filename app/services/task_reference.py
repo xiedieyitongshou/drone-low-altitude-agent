@@ -114,14 +114,14 @@ def unsafe_inheritance(query, parsed):
     return bool(prefix.strip())
 
 
-def resolve(query, cached, store, execution, session_id):
+def resolve(query, cached, store, execution, session_id, *, structured=None):
     from app.agent.business_routes import get_business_route
     from app.agent.executor import ToolExecutor
     from app.agent.guardrail import check_input_guardrail
     from app.agent.state import initialize_state
     from app.services.nl_parser import ParsedTaskRequest
     from app.services.run_observability import current_observation
-    from app.services.semantic_task_parser import CONTRACT, enabled
+    from app.services.semantic_task_parser import CONTRACT, enabled, v2_enabled
 
     text = re.sub(r"\s+", "", query).rstrip("。！？!?")
     pending = cached.get(PENDING)
@@ -148,7 +148,11 @@ def resolve(query, cached, store, execution, session_id):
 
         return reply("请在任务单页面浏览和查看详情。")
     selected = None
-    if choice and (pending or choice[2] or "任务" in text):
+    if v2_enabled() and pending and cached.get("last_recommended_windows") and choice and not choice[2] and "任务" not in text:
+        return reply("请明确选择候选任务还是推荐窗口。", options=pending)
+    if structured:
+        intent, filters = structured
+    elif choice and (pending or choice[2] or "任务" in text):
         if not pending or time.time() >= pending["expires"] or (choice[2] and choice[2] != pending["batch"]):
             return reply("任务候选已失效，请重新描述要处理的任务。")
         intent = pending["intent"]
@@ -159,6 +163,8 @@ def resolve(query, cached, store, execution, session_id):
         filters = {"id": selected["id"]}
     else:
         try:
+            if v2_enabled():
+                return None
             parsed = parse_reference(text)
         except ValueError:
             return reply("任务日期无效，请核对日期。")
@@ -192,6 +198,8 @@ def resolve(query, cached, store, execution, session_id):
         observation.emit("state_update", metadata={"source": "task_search", "match_count_capped": len(rows),
                          "selected": selected is not None})
     if not rows:
+        if structured and session_id:
+            store.set(session_id, {"intent": "unknown"}, user_id=user_id, title=query[:80])
         return reply("没有匹配的任务。请核对地点、任务类型或日期后重新描述。")
     if len(rows) > 5:
         return reply("匹配超过五张任务单，请补充地点、类型或创建日期缩小范围。")
@@ -212,7 +220,21 @@ def resolve(query, cached, store, execution, session_id):
         conflict = reply("当前任务已被修改，请核对后重新操作。", error="TASK_VERSION_CONFLICT")
         conflict.parsed["task_id"] = row["id"]
         return conflict
-    metadata = {"contract": CONTRACT, "action": "task", "status": "ready", "missing_fields": [],
+    # Changing the bound object must not itself trigger a versioned action.
+    old_id = cached.get("current_task_id") or cached.get("task_id")
+    changed_target = v2_enabled() and old_id is not None and old_id != row["id"]
+    if intent == "view_task" or changed_target:
+        if not session_id:
+            return reply("请在同一会话中选择任务后继续。")
+        store.set(session_id, {"intent": "view_task", "task_id": row["id"], "current_task_id": row["id"],
+                               "current_task_version": row["version"], "location": row["location"],
+                               "date": row["date"], "start_time": row["start"], "end_time": row["end"],
+                               "task_type": row["task_type"]}, user_id=user_id, title=query[:80])
+        return OrchestratorResponse(success=True, user_id=user_id, session_id=session_id, intent="view_task",
+            target_endpoint="/agent/query", parsed={"task_id": row["id"]}, parser_source="semantic_v2",
+            message=f"已定位任务：{row['title']}（{row['location']} {row['date']} {row['start']}）。"
+                    "如需评估或推荐窗口，请说明要执行的操作。")
+    metadata = {"contract": "semantic_v2" if v2_enabled() else CONTRACT, "action": "task", "status": "ready", "missing_fields": [],
                 "requires_clarification": False, "field_sources": {"task_id": "task_search"},
                 "task_binding": {"version": row["version"], "title": row["title"],
                                  "source": "candidate" if selected else "search"}}

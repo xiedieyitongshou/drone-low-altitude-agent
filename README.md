@@ -162,6 +162,7 @@ LLM_PROVIDER=deepseek
 LLM_MODEL=deepseek-v4-flash
 DEEPSEEK_API_KEY=your_deepseek_api_key
 NL_PARSER_MODE=hybrid
+NL_PARSER_STRATEGY=semantic_v2
 ```
 
 Docker 镜像中不写 API Key。`Dockerfile` 只提供无密钥默认值，实际运行时由 `docker-compose.yml` 从宿主机 `.env` 注入：
@@ -172,6 +173,8 @@ LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
 LLM_API_KEY: ${LLM_API_KEY:-}
 DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
 ```
+
+启用 hybrid 或 llm 后，Compose 默认使用 `semantic_v2` 处理 `/agent/query` 的草稿、复制与任务切换。回退时将 `.env` 的 `NL_PARSER_STRATEGY` 改为 `semantic_v1`，用原部署的 Compose 文件组合重新创建 app 容器，并开启新会话验证。仅重启进程不会刷新容器环境。独立的 `/nl/parse` 不用于验证这个开关。详见[多轮对照与回退注意事项](docs/evidence/dialogue-ab-20261228/README.md)。
 
 因此 Docker 实例可以调用 DeepSeek 的前提是：启动容器前 `.env` 已写入 `LLM_ENABLED=true`、`NL_PARSER_MODE=hybrid` 和有效的 `DEEPSEEK_API_KEY`。不要把真实 API Key 写入 `Dockerfile`、README 或 Git 仓库。
 
