@@ -421,6 +421,8 @@ def _to_document(item: KnowledgeAdviceItem) -> IndexedKnowledgeDocument:
         "priority": item.priority.value,
         "action_type": item.action_type.value if item.action_type else None,
         "keywords": item.keywords,
+        "spoken_questions": item.spoken_questions,
+        "topic_tags": item.topic_tags,
     }
     content = "\n".join(
         [

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
+  suggestKnowledgeQuestions,
   createAdminKnowledge,
   getAdminKnowledgeRetrievalControl,
   listAdminKnowledge,
@@ -34,6 +35,8 @@ type FormState = {
   warning_types: string
   warning_levels: string
   decision_scopes: string
+  tags: string
+  questions: string
   keywords: string
   visibility: KnowledgeVisibility
   tenant_id: string
@@ -61,6 +64,8 @@ const emptyForm: FormState = {
   warning_types: '',
   warning_levels: '',
   decision_scopes: '',
+  tags: '',
+  questions: '',
   keywords: '',
   visibility: 'public',
   tenant_id: 'public',
@@ -367,6 +372,7 @@ export function AdminKnowledgePage() {
                   <td>
                     <strong>{document.title}</strong>
                     <small>{document.knowledge_type} / {document.version}</small>
+                    {Array.isArray(document.metadata?.topic_tags) && <small>{document.metadata.topic_tags.join(' · ')}</small>}
                   </td>
                   <td>
                     <StatusBadge value={document.review_status} />
@@ -490,6 +496,14 @@ export function AdminKnowledgePage() {
   )
 }
 
+function questionLines(text: string) {
+  return [...new Set(text.split(/\r?\n/).map(q => q.trim()).filter(Boolean))]
+}
+
+function tagList(text: string) {
+  return [...new Set(splitCsv(text.replaceAll('，', ',')))]
+}
+
 function KnowledgeEditor({
   form,
   isSaving,
@@ -503,6 +517,22 @@ function KnowledgeEditor({
   onReset: () => void
   onSave: () => void
 }) {
+  const [generating, setGenerating] = useState(false)
+  const [preview, setPreview] = useState<{ source: string, questions: string[], error?: string }>()
+  const source = JSON.stringify([form.id, form.title, form.content])
+  const tags = tagList(form.tags)
+  const questions = questionLines(form.questions)
+  async function generate() {
+    setGenerating(true)
+    setPreview(undefined)
+    try {
+      setPreview({ source, questions: await suggestKnowledgeQuestions(form.title, form.content) })
+    } catch {
+      setPreview({ source, questions: [], error: '生成失败，请检查模型配置或稍后重试。仍可手动填写。' })
+    } finally {
+      setGenerating(false)
+    }
+  }
   return (
     <form
       className="knowledge-editor"
@@ -525,6 +555,37 @@ function KnowledgeEditor({
         <span>内容</span>
         <textarea value={form.content} onChange={(event) => onChange({ ...form, content: event.target.value })} required />
       </label>
+      <label>
+        <span>主题标签 · 最多 12 个</span>
+        <input value={form.tags} placeholder="选择下方标签，或输入自定义标签，用逗号分隔"
+          onChange={event => onChange({ ...form, tags: event.target.value })} />
+      </label>
+      <div className="knowledge-options">
+        {['政策', '知识', '规章制度', '操作流程', '常见问题'].map(tag => (
+          <button type="button" key={tag} aria-pressed={tags.includes(tag)}
+            onClick={() => onChange({ ...form, tags: (tags.includes(tag)
+              ? tags.filter(t => t !== tag) : [...tags, tag]).join('，') })}>{tag}</button>
+        ))}
+      </div>
+      <label>
+        <span>口语问法 · 每行一句（{questions.length}/10）</span>
+        <textarea placeholder="例如：风太大了还能巡检吗？" value={form.questions}
+          onChange={event => onChange({ ...form, questions: event.target.value })} />
+      </label>
+      <small>生成时会将标题和正文发送给已配置的模型。点击候选问法添加，可继续编辑，保存后生效。</small>
+      <div className="knowledge-options">
+        <button type="button" className="secondary-button" onClick={generate}
+          disabled={generating || isSaving || !form.content.trim() || form.content.length > 12000 || form.title.length > 500}>
+          {generating ? '生成中…' : 'AI 生成问法'}
+        </button>
+        {(form.content.length > 12000 || form.title.length > 500) && <small>生成限标题 500 字、正文 12000 字</small>}
+        {preview?.source === source && (preview.error || preview.questions.map(q => (
+          <button type="button" key={q} disabled={questions.includes(q) || questions.length >= 10}
+            onClick={() => onChange({ ...form, questions: [...questions, q].join('\n') })}>
+            {questions.includes(q) ? '已添加' : '＋'} {q}
+          </button>
+        )))}
+      </div>
       <div className="knowledge-editor-grid">
         <label>
           <span>知识类型</span>
@@ -573,7 +634,7 @@ function KnowledgeEditor({
         <TextInput label="任务类型" value={form.task_types} onChange={(value) => onChange({ ...form, task_types: value })} />
         <TextInput label="risk_tags" value={form.risk_tags} onChange={(value) => onChange({ ...form, risk_tags: value })} />
         <TextInput label="warning_types" value={form.warning_types} onChange={(value) => onChange({ ...form, warning_types: value })} />
-        <TextInput label="keywords" value={form.keywords} onChange={(value) => onChange({ ...form, keywords: value })} />
+        <TextInput label="关键词" value={form.keywords} onChange={(value) => onChange({ ...form, keywords: value })} />
       </div>
       <div className="knowledge-editor-grid">
         <TextInput label="warning_levels" value={form.warning_levels} onChange={(value) => onChange({ ...form, warning_levels: value })} />
@@ -588,7 +649,7 @@ function KnowledgeEditor({
         <TextInput label="来源 URL" value={form.source_url} onChange={(value) => onChange({ ...form, source_url: value })} />
       </div>
       <label>
-        <span>metadata JSON</span>
+        <span>其他元数据 JSON</span>
         <textarea value={form.metadata} onChange={(event) => onChange({ ...form, metadata: event.target.value })} />
       </label>
       <label className="checkbox-label">
@@ -626,6 +687,7 @@ function toBooleanFilter(value: string): boolean | '' {
 }
 
 function toFormState(document: KnowledgeDocument): FormState {
+  const { topic_tags, spoken_questions, ...other } = document.metadata ?? {}
   return {
     id: document.id,
     title: document.title,
@@ -640,6 +702,8 @@ function toFormState(document: KnowledgeDocument): FormState {
     warning_types: document.warning_types.join(', '),
     warning_levels: document.warning_levels.join(', '),
     decision_scopes: document.decision_scopes.join(', '),
+    tags: Array.isArray(topic_tags) ? topic_tags.join('，') : '',
+    questions: Array.isArray(spoken_questions) ? spoken_questions.join('\n') : '',
     keywords: document.keywords.join(', '),
     visibility: document.visibility,
     tenant_id: document.tenant_id,
@@ -651,11 +715,19 @@ function toFormState(document: KnowledgeDocument): FormState {
     expires_at: document.expires_at ?? '',
     source: document.source ?? '',
     source_url: document.source_url ?? '',
-    metadata: JSON.stringify(document.metadata ?? {}, null, 2),
+    metadata: JSON.stringify(other, null, 2),
   }
 }
 
 function buildPayload(form: FormState): KnowledgeDocumentPayload {
+  const metadata = JSON.parse(form.metadata || '{}')
+  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) throw new Error('其他元数据必须是 JSON 对象')
+  const tags = tagList(form.tags)
+  const questions = questionLines(form.questions)
+  if (tags.length > 12 || tags.some(t => t.length > 32)) throw new Error('最多 12 个标签，每个不超过 32 字')
+  if (questions.length > 10 || questions.some(q => q.length > 120)) throw new Error('最多 10 个问法，每个不超过 120 字')
+  if (tags.length) metadata.topic_tags = tags
+  if (questions.length) metadata.spoken_questions = questions
   return {
     title: form.title.trim(),
     content: form.content.trim(),
@@ -681,7 +753,7 @@ function buildPayload(form: FormState): KnowledgeDocumentPayload {
     expires_at: nullableText(form.expires_at),
     source: nullableText(form.source),
     source_url: nullableText(form.source_url),
-    metadata: JSON.parse(form.metadata || '{}') as KnowledgeDocumentPayload['metadata'],
+    metadata,
   }
 }
 

@@ -150,3 +150,8 @@ function cleanParams<T extends Record<string, unknown>>(params: T) {
     Object.entries(params).filter(([, value]) => value !== '' && value !== undefined && value !== null),
   )
 }
+
+export async function suggestKnowledgeQuestions(title: string, content: string) {
+  const response = await apiClient.post<{ questions: string[] }>('/admin/knowledge/suggest-questions', { title, content })
+  return response.data.questions
+}

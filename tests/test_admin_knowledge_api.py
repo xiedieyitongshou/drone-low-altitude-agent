@@ -283,3 +283,42 @@ def test_admin_concurrent_publication_returns_conflict():
         assert response.status_code == 409
     finally:
         app.dependency_overrides.clear()
+
+
+def test_question_preview_and_search_metadata(monkeypatch):
+    from app.services import knowledge_questions
+    from app.services.admin_knowledge_indexing import _document_to_advice_item
+    from app.schemas.advice import KnowledgeAdviceLibrary
+    from app.services.knowledge_chunker import build_indexed_chunks
+    from app.services.embedding_knowledge_store import _embedding_chunk_text
+    from app.services.bm25_knowledge_store import _tokenize_chunk
+
+    client, sessions = build_test_client()
+    url = "/admin/knowledge/suggest-questions"
+    headers = auth_headers("admin-a")
+    draft = {"content": "大风时暂停巡检"}
+    try:
+        assert client.post(url, json=draft, headers=auth_headers("user-a")).status_code == 403
+        assert client.post(url, json={"content": " "}, headers=headers).status_code == 422
+        monkeypatch.setattr(knowledge_questions, "generate_text_or_raise", lambda **kw: "bad")
+        assert client.post(url, json=draft, headers=headers).status_code == 502
+        monkeypatch.setattr(knowledge_questions, "generate_text_or_raise", lambda **kw: '["刮风咋办？","刮风咋办？"]')
+        qs = client.post(url, json=draft, headers=headers).json()["questions"]
+        assert qs == ["刮风咋办？"]
+        with sessions() as db:
+            assert db.query(KnowledgeDocument).count() == 0
+        payload = valid_knowledge_payload()
+        payload["metadata"] = {"topic_tags": ["政策"], "spoken_questions": qs}
+        result = client.post("/admin/knowledge", json=payload, headers=headers)
+        assert result.json()["metadata"] == payload["metadata"]
+        with sessions() as db:
+            item = _document_to_advice_item(db.query(KnowledgeDocument).one())
+            chunks = build_indexed_chunks(KnowledgeAdviceLibrary(version="v1", items=[item]))
+            assert chunks
+            for chunk in chunks:
+                assert qs[0] in _embedding_chunk_text(chunk) and qs[0] not in chunk.content
+                tokens = _tokenize_chunk(chunk)
+                chunk.metadata["spoken_questions"] = []
+                assert tokens != _tokenize_chunk(chunk)
+    finally:
+        app.dependency_overrides.clear()

@@ -2107,3 +2107,29 @@
   padding-left: 20px;
   line-height: 1.8;
 }
+
+.knowledge-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.knowledge-options button {
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid #b6cbd6;
+  background: white;
+  color: #23556a;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.knowledge-options button[aria-pressed="true"] {
+  background: #15665f;
+  color: white;
+}
+
+.knowledge-options button:disabled {
+  opacity: .6;
+  cursor: default;
+}

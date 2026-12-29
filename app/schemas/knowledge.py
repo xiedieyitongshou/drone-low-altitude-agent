@@ -1,9 +1,19 @@
 from enum import StrEnum
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import AfterValidator, StringConstraints, BaseModel, ConfigDict, Field, TypeAdapter
 
 from app.schemas.advice import AdviceCategory, KnowledgeReviewStatus, KnowledgeScene, KnowledgeType, KnowledgeVisibility
+
+
+_QUESTIONS = TypeAdapter(Annotated[list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]], Field(max_length=10)])
+_TAGS = TypeAdapter(Annotated[list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32)]], Field(max_length=12)])
+
+
+class QuestionDraft(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    title: str = Field(default="", max_length=500)
+    content: str = Field(min_length=1, max_length=12000)
 
 
 _SCENES = TypeAdapter(list[KnowledgeScene])
@@ -12,6 +22,9 @@ _SCENES = TypeAdapter(list[KnowledgeScene])
 def _validate_scene_metadata(metadata: dict[str, object]) -> dict[str, object]:
     if "applicable_scenes" in metadata:
         _SCENES.validate_python(metadata["applicable_scenes"])
+    for key, adapter in (("topic_tags", _TAGS), ("spoken_questions", _QUESTIONS)):
+        if key in metadata:
+            metadata[key] = list(dict.fromkeys(adapter.validate_python(metadata[key])))
     return metadata
 
 

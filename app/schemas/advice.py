@@ -75,6 +75,8 @@ class KnowledgeAdviceItem(BaseModel):
     advice_text: str
     priority: AdvicePriority
     action_type: AdviceActionType | None = None
+    spoken_questions: list[str] = Field(default_factory=list)
+    topic_tags: list[str] = Field(default_factory=list)
     keywords: list[str] = Field(default_factory=list)
     source: str | None = None
     source_url: str | None = None

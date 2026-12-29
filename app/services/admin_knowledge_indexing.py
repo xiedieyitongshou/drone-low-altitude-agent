@@ -173,6 +173,8 @@ def _document_to_advice_item(document: KnowledgeDocument) -> KnowledgeAdviceItem
         title=document.title,
         advice_text=document.content,
         priority=AdvicePriority.MEDIUM,
+        spoken_questions=(document.metadata_json or {}).get("spoken_questions", []),
+        topic_tags=(document.metadata_json or {}).get("topic_tags", []),
         keywords=list(document.keywords_json or []),
         source=document.source,
         source_url=document.source_url,
@@ -190,7 +192,7 @@ def _safe_category(value: str | None) -> AdviceCategory:
 
 
 def _metadata_notes(metadata: dict | None) -> str | None:
-    notes = {key: value for key, value in (metadata or {}).items() if key != "applicable_scenes"}
+    notes = {key: value for key, value in (metadata or {}).items() if key not in {"applicable_scenes", "topic_tags", "spoken_questions"}}
     return json.dumps(notes, ensure_ascii=False, sort_keys=True) if notes else None
 
 

@@ -183,8 +183,11 @@ class LocalEmbeddingKnowledgeStore:
         }
 
 def _embedding_chunk_text(chunk: IndexedKnowledgeChunk) -> str:
-    keywords = chunk.metadata.get("keywords")
-    keyword_text = " ".join(str(item) for item in keywords) if isinstance(keywords, list) else ""
+    keywords = [
+        str(value) for key in ("keywords", "topic_tags", "spoken_questions")
+        if isinstance(values := chunk.metadata.get(key), list) for value in values
+    ]
+    keyword_text = " ".join(keywords)
     return f"{chunk.title}\n{chunk.content}\n{keyword_text}"
 
 

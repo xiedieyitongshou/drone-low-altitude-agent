@@ -86,6 +86,8 @@ from app.schemas import (
     WeatherFetchResponse,
 )
 from app.services.admin_conversation_audit import get_admin_conversation_detail, list_admin_conversations
+from app.schemas.knowledge import QuestionDraft
+from app.services.knowledge_questions import suggest_questions
 from app.services.admin_knowledge_management import (
     KnowledgeDocumentNotFoundError,
     create_knowledge_document,
@@ -818,6 +820,17 @@ def admin_create_knowledge(
 ) -> KnowledgeDocumentResponse:
     _ = current_user
     return create_knowledge_document(db=db, payload=payload)
+
+
+@app.post("/admin/knowledge/suggest-questions")
+def admin_suggest_questions(
+    payload: QuestionDraft,
+    current_user: User = Depends(require_admin_user),
+) -> dict[str, list[str]]:
+    try:
+        return {"questions": suggest_questions(payload)}
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail="AI 生成失败，请稍后重试或手动填写") from exc
 
 
 @app.post("/admin/knowledge/reindex", response_model=KnowledgeIndexJobResponse)
