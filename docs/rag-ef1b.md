@@ -1,18 +1,27 @@
-# E-F1-B 可选检索链路
+# 混合检索与 LLM 证据校验
 
-通过 [正式入口](../app/services/advice_retriever.py) 接入，Agent 的知识工具与内部业务检索共用同一入口。开关只影响检索，解析器和回答生成沿用自己的配置。
-
-| RAG_EF1B_ENABLED | RAG_E1_PLUS_ENABLED | 实际选择 |
-| --- | --- | --- |
-| 关闭 | 关闭 | 现有检索器和可选 LLM 复核，当前默认 BM25 + 按需 DeepSeek |
-| 关闭 | 开启 | E1+ |
-| 开启 | 任意 | E-F1-B |
-
-两个开关默认关闭。新开关接受 true、1、yes、on，忽略大小写和前后空白。响应的 retrieval_metadata.pipeline 为 ef1b 时可确认新链路已选中。开启优化链路时若本地模型不可用，会报告 bge_unavailable，不会自动调用外部模型兜底。
+Docker Compose 的 `app` 默认启用两步增强。Agent 知识工具和检索接口共用[正式入口](../app/services/advice_retriever.py)。原问题和入选正文会发送给配置的模型服务。模型缺失、密钥无效或引文校验失败时，服务返回错误，不会放行未经校验的正文。
 
 ## 部署与回退
 
-使用 [E1+ 的可选运行环境](rag-e1-plus.md#可选运行环境) 和同一组本地模型。旧镜像不包含这次新增的代码和问法文件。首次使用需要从当前源码重建基础镜像和 BGE 扩展镜像，在扩展 Compose 中给 app 设置 RAG_EF1B_ENABLED=true 并重建容器。切回原链路时将新开关设为 false，按上表设置旧开关并重建容器。仅修改终端变量不会更新运行中的容器。首次模型加载可能需要十几秒。
+复制 `.env.docker.example` 到 `.env`，已有配置保留并核对以下项目。
+
+| 配置 | Docker API 默认值 | 用途 |
+|---|---|---|
+| `RAG_EF1B_ENABLED` | `true` | 混合检索，优先于旧的 `RAG_E1_PLUS_ENABLED` |
+| `RAG_LLM_EVIDENCE_ENABLED` | `true` | 对最终非空问答候选进行证据校验 |
+| `LLM_ENABLED` | `true` | 共享模型客户端，需填写 `DEEPSEEK_API_KEY`，其他已启用的模型功能也会使用它 |
+| `RAG_BGE_HOST_DIR` | `./.local/private/models` | 宿主机模型根目录，只读挂载到 `/models` |
+| `RAG_BUILD_TARGET` | `rag-bge` | API 构建阶段，包含 CPU 版 PyTorch 和 ONNX Runtime |
+
+模型目录需包含 BGE-small-zh-v1.5 的 `embedding/model.safetensors`、BGE-reranker-base 的 `reranker/onnx/model_quantized.onnx` 和各自的分词器与配置。可核对[模型摘要](evidence/rag-optimization/rag-e1plus-20261220/original-runtime.json)。镜像不下载权重。首次构建需要访问 PyTorch CPU 软件源和 PyPI。已在其他目录存放模型时，将 `RAG_BGE_HOST_DIR` 设为其绝对路径。
+
+运行 `docker compose up -d --build app`。首次检索加载模型可能需要十几秒。在 `POST /knowledge/advice/retrieve` 的 `retrieval_metadata` 中查看 `pipeline=ef1b` 和 `llm_evidence_status`。没有候选时跳过模型。健康检查只验证服务存活，模型文件缺失会在检索时报 `bge_unavailable`。
+
+- 只关闭证据校验时，显式设置 `RAG_LLM_EVIDENCE_ENABLED=false`。如果禁止所有模型服务调用，还需设置 `LLM_ENABLED=false`。
+- 恢复轻量 BM25 时，再设置 `RAG_EF1B_ENABLED=false`、`RAG_E1_PLUS_ENABLED=false`、`KNOWLEDGE_RETRIEVER=bm25` 和 `RAG_BUILD_TARGET=standard`。
+- 修改配置后重新执行上述构建启动命令。仅重启现有容器不会更新环境变量。
+- 直接运行 Python、单独执行 `docker build` 以及 Compose 的测试和离线评测保留轻量默认值。旧的 `docker-compose.rag-e1-plus.yml` 仅用于兼容本地镜像名称。
 
 ## 知识维护
 

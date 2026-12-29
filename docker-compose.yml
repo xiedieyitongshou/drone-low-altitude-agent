@@ -32,6 +32,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: ${RAG_BUILD_TARGET:-rag-bge}
       args:
         PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
         PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-}
@@ -53,7 +54,7 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
       INITIAL_ADMIN_USERNAME: ${INITIAL_ADMIN_USERNAME:-admin}
       INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
-      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_ENABLED: ${LLM_ENABLED:-true}
       LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
       LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
@@ -71,12 +72,20 @@ services:
       ADVICE_KNOWLEDGE_PATH: ${ADVICE_KNOWLEDGE_PATH:-data/knowledge/advice_rules.json}
       KNOWLEDGE_SOURCE_PATH: ${KNOWLEDGE_SOURCE_PATH:-}
       KNOWLEDGE_RETRIEVER: ${KNOWLEDGE_RETRIEVER:-bm25}
+      RAG_EF1B_ENABLED: ${RAG_EF1B_ENABLED:-true}
+      RAG_LLM_EVIDENCE_ENABLED: ${RAG_LLM_EVIDENCE_ENABLED:-true}
+      RAG_E1_PLUS_ENABLED: ${RAG_E1_PLUS_ENABLED:-false}
+      RAG_BGE_MODEL_DIR: /models
+      HF_HUB_OFFLINE: "1"
+      OMP_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
       KNOWLEDGE_EMBEDDING_MIN_SCORE: ${KNOWLEDGE_EMBEDDING_MIN_SCORE:-0.25}
       RAG_CONFIDENCE_THRESHOLD: ${RAG_CONFIDENCE_THRESHOLD:-0.2}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/app/data
+      - ${RAG_BGE_HOST_DIR:-./.local/private/models}:/models:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -203,6 +212,9 @@ services:
       <<: *database-environment
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
+      RAG_EF1B_ENABLED: "false"
+      RAG_LLM_EVIDENCE_ENABLED: "false"
+      RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: ${AGENT_RUNTIME_MODE:-loop}
       NL_PARSER_MODE: ${NL_PARSER_MODE:-rule}
       ADVICE_KNOWLEDGE_PATH: ${ADVICE_KNOWLEDGE_PATH:-data/knowledge/advice_rules.json}
@@ -234,6 +246,9 @@ services:
       <<: *database-environment
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
+      RAG_EF1B_ENABLED: "false"
+      RAG_LLM_EVIDENCE_ENABLED: "false"
+      RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: loop
       NL_PARSER_MODE: rule
       ADVICE_KNOWLEDGE_PATH: ${ADVICE_KNOWLEDGE_PATH:-data/knowledge/advice_rules.json}
@@ -266,6 +281,9 @@ services:
       <<: *database-environment
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
+      RAG_EF1B_ENABLED: "false"
+      RAG_LLM_EVIDENCE_ENABLED: "false"
+      RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: loop
       NL_PARSER_MODE: rule
       ADVICE_KNOWLEDGE_PATH: ${ADVICE_KNOWLEDGE_PATH:-data/knowledge/advice_rules.json}

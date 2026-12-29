@@ -30,13 +30,13 @@
 - 可解释 Trace：记录 plan、tool_call、tool_result、error、fallback、final_response 等事件，支持按用户查询执行链路。
 - 多轮上下文：支持 pending task、字段继承、字段覆盖、会话隔离和 Profile Memory 补全。
 - RAG 数据治理：支持知识类型、地域、租户、用户、可见性、生效/失效日期、审核状态、风险结论和预警要求等过滤；记录约束来源与候选拒绝原因。
-- [RAG 方案、开关与实验索引](docs/evidence/rag-optimization/README.md) 汇总混合检索和可选的 LLM 证据校验，后者默认关闭。
+- [RAG 方案、开关与实验索引](docs/evidence/rag-optimization/README.md) 汇总 Docker API 默认启用的混合检索与 LLM 证据校验。
 - Eval 体系：包含 Tool Calling Eval、Multi-turn State Eval、Failure Recovery Eval 和 RAG Eval，用样例集量化 Agent 行为。
 - Docker 化：提供后端、前端、PostgreSQL 和 Redis 的 Docker Compose 联调环境，便于本地运行和服务器部署前验证。
 
 ## 系统架构
 
-RAG 最近一次专项重构关联提交为 `db85a63`（2026-11-20）。当日自动 Eval 为 BM25 10/10、Hybrid 11/11，TF-IDF 7/9、Mock Embedding 8/10；原有语料经 Agent 回放为有答案 Top-3 命中 6/6、无答案正确兜底 2/2。报告于 2026-11-22 从既有原始记录同步入库，未重新运行。默认检索器是 BM25，Embedding 为本地 Mock；样例规模和真实模型边界见 [RAG 检索与无答案处理说明](docs/RAG检索与无答案处理说明.md)。
+Docker API 的检索流程见[混合检索与 LLM 证据校验](docs/rag-ef1b.md)。2026 年 11 月使用 BM25 和模拟向量的早期评测保留在 [RAG 检索与无答案处理说明](docs/RAG检索与无答案处理说明.md)。
 
 ```text
 Browser / React Console
@@ -104,8 +104,13 @@ http://localhost:5173
 
 ### Docker Compose 启动
 
+Docker API 默认使用 **BM25 + BGE 向量混合检索、按需 BGE 重排和 DeepSeek 证据校验**。新部署先复制环境模板，再填写 `.env` 中的 `DEEPSEEK_API_KEY` 和 `RAG_BGE_HOST_DIR`。模型目录需要包含 `embedding/model.safetensors`、`reranker/onnx/model_quantized.onnx` 和各自的配置与分词器。模型和密钥不随仓库分发。
+
+校验会把原问题和入选正文发送给配置的模型服务，可能产生费用。已有部署请核对 [开关、模型要求和离线回退](docs/rag-ef1b.md)，尤其是旧配置中的 `LLM_ENABLED=false`。
+
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.docker.example .env }
+# 先在 .env 填好密钥与模型目录，再启动
 docker compose up -d --build app frontend
 ```
 
@@ -146,10 +151,12 @@ GitHub 仓库不包含运行数据库文件，也不包含管理员账号、测�
 
 ## LLM 与 DeepSeek 配置
 
-本项目默认使用 DeepSeek 作为 OpenAI-compatible LLM provider，但默认不启用 LLM：
+Docker Compose 的 API 默认开启模型服务和 RAG 证据校验。直接使用 Python 运行时沿用轻量配置，按需启用。自然语言任务解析单独配置。
 
 ```env
-LLM_ENABLED=false
+LLM_ENABLED=true
+RAG_EF1B_ENABLED=true
+RAG_LLM_EVIDENCE_ENABLED=true
 LLM_PROVIDER=deepseek
 LLM_MODEL=deepseek-v4-flash
 NL_PARSER_MODE=rule
@@ -177,7 +184,7 @@ DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
 
 启用 hybrid 或 llm 后，Compose 默认使用 `semantic_v2` 处理 `/agent/query` 的草稿、复制与任务切换。回退时将 `.env` 的 `NL_PARSER_STRATEGY` 改为 `semantic_v1`，用原部署的 Compose 文件组合重新创建 app 容器，并开启新会话验证。仅重启进程不会刷新容器环境。独立的 `/nl/parse` 不用于验证这个开关。详见[多轮对照与回退注意事项](docs/evidence/dialogue-ab-20261228/README.md)。
 
-因此 Docker 实例可以调用 DeepSeek 的前提是：启动容器前 `.env` 已写入 `LLM_ENABLED=true`、`NL_PARSER_MODE=hybrid` 和有效的 `DEEPSEEK_API_KEY`。不要把真实 API Key 写入 `Dockerfile`、README 或 Git 仓库。
+RAG 校验需要有效的 DeepSeek 密钥，`NL_PARSER_MODE=rule` 时也可使用。不要把真实 API Key 写入 `Dockerfile`、README 或 Git 仓库。
 
 `POST /agent/query` 默认共享 45 秒处理预算，解析、工具执行和外部请求重试均计入；工具同时受 `ToolSpec.timeout_ms` 限制。可通过 `AGENT_REQUEST_TIMEOUT_MS`、`AGENT_REQUEST_WORKERS` 和 `AGENT_TOOL_WORKERS` 调整。超时后继续使用原操作 ID 确认已提交结果。具体边界与回归场景见 [Agent 工具超时与请求预算说明](docs/Agent工具超时与请求预算说明.md)。
 

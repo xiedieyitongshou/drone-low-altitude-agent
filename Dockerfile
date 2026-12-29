@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.11-slim AS base
 
 # This image intentionally contains only public application code and tooling.
 # Runtime secrets, .env files, databases, backups, and server-local state must
@@ -68,3 +68,12 @@ EXPOSE 8000
 # On a fresh PostgreSQL volume this creates an empty schema; historical SQLite
 # data migration is a separate, explicit operation.
 ENTRYPOINT ["./docker/entrypoint.sh"]
+
+# Compose selects this target for the API. Weights remain on the host.
+FROM base AS rag-bge
+COPY requirements-rag-bge.txt .
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu \
+    && pip install --no-cache-dir -i "$PIP_INDEX_URL" -r requirements-rag-bge.txt
+
+# Plain docker build, tests and offline tools keep the lightweight runtime.
+FROM base AS standard

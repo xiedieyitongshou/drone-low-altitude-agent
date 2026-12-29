@@ -158,10 +158,13 @@ SESSION_MEMORY_BACKEND=database
 SESSION_MEMORY_TTL_SECONDS=
 ANONYMOUS_SESSION_TTL_SECONDS=1800
 
-LLM_ENABLED=false
+RAG_BGE_HOST_DIR=./.local/private/models
+RAG_EF1B_ENABLED=true
+RAG_LLM_EVIDENCE_ENABLED=true
+LLM_ENABLED=true
 LLM_PROVIDER=deepseek
 LLM_MODEL=deepseek-v4-flash
-DEEPSEEK_API_KEY=
+DEEPSEEK_API_KEY=<replace-with-real-key>
 NL_PARSER_MODE=rule
 
 AGENT_RUNTIME_MODE=loop
@@ -515,7 +518,7 @@ GitHub 版本默认使用公开 PyPI 和 npm registry。国内服务器可能出
 
 ### 13.2 LLM 开关
 
-演示效果优先时可以启用 LLM：
+API 默认开启[混合检索和证据校验](rag-ef1b.md)。部署前请准备 BGE 模型并确认可以将用户问题和入选正文发送至 DeepSeek。若还需要自然语言任务解析，可启用 hybrid。
 
 ```env
 LLM_ENABLED=true
@@ -527,10 +530,11 @@ DEEPSEEK_API_KEY=<replace-with-real-key>
 
 ```env
 LLM_ENABLED=false
+RAG_LLM_EVIDENCE_ENABLED=false
 NL_PARSER_MODE=rule
 ```
 
-切换 LLM 开关只影响后端运行期，通常重启 `app` 即可：
+修改环境后重新创建 `app` 容器使配置生效。
 
 ```bash
 docker compose up -d app

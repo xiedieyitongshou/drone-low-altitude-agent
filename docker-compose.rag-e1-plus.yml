@@ -1,20 +1,5 @@
-# Explicitly opt in with -f docker-compose.yml -f docker-compose.rag-e1-plus.yml.
+# Compatibility overlay for the existing BGE image tag and regression scripts.
+# The main Compose file now builds and configures the enhanced API directly.
 services:
   app:
     image: drone-agent-rag-bge:local
-    build:
-      dockerfile: docker/Dockerfile.rag-bge
-    environment:
-      RAG_E1_PLUS_ENABLED: ${RAG_E1_PLUS_ENABLED:-false}
-      RAG_EF1B_ENABLED: ${RAG_EF1B_ENABLED:-false}
-      RAG_BGE_MODEL_DIR: /models
-      HF_HUB_OFFLINE: "1"
-      OMP_NUM_THREADS: "2"
-      TOKENIZERS_PARALLELISM: "false"
-    volumes:
-      - type: bind
-        source: ${RAG_BGE_HOST_DIR:?Set the local BGE model directory}
-        target: /models
-        read_only: true
-        bind:
-          create_host_path: false

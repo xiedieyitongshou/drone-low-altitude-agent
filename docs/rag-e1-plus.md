@@ -16,19 +16,7 @@
 
 ## 可选运行环境
 
-普通 API 镜像不需要模型依赖。以下为将来启用时的操作示例，当前默认 Compose 文件不加载扩展。先准备本地模型根目录，包含 `embedding/model.safetensors`、`reranker/onnx/model_quantized.onnx` 和各自的分词器、配置文件。可对照[实验版本及文件摘要](evidence/rag-optimization/rag-e1plus-20261220/original-runtime.json)。
-
-从仓库根目录执行，以下示例需要联网构建镜像。扩展文件把 `RAG_BGE_HOST_DIR` 只读挂载到容器内的 `/models`。直接运行 Python 时可用 `RAG_BGE_MODEL_DIR` 指定模型目录。
-
-```powershell
-$env:RAG_BGE_HOST_DIR = (Resolve-Path -LiteralPath '../public-opinion-analysis-refactor/backend/data/models').Path
-docker build -t drone-rag-base:local .
-docker compose -f docker-compose.yml -f docker-compose.rag-e1-plus.yml build app
-$env:RAG_E1_PLUS_ENABLED = 'true'
-docker compose -f docker-compose.yml -f docker-compose.rag-e1-plus.yml up -d --no-deps app
-```
-
-回退时将当前终端中的开关改为 `false`，重新执行上述最后一条命令。也可以直接用原 Compose 文件和标准镜像恢复。替换本地模型文件后应重启对应进程以清空缓存。
+如需单独复现旧版 E1+，按[混合检索部署说明](rag-ef1b.md)准备模型，并在 `.env` 中设置 `RAG_EF1B_ENABLED=false`、`RAG_E1_PLUS_ENABLED=true` 和 `RAG_LLM_EVIDENCE_ENABLED=false`。运行 `docker compose up -d --build app`。恢复增强版时将三个开关依次设为 true、false、true，重新创建容器。
 
 ## 148 条隔离回归
 

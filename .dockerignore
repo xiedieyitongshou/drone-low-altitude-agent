@@ -1,4 +1,6 @@
 .git
+.local
+data/eval-reports
 .idea
 .venv
 __pycache__
