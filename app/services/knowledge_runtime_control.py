@@ -107,12 +107,18 @@ def release_published_restrictions(*, captured: dict, published_items: list, ver
         _save_control(root, control, control.get("updated_by"))
 
 
-def document_allowed(document_id: str, access_context, control: dict, index_version: str | None = None) -> bool:
+def document_allowed(document_id: str, access_context, control: dict, index_version: str | None = None,
+                     *, indexed_row=False) -> bool:
     if control["paused"]:
         return False
     rule = control["documents"].get(document_id)
     if not rule:
         return True
+    if index_version and index_version.startswith("pg-"):
+        from app.services import pg_knowledge_admin
+        if pg_knowledge_admin.active():
+            # The PG query already joined on xmin. Revalidate late results after retrieval.
+            return indexed_row or pg_knowledge_admin.current_access(document_id, index_version, access_context)
     if rule["blocked"]:
         return False
     if rule.get("allowed_versions") is not None and index_version not in rule["allowed_versions"]:

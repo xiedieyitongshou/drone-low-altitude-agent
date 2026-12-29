@@ -219,12 +219,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await asyncio.to_thread(knowledge_publication_recovery.recover_pending_knowledge_publications)
     cleanup_task = asyncio.create_task(run_database_session_cleanup())
     publication_recovery_task = asyncio.create_task(knowledge_publication_recovery.run_knowledge_publication_recovery())
+    from app.services import pg_knowledge_worker
+    tasks = [cleanup_task, publication_recovery_task]
+    if pg_knowledge_worker.enabled():
+        from app.db.session import SessionLocal
+        tasks.append(asyncio.create_task(pg_knowledge_worker.run(SessionLocal)))
     try:
         yield
     finally:
-        for task in (cleanup_task, publication_recovery_task):
+        for task in tasks:
             task.cancel()
-        for task in (cleanup_task, publication_recovery_task):
+        for task in tasks:
             with suppress(asyncio.CancelledError):
                 await task
         await asyncio.to_thread(langsmith_dispatcher.drain)
@@ -841,6 +846,16 @@ def admin_reindex_knowledge(
     return reindex_knowledge_documents(db=db, triggered_by_user_id=current_user.id)
 
 
+@app.post("/admin/knowledge/{knowledge_id}/retry")
+def admin_retry_knowledge(knowledge_id: str, current_user: User = Depends(require_admin_user),
+                          db: Session = Depends(get_db)):
+    from app.services import pg_knowledge_admin
+
+    if not pg_knowledge_admin.active() or not pg_knowledge_admin.retry(db, knowledge_id):
+        raise HTTPException(status_code=409, detail="当前版本没有等待重试的索引任务，请刷新查看。")
+    return {"queued": True}
+
+
 @app.get("/admin/knowledge/index-jobs", response_model=KnowledgeIndexJobListResponse)
 def admin_list_knowledge_index_jobs(
     page: int = 1,
@@ -852,8 +867,19 @@ def admin_list_knowledge_index_jobs(
     return list_knowledge_index_jobs(db=db, page=page, page_size=page_size)
 
 
-def _knowledge_control_response() -> KnowledgeRetrievalControlResponse:
+def _knowledge_control_response(db) -> KnowledgeRetrievalControlResponse:
+    from app.services import pg_knowledge, pg_knowledge_admin
     control = read_control()
+    if pg_knowledge_admin.active():
+        rows = pg_knowledge_admin.states(db)
+        published = {k: r.generation for k, r in rows.items() if r.state == "published"}
+        return KnowledgeRetrievalControlResponse(
+            automatic_index=True, paused=control["paused"], message=control["message"],
+            updated_at=control.get("updated_at"), updated_by=control.get("updated_by"),
+            published_version=pg_knowledge.version_for(published) if published else None,
+            withdrawn_count=sum(r.state == "withdrawn" for r in rows.values()),
+            pending_count=sum(r.state in {"pending", "retrying"} for r in rows.values()),
+            retry_count=sum(r.state == "retrying" for r in rows.values()))
     snapshot = current_snapshot(default_index_root())
     return KnowledgeRetrievalControlResponse(
         paused=control["paused"], message=control["message"],
@@ -864,17 +890,18 @@ def _knowledge_control_response() -> KnowledgeRetrievalControlResponse:
 
 
 @app.get("/admin/knowledge/retrieval-control", response_model=KnowledgeRetrievalControlResponse)
-def admin_get_knowledge_retrieval_control(current_user: User = Depends(require_admin_user)):
-    return _knowledge_control_response()
+def admin_get_knowledge_retrieval_control(current_user: User = Depends(require_admin_user), db: Session = Depends(get_db)):
+    return _knowledge_control_response(db)
 
 
 @app.put("/admin/knowledge/retrieval-control", response_model=KnowledgeRetrievalControlResponse)
 def admin_set_knowledge_retrieval_control(
     payload: KnowledgeRetrievalControlUpdate,
     current_user: User = Depends(require_admin_user),
+    db: Session = Depends(get_db),
 ):
     set_retrieval_maintenance(paused=payload.paused, message=payload.message, actor=current_user.id)
-    return _knowledge_control_response()
+    return _knowledge_control_response(db)
 
 
 @app.get("/admin/knowledge/{knowledge_id}", response_model=KnowledgeDocumentResponse)

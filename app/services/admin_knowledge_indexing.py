@@ -19,6 +19,9 @@ from app.services.knowledge_publication_recovery import (
 
 
 def reindex_knowledge_documents(*, db: Session, triggered_by_user_id: str | None = None) -> KnowledgeIndexJobResponse:
+    from app.services import pg_knowledge_admin
+    if pg_knowledge_admin.active():
+        return pg_knowledge_admin.rebuild(db, triggered_by_user_id)
     root = DEFAULT_DB_KNOWLEDGE_PATH.parent
     with index_lock(root):
         recover_locked(db=db, root=root)

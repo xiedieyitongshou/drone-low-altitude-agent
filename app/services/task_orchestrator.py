@@ -229,6 +229,7 @@ def _run_task_query(
             "trace_id": observation.trace_id, "run_id": observation.run_id,
         }
         _attach_evaluation_result(response)
+        _attach_pg_planning_result(response)
         from app.services.knowledge_runtime_control import finalize_orchestrator_knowledge
 
         finalize_orchestrator_knowledge(response)
@@ -341,6 +342,31 @@ def _flush_observation(observation, *, db: Session | None = None) -> bool:
             db.rollback()
         logger.exception("Could not persist Agent Trace", extra={"trace_id": observation.trace_id})
         return False
+
+
+def _attach_pg_planning_result(response: OrchestratorResponse) -> None:
+    """Compose completed planning tools only. Never initiate another search."""
+    if response.intent not in {"recommend", "compare"} or response.composed or not response.success:
+        return
+    from app.services import pg_knowledge
+    from app.schemas import MultiLocationComparisonResponse, RecommendationResponse
+
+    if not pg_knowledge.enabled(None) or (response.agent_runtime or {}).get("status") != "completed":
+        return
+    result = response.result or {}
+    name = "compare_flight_locations" if response.intent == "compare" else "recommend_flight_windows"
+    tool = (result.get("tool_results") or {}).get(name) or {}
+    data = result.get("final_business_result") or tool.get("data") or result
+    try:
+        if isinstance(data, dict) and "recommendation" in data and not data.get("requires_clarification"):
+            response.composed = compose_recommendation_response(RecommendationResponse.model_validate(data))
+        elif isinstance(data, dict) and "top_k_locations" in data:
+            response.composed = compose_comparison_response(MultiLocationComparisonResponse.model_validate(data))
+        if response.composed and response.composed.details.get("knowledge_retrieval_status") == "error":
+            response.warnings.append("知识建议暂不可用，已保留规划结果。")
+    except Exception:
+        logger.exception("Planning composition failed", extra={"trace_id": response.trace_id})
+        response.warnings.append("知识建议或解释暂不可用，已保留规划结果。")
 
 
 def _attach_evaluation_result(response: OrchestratorResponse) -> None:

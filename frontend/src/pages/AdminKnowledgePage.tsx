@@ -6,6 +6,7 @@ import {
   listAdminKnowledge,
   listAdminKnowledgeIndexJobs,
   reindexAdminKnowledge,
+  retryAdminKnowledge,
   setAdminKnowledgeRetrievalControl,
   updateAdminKnowledge,
   updateAdminKnowledgeStatus,
@@ -109,12 +110,31 @@ export function AdminKnowledgePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page])
 
+  const automatic = retrievalControl?.automatic_index === true
   const latestJob = jobs[0]
+  const indexLabels = {
+    published: '已发布', pending: '同步中', retrying: '等待重试', scheduled: '未到生效时间',
+    withdrawn: '已撤回', unapproved: '未通过审核', expired: '已过期',
+  }
+  useEffect(() => {
+    if (!automatic || isSaving || isUpdatingControl || isReindexing) return
+    const timer = window.setInterval(() => {
+      if (document.hidden) return
+      void loadDocuments(page, true)
+      void loadJobs()
+      void loadRetrievalControl(true)
+    }, 4000)
+    return () => window.clearInterval(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [automatic, page, keyword, knowledgeType, reviewStatus, isActive, visibility, city, indexDirty,
+    isSaving, isUpdatingControl, isReindexing])
   const totalPages = useMemo(() => Math.max(Math.ceil(total / 10), 1), [total])
 
-  async function loadDocuments(nextPage = page) {
-    setIsLoading(true)
-    setErrorMessage('')
+  async function loadDocuments(nextPage = page, silent = false) {
+    if (!silent) {
+      setIsLoading(true)
+      setErrorMessage('')
+    }
     try {
       const response = await listAdminKnowledge({
         page: nextPage,
@@ -129,11 +149,11 @@ export function AdminKnowledgePage() {
       })
       setDocuments(response.items)
       setTotal(response.total)
-      setPage(response.page)
+      if (!silent) setPage(response.page)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : '加载知识列表失败')
     } finally {
-      setIsLoading(false)
+      if (!silent) setIsLoading(false)
     }
   }
 
@@ -146,11 +166,11 @@ export function AdminKnowledgePage() {
     }
   }
 
-  async function loadRetrievalControl() {
+  async function loadRetrievalControl(silent = false) {
     try {
       const control = await getAdminKnowledgeRetrievalControl()
       setRetrievalControl(control)
-      setMaintenanceMessage(control.message)
+      if (!silent) setMaintenanceMessage(control.message)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : '加载检索状态失败')
     }
@@ -182,7 +202,7 @@ export function AdminKnowledgePage() {
         ? await updateAdminKnowledge(form.id, payload)
         : await createAdminKnowledge(payload)
       setForm(toFormState(saved))
-      setSuccessMessage('知识已保存，待发布；撤回和权限收紧立即生效。')
+      setSuccessMessage(automatic ? '已保存。审核通过且生效后自动更新索引。' : '知识已保存，待发布；撤回和权限收紧立即生效。')
       await loadDocuments(1)
       await loadRetrievalControl()
     } catch (error) {
@@ -207,7 +227,8 @@ export function AdminKnowledgePage() {
       if (form.id === updated.id) {
         setForm(toFormState(updated))
       }
-      setSuccessMessage(payload.is_active === false ? '该知识已立即撤回，其他知识继续提供检索。' : '知识状态已保存，启用或审核通过后需发布更新。')
+      setSuccessMessage(payload.is_active === false ? '该知识已立即撤回，其他知识继续提供检索。'
+        : automatic ? '状态已保存，符合条件的知识将自动同步。' : '知识状态已保存，启用或审核通过后需发布更新。')
       await loadRetrievalControl()
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : '更新知识状态失败')
@@ -238,15 +259,27 @@ export function AdminKnowledgePage() {
     }
   }
 
+  async function handleRetry(id: string) {
+    setErrorMessage('')
+    setSuccessMessage('')
+    try {
+      await retryAdminKnowledge(id)
+      setSuccessMessage('已安排重试，处理结果将自动刷新。')
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : '重试失败')
+    }
+  }
+
   return (
     <section className="page-card admin-page admin-knowledge-page">
       <div className="page-header">
         <div>
           <h2>RAG 知识库管理</h2>
-          <p>普通修改发布成功后生效；紧急撤回立即停止使用对应知识。</p>
+          <p>{automatic ? 'PostgreSQL 自动索引已开启。保存后旧版本立即停止检索，审核通过且生效后自动同步。'
+            : '普通修改发布成功后生效；紧急撤回立即停止使用对应知识。'}</p>
         </div>
         <button type="button" onClick={() => void handleReindex()} disabled={isReindexing}>
-          {isReindexing ? '发布中...' : '发布知识更新'}
+          {isReindexing ? '发布中...' : automatic ? '全量重建索引' : '发布知识更新'}
         </button>
       </div>
 
@@ -277,8 +310,8 @@ export function AdminKnowledgePage() {
         </div>
         <div>
           <span>待发布知识</span>
-          <strong>{documents.filter((item) => item.index_dirty).length}</strong>
-          <small>当前页 index_dirty=true 的数量</small>
+          <strong>{automatic ? retrievalControl?.pending_count : documents.filter((item) => item.index_dirty).length}</strong>
+          <small>{automatic ? `全库统计，含 ${retrievalControl?.retry_count ?? 0} 条等待重试` : '当前页 index_dirty=true 的数量'}</small>
         </div>
       </div>
 
@@ -339,7 +372,7 @@ export function AdminKnowledgePage() {
           <select value={indexDirty === '' ? '' : String(indexDirty)} onChange={(event) => setIndexDirty(toBooleanFilter(event.target.value))}>
             <option value="">全部</option>
             <option value="true">待发布</option>
-            <option value="false">已发布</option>
+            <option value="false">{automatic ? '无待同步任务' : '已发布'}</option>
           </select>
         </label>
         <div className="form-actions">
@@ -392,11 +425,17 @@ export function AdminKnowledgePage() {
                   </td>
                   <td>
                     <span className={document.index_dirty ? 'dirty-index' : 'clean-index'}>
-                      {document.index_dirty ? '待发布' : '已发布'}
+                      {document.index_status ? indexLabels[document.index_status] : document.index_dirty ? '待发布' : '已发布'}
+                      {document.index_status === 'retrying' && `（已失败 ${document.index_attempts} 次）`}
                     </span>
                   </td>
                   <td>
                     <div className="admin-action-row">
+                      {automatic && document.index_status === 'retrying' && (
+                        <button type="button" className="secondary-button" onClick={() => void handleRetry(document.id)}>
+                          立即重试
+                        </button>
+                      )}
                       <button type="button" className="secondary-button" onClick={() => setForm(toFormState(document))}>
                         编辑
                       </button>
@@ -405,7 +444,7 @@ export function AdminKnowledgePage() {
                         className="secondary-button"
                         onClick={() => void handleStatusChange(document, { is_active: !document.is_active })}
                       >
-                        {document.is_active ? '立即撤回' : '启用（待发布）'}
+                        {document.is_active ? '立即撤回' : automatic ? '启用' : '启用（待发布）'}
                       </button>
                       <button
                         type="button"

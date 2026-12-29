@@ -128,6 +128,10 @@ export async function reindexAdminKnowledge() {
   return response.data
 }
 
+export async function retryAdminKnowledge(id: string) {
+  await apiClient.post(`/admin/knowledge/${encodeURIComponent(id)}/retry`)
+}
+
 export async function getAdminKnowledgeRetrievalControl() {
   const response = await apiClient.get<KnowledgeRetrievalControl>('/admin/knowledge/retrieval-control')
   return response.data

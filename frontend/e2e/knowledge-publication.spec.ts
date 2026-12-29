@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page, Route } from '@playwright/test'
 
-async function openKnowledge(page: Page, publicationStatus: 'success' | 'failed' | 'running' = 'success') {
+async function openKnowledge(page: Page, publicationStatus: 'success' | 'failed' | 'running' = 'success', automatic = false) {
   let document = {
     id: 'policy', title: '巡检知识', content: '原有巡检建议', knowledge_type: 'risk_advice', category: 'risk_advice',
     region: null, province: null, city: null, task_types: [], risk_tags: [], warning_types: [], warning_levels: [],
@@ -11,7 +11,7 @@ async function openKnowledge(page: Page, publicationStatus: 'success' | 'failed'
   }
   let control = {
     paused: false, message: '知识库维护中', updated_by: null as string | null, updated_at: null,
-    published_version: 'old-version', withdrawn_count: 0,
+    published_version: 'old-version', withdrawn_count: 0, automatic_index: automatic,
   }
   const jobs: Record<string, unknown>[] = []
   const writes: Array<{ path: string; body: unknown }> = []
@@ -50,6 +50,7 @@ async function openKnowledge(page: Page, publicationStatus: 'success' | 'failed'
   await page.goto('/admin/knowledge')
   await expect(page.getByRole('button', { name: '暂停全部检索', exact: true })).toBeEnabled()
   return {
+    sync() { document = { ...document, index_dirty: false } },
     writes, unexpected, control: () => control, pendingPublication,
     async finishPublication() {
       const route = await pendingPublication
@@ -68,6 +69,22 @@ async function openKnowledge(page: Page, publicationStatus: 'success' | 'failed'
     },
   }
 }
+
+test('automatic publishing refreshes without a manual rebuild or losing draft edits', async ({ page }) => {
+  const api = await openKnowledge(page, 'success', true)
+  await expect(page.getByRole('button', { name: '全量重建索引' })).toBeVisible()
+  await page.getByRole('button', { name: '编辑', exact: true }).click()
+  const body = page.getByRole('textbox', { name: '内容', exact: true })
+  await body.fill('巡检建议自动同步')
+  await page.getByRole('button', { name: '保存知识', exact: true }).click()
+  await expect(page.locator('.success-panel')).toContainText('自动更新索引')
+  await expect(page.locator('.dirty-index')).toBeVisible()
+  await body.fill('下一次尚未保存的编辑')
+  api.sync()
+  await expect(page.locator('.clean-index')).toHaveText('已发布', { timeout: 9000 })
+  await expect(body).toHaveValue('下一次尚未保存的编辑')
+  expect(api.writes.map(w => w.path)).toEqual(['/admin/knowledge/policy'])
+})
 
 test('saving ordinary edits leaves them pending until publication completes', async ({ page }, testInfo) => {
   const api = await openKnowledge(page)

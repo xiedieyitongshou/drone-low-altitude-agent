@@ -111,6 +111,8 @@ class KnowledgeDocumentStatusUpdate(BaseModel):
 
 
 class KnowledgeDocumentResponse(KnowledgeDocumentBase):
+    index_status: str | None = None
+    index_attempts: int = 0
     id: str
     created_at: str
     updated_at: str
@@ -152,6 +154,9 @@ class KnowledgeRetrievalControlUpdate(BaseModel):
 
 
 class KnowledgeRetrievalControlResponse(BaseModel):
+    automatic_index: bool = False
+    pending_count: int = 0
+    retry_count: int = 0
     paused: bool
     message: str
     updated_at: str | None = None

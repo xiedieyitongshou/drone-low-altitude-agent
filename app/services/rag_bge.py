@@ -77,12 +77,15 @@ class LocalBge:
         except Exception as exc:
             raise BgeUnavailable("query_embedding") from exc
 
+    def encode_chunks(self, chunks: list[IndexedKnowledgeChunk]) -> list[list[float]]:
+        return self._encode([_embedding_chunk_text(c) for c in chunks])
+
     def documents(self, directory: Path, chunks: list[IndexedKnowledgeChunk]) -> list[list[float]]:
         # One immutable snapshot at a time. Keep the previous cache intact if encoding fails.
         with _LOCK:
             if self._snapshot_dir != directory:
                 try:
-                    vectors = self._encode([_embedding_chunk_text(c) for c in chunks])
+                    vectors = self.encode_chunks(chunks)
                 except Exception as exc:
                     raise BgeUnavailable("document_embedding") from exc
                 self._snapshot_dir, self._vectors = directory, vectors

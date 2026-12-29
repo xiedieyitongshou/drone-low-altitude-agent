@@ -100,11 +100,15 @@ def _resolve_risk_tags(
 
 def retrieve_advice(
     context: AdviceRetrievalContext, *, path: str | None = None,
+    library: KnowledgeAdviceLibrary | None = None,
+    document_versions: dict[str, str] | None = None,
     business_context: KnowledgeBusinessContext | None = None, access_context: KnowledgeAccessContext | None = None,
 ) -> list[AdviceSuggestion]:
     if not (context.overall_decision or context.risk_tags or context.warning_types or context.warning_levels):
         return []
-    library = load_advice_library(path)
+    supplied_library = library is not None
+    if not supplied_library:
+        library = load_advice_library(path)
     decision_scope = DECISION_SCOPE_MAP.get(context.overall_decision or "")
     candidates: list[tuple[int, AdviceSuggestion]] = []
     business_context = business_context or KnowledgeBusinessContext(
@@ -179,9 +183,12 @@ def retrieve_advice(
     from app.services.knowledge_runtime_control import filter_runtime_results
     from app.services.knowledge_index_versions import pinned_default_source
 
-    source = Path(path) if path else pinned_default_source() or get_default_knowledge_path()
-    version = source.parent.name if source.parent.parent.name == "versions" else None
-    suggestions = [item[1].model_copy(update={"index_version": version}) for item in candidates[: context.limit]]
+    version = library.version
+    if not supplied_library:
+        source = Path(path) if path else pinned_default_source() or get_default_knowledge_path()
+        version = source.parent.name if source.parent.parent.name == "versions" else None
+    suggestions = [item.model_copy(update={"index_version": (document_versions or {}).get(item.id, version)})
+                   for _, item in candidates[: context.limit]]
     return filter_runtime_results(suggestions, access_context)
 
 
@@ -256,10 +263,16 @@ def retrieve_knowledge_by_request(
             ), access_context))
         if skipped := skip_empty_retrieval(payload):
             return skipped
+        from app.services import pg_knowledge
+
+        if retriever is None and pg_knowledge.enabled(payload.query):
+            retriever = pg_knowledge.PgRetriever(structured=not payload.query)
         with pin_default_snapshot() if retriever is None else nullcontext() as snapshot:
             response = _retrieve_knowledge_by_request(payload, access_context=access_context, retriever=retriever)
             if snapshot:
                 response.retrieval_metadata["index_version"] = snapshot.version
+            elif isinstance(retriever, pg_knowledge.PgRetriever):
+                response.retrieval_metadata["index_version"] = retriever.version
             return _record_retrieval(finalize_retrieval(response, access_context))
     except (OSError, ValueError, TypeError, RuntimeError, EOFError, IndexError, pickle.UnpicklingError) as exc:
         return _record_retrieval(KnowledgeRetrievalResponse(
@@ -332,8 +345,10 @@ def _retrieve_knowledge_by_request(
         )
     ef1b = rag_ef1b.enabled()
     single_pass = bool(ef1b and payload.query and payload.query.strip() and rag_ef1b.single_pass_enabled())
+    from app.services.pg_knowledge import PgRetriever
+    managed = retriever is None or isinstance(retriever, PgRetriever)
     question_recall = bool(
-        ef1b and retriever is None and payload.query and payload.query.strip()
+        ef1b and managed and payload.query and payload.query.strip()
         and (single_pass or rag_ef1b.question_recall_enabled())
     )
     if question_recall:
@@ -364,14 +379,14 @@ def _retrieve_knowledge_by_request(
             rag_bge.create_bge_retriever() if e1_plus else create_default_knowledge_retriever()
         )
         retrieval_metadata["retriever"] = active_retriever.name
-        if single_pass and retriever is None:
+        if single_pass and managed:
             # Only add structured context to the lexical query, without rewriting user intent.
             terms = [*payload.risk_reasons, *context.warning_types, *context.warning_levels]
             extra = list(dict.fromkeys(t for t in terms if t and t not in query_text))
             if extra:
                 active_retriever.bm25_query = " ".join([query_text, *extra])
                 retrieval_metadata["bm25_expanded"] = True
-        if not payload.query:
+        if not payload.query and not isinstance(active_retriever, PgRetriever):
             advice = retrieve_advice(context, business_context=business_context, access_context=access_context)
         candidate_limit = max(10, payload.top_k * 3)
         retrieval_metadata["candidate_limit"] = candidate_limit
@@ -382,6 +397,10 @@ def _retrieve_knowledge_by_request(
             snippets = active_retriever.retrieve(
                 query_text, top_k=candidate_limit, access_context=access_context, business_context=business_context,
             )
+            if not payload.query and isinstance(active_retriever, PgRetriever):
+                advice = retrieve_advice(context, business_context=business_context, access_context=access_context,
+                                         library=active_retriever.library,
+                                         document_versions=active_retriever.document_versions)
             from app.services.knowledge_runtime_control import filter_runtime_results
 
             snippets = filter_runtime_results(snippets, access_context)

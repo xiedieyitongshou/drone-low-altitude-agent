@@ -76,6 +76,8 @@ export type KnowledgeReviewStatus = 'draft' | 'approved' | 'rejected' | 'expired
 export type KnowledgeIndexJobStatus = 'pending' | 'running' | 'success' | 'failed'
 
 export type KnowledgeDocument = {
+  index_status?: 'published' | 'pending' | 'retrying' | 'scheduled' | 'withdrawn' | 'unapproved' | 'expired' | null
+  index_attempts?: number
   id: string
   title: string
   content: string
@@ -169,6 +171,9 @@ export type KnowledgeIndexJobListResponse = {
 }
 
 export type KnowledgeRetrievalControl = {
+  automatic_index?: boolean
+  pending_count?: number
+  retry_count?: number
   paused: boolean
   message: string
   updated_at: string | null

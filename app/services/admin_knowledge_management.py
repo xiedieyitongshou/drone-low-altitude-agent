@@ -4,6 +4,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.db.models import KnowledgeDocument
+from app.services import pg_knowledge_admin as pg_admin
 from app.services.knowledge_runtime_control import restrict_document
 from app.schemas import (
     KnowledgeDocumentCreate,
@@ -55,7 +56,12 @@ def list_knowledge_documents(
         filters.append(KnowledgeDocument.tenant_id == tenant_id)
     if city:
         filters.append(KnowledgeDocument.city == city)
-    if index_dirty is not None:
+    states = pg_admin.states(db) if pg_admin.active() else None
+    if states is not None and index_dirty is not None:
+        pending = [key for key, row in states.items() if row.state in {"pending", "retrying"}]
+        condition = KnowledgeDocument.id.in_(pending)
+        filters.append(condition if index_dirty else ~condition)
+    elif index_dirty is not None:
         filters.append(KnowledgeDocument.index_dirty == index_dirty)
 
     total_statement = select(func.count()).select_from(KnowledgeDocument)
@@ -70,11 +76,20 @@ def list_knowledge_documents(
     ).all()
 
     return KnowledgeDocumentListResponse(
-        items=[to_knowledge_document_response(document) for document in documents],
+        items=[_response(db, document, states) for document in documents],
         page=safe_page,
         page_size=safe_page_size,
         total=total,
     )
+
+
+def _response(db, document, states=None):
+    response = to_knowledge_document_response(document)
+    if pg_admin.active():
+        if states is None:
+            states = pg_admin.states(db, document.id)
+        return pg_admin.project(response, states.get(document.id))
+    return response
 
 
 def create_knowledge_document(*, db: Session, payload: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
@@ -82,11 +97,11 @@ def create_knowledge_document(*, db: Session, payload: KnowledgeDocumentCreate) 
     db.add(document)
     db.commit()
     db.refresh(document)
-    return to_knowledge_document_response(document)
+    return _response(db, document)
 
 
 def get_knowledge_document(*, db: Session, knowledge_id: str) -> KnowledgeDocumentResponse:
-    return to_knowledge_document_response(_get_document(db=db, knowledge_id=knowledge_id))
+    return _response(db, _get_document(db=db, knowledge_id=knowledge_id))
 
 
 def update_knowledge_document(
@@ -105,7 +120,7 @@ def update_knowledge_document(
                       allow_release=payload.is_active is True or payload.review_status == "approved")
     db.commit()
     db.refresh(document)
-    return to_knowledge_document_response(document)
+    return _response(db, document)
 
 
 def soft_delete_knowledge_document(*, db: Session, knowledge_id: str, actor: str | None = None) -> KnowledgeDocumentResponse:
@@ -115,7 +130,7 @@ def soft_delete_knowledge_document(*, db: Session, knowledge_id: str, actor: str
     restrict_document(document, actor=actor)
     db.commit()
     db.refresh(document)
-    return to_knowledge_document_response(document)
+    return _response(db, document)
 
 
 def update_knowledge_document_status(
@@ -136,7 +151,7 @@ def update_knowledge_document_status(
                       allow_release=payload.is_active is True or payload.review_status == "approved")
     db.commit()
     db.refresh(document)
-    return to_knowledge_document_response(document)
+    return _response(db, document)
 
 
 def to_knowledge_document_response(document: KnowledgeDocument) -> KnowledgeDocumentResponse:
