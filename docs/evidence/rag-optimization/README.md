@@ -1,11 +1,11 @@
 # RAG 方案与实验索引
 
-日常讨论只用下列两个名称。历史字母编号仅用于查找同一批实验的原始记录。
-
-| 方案 | 链路 | 复现该组合所需的开关 |
+| 检索方案 | 行为 | 配置 |
 |---|---|---|
-| 混合检索 | BM25、向量召回、关联问法、BGE 重排和本地证据检查 | `RAG_EF1B_ENABLED=true`，关闭 LLM 证据校验 |
-| 混合检索 + LLM 证据校验 | 在混合检索的结果返回前，校验正文能否回答原问 | `RAG_EF1B_ENABLED=true` 和 `RAG_LLM_EVIDENCE_ENABLED=true`，并配置可用的 LLM |
+| [单轮混合检索（默认）](single-pass/README.md) | 问法向量召回、按切片融合、BGE 统一重排、DeepSeek 正文校验 | `RAG_SINGLE_PASS_ENABLED=true` |
+| 两轮混合检索（回退） | 同义词归一、按需改写和补救重排、数值检查、DeepSeek 正文校验 | `RAG_SINGLE_PASS_ENABLED=false`，`RAG_QUESTION_RECALL_ENABLED=false` |
+
+两版均使用 `RAG_EF1B_ENABLED=true` 和 `RAG_LLM_EVIDENCE_ENABLED=true`。以下历史数据保留各自的实验设置。早期字母编号只在对应实验内有效。
 
 ### 启用与回退
 
@@ -20,7 +20,7 @@ Docker Compose 的 API 默认启用混合检索和 LLM 证据校验。请配置�
 | `insufficient`、`uncertain` | 拒答，返回 `fallback` |
 | `unavailable`、`invalid_response`、`invalid_quote` | 返回 `error`，不放行未经验证的分片 |
 
-### 接入后的 Docker 抽查
+### 旧版接入后的 Docker 抽查
 
 从[冻结问题](../../../evals/rag/llm_review/frozen.json)中按场景选取 7 条，在临时索引上使用原库副本、真实 BGE 和正式检索入口。每题先关闭再开启证据校验。请求模型为 `deepseek-v4-flash`，API 回执模型名为 `deepseek-flash`。6 次请求均返回 HTTP 200，共 2,927 Token。关闭时无模型调用。
 
@@ -36,7 +36,7 @@ Docker Compose 的 API 默认启用混合检索和 LLM 证据校验。请配置�
 
 耗时为预热后单次检索入口调用，包含校验，不含最终答案生成。命中要求返回标注分片。抽查只验证开关和处理路径，不能估算整体准确率。
 
-### 200 条独立问题的历史结果
+### 旧版 200 条独立问题的历史结果
 
 | 知识库 | 方案 | 严格准确率 | 误放行 | 误杀 | 平均耗时 | 总 Token |
 |---|---|---:|---:|---:|---:|---:|
@@ -50,6 +50,10 @@ Docker Compose 的 API 默认启用混合检索和 LLM 证据校验。请配置�
 校验减少了误放行，误杀增加 4 条。上游未返回的证据无法靠这一步找回。严格准确率还要求可答题命中标注分片。耗时按实测本地检索加校验计算，不含最终生成。这是历史实验数据，尚未测量接入后线上效果。
 
 ### 按目的查找记录
+
+[单轮混合检索与统一重排](single-pass/README.md) 比较新旧检索流程的命中、拒答、耗时和模型成本。
+
+[关联口语问法参与首轮向量召回](question-recall/README.md) 单独对照向量排序、混合召回与校验前候选。
 
 | 日期 | 记录 | 旧编号含义 |
 |---|---|---|

@@ -6,7 +6,7 @@ from contextlib import nullcontext
 from app.services.run_observability import timed_stage, trace_summary
 from pathlib import Path
 
-from app.services import rag_bge, rag_e1_plus, rag_ef1b, rag_llm_review
+from app.services import rag_bge, rag_e1_plus, rag_ef1b, rag_evidence, rag_llm_review
 from app.schemas.advice import (
     AdviceRetrievalContext,
     AdviceSuggestion,
@@ -331,9 +331,19 @@ def _retrieve_knowledge_by_request(
             retrieval_message="请补充查询所需的地区或适用日期。",
         )
     ef1b = rag_ef1b.enabled()
+    single_pass = bool(ef1b and payload.query and payload.query.strip() and rag_ef1b.single_pass_enabled())
+    question_recall = bool(
+        ef1b and retriever is None and payload.query and payload.query.strip()
+        and (single_pass or rag_ef1b.question_recall_enabled())
+    )
+    if question_recall:
+        retrieval_metadata["question_recall"] = True
     e1_plus = ef1b or rag_e1_plus.enabled()
     question = payload.query
-    if e1_plus:
+    if single_pass:
+        retrieval_metadata["pipeline"] = "single_pass"
+        question = " ".join(question.split())
+    elif e1_plus:
         retrieval_metadata["pipeline"] = "ef1b" if ef1b else "e1_plus"
         if question:
             question = rag_e1_plus.normalize(question)
@@ -350,16 +360,23 @@ def _retrieve_knowledge_by_request(
     )
     try:
         active_retriever = retriever or (
-            rag_ef1b.create_retriever() if ef1b else
+            rag_ef1b.create_retriever(question_recall=question_recall) if ef1b else
             rag_bge.create_bge_retriever() if e1_plus else create_default_knowledge_retriever()
         )
         retrieval_metadata["retriever"] = active_retriever.name
+        if single_pass and retriever is None:
+            # Only add structured context to the lexical query, without rewriting user intent.
+            terms = [*payload.risk_reasons, *context.warning_types, *context.warning_levels]
+            extra = list(dict.fromkeys(t for t in terms if t and t not in query_text))
+            if extra:
+                active_retriever.bm25_query = " ".join([query_text, *extra])
+                retrieval_metadata["bm25_expanded"] = True
         if not payload.query:
             advice = retrieve_advice(context, business_context=business_context, access_context=access_context)
         candidate_limit = max(10, payload.top_k * 3)
         retrieval_metadata["candidate_limit"] = candidate_limit
         pools = []
-        for attempt in (1, 2):
+        for attempt in ((1,) if single_pass else (1, 2)):
             business_context.rejection_counts.clear()
             business_context.rejected_candidates.clear()
             snippets = active_retriever.retrieve(
@@ -368,6 +385,9 @@ def _retrieve_knowledge_by_request(
             from app.services.knowledge_runtime_control import filter_runtime_results
 
             snippets = filter_runtime_results(snippets, access_context)
+            if single_pass:
+                # Both stores already applied visibility and applicability before scoring.
+                snippets = rag_ef1b.rerank_bodies(question, snippets)
             decision = evaluate_rag_confidence(snippets)
             accepted = []
             rejections = list(business_context.rejected_candidates)
@@ -382,7 +402,7 @@ def _retrieve_knowledge_by_request(
                 else:
                     accepted.append(snippet)
             review_status = "not_needed"
-            if question:
+            if question and not single_pass:
                 if e1_plus:
                     # Save only candidates that passed applicability, access and confidence checks.
                     pools.append(accepted)
@@ -417,7 +437,7 @@ def _retrieve_knowledge_by_request(
             })
             if accepted:
                 selected = accepted[:payload.top_k]
-                if e1_plus and payload.query:
+                if e1_plus and not single_pass and payload.query:
                     selected, evidence = rag_e1_plus.check_evidence(payload.query, selected)
                     retrieval_metadata["evidence_check"] = evidence
                     if not selected:
@@ -442,13 +462,18 @@ def _retrieve_knowledge_by_request(
                                 if rejected else "知识证据校验暂时不可用，请稍后重试。"
                             ),
                         )
+                if question_recall or single_pass:
+                    selected = [
+                        s.model_copy(update={"content": rag_evidence.passage_body(s.content).strip()})
+                        for s in selected
+                    ]
                 return KnowledgeRetrievalResponse(
                     context=context, advice=advice,
                     snippets=_mark_rag_attempt(selected, attempt=attempt, query_rewritten=attempt == 2),
                     retrieval_status="success" if attempt == 1 else "rewritten_success",
                     retrieval_metadata=retrieval_metadata,
                 )
-            if attempt == 1:
+            if attempt == 1 and not single_pass:
                 query_text = rewrite_rag_query(
                     query_text, business_context=business_context, risk_reasons=payload.risk_reasons,
                     warning_types=context.warning_types, warning_levels=context.warning_levels,

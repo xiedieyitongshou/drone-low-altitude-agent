@@ -11,6 +11,7 @@ from app.services.advice_retriever import retrieve_knowledge_by_request
 
 @pytest.fixture
 def model(monkeypatch):
+    monkeypatch.setenv("RAG_SINGLE_PASS_ENABLED", "false")
     monkeypatch.setenv("RAG_EF1B_ENABLED", "true")
     monkeypatch.setenv("RAG_LLM_EVIDENCE_ENABLED", "true")
     mock = Mock(return_value='{"decision":"SUFFICIENT","evidence":[{"i":1,"quote":"检查电池"}]}')

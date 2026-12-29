@@ -104,7 +104,7 @@ http://localhost:5173
 
 ### Docker Compose 启动
 
-Docker API 默认使用 **BM25 + BGE 向量混合检索、按需 BGE 重排和 DeepSeek 证据校验**。新部署先复制环境模板，再填写 `.env` 中的 `DEEPSEEK_API_KEY` 和 `RAG_BGE_HOST_DIR`。模型目录需要包含 `embedding/model.safetensors`、`reranker/onnx/model_quantized.onnx` 和各自的配置与分词器。模型和密钥不随仓库分发。
+Docker API 默认使用 **单轮混合检索、BGE 统一重排和 DeepSeek 证据校验**。BM25 和 BGE 向量通道按切片融合，口语问法只辅助召回。要回退到旧的两轮检索，设置 `RAG_SINGLE_PASS_ENABLED=false` 并重新创建 API 容器。新部署先复制环境模板，再填写 `.env` 中的 `DEEPSEEK_API_KEY` 和 `RAG_BGE_HOST_DIR`。模型目录需要包含 `embedding/model.safetensors`、`reranker/onnx/model_quantized.onnx` 和各自的配置与分词器。模型和密钥不随仓库分发。
 
 校验会把原问题和入选正文发送给配置的模型服务，可能产生费用。已有部署请核对 [开关、模型要求和离线回退](docs/rag-ef1b.md)，尤其是旧配置中的 `LLM_ENABLED=false`。
 
@@ -156,6 +156,7 @@ Docker Compose 的 API 默认开启模型服务和 RAG 证据校验。直接使�
 ```env
 LLM_ENABLED=true
 RAG_EF1B_ENABLED=true
+RAG_SINGLE_PASS_ENABLED=true
 RAG_LLM_EVIDENCE_ENABLED=true
 LLM_PROVIDER=deepseek
 LLM_MODEL=deepseek-v4-flash

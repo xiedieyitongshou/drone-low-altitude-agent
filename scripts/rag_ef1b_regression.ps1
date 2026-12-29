@@ -25,7 +25,7 @@ foreach ($suite in 'original','numeric') {
     docker run --rm --pull never --network none --read-only --cpus 2 --memory 3g --workdir /tmp `
         --tmpfs /tmp:rw,nosuid,size=512m -e LLM_ENABLED=false -e KNOWLEDGE_RETRIEVER=bm25 `
         -e PYTHONPATH=/app:/app/scripts -e OMP_NUM_THREADS=2 -e HF_HUB_OFFLINE=1 `
-        -e TOKENIZERS_PARALLELISM=false -e RAG_E1_PLUS_ENABLED=false -e RAG_EF1B_ENABLED=true `
+        -e TOKENIZERS_PARALLELISM=false -e RAG_E1_PLUS_ENABLED=false -e RAG_EF1B_ENABLED=true -e RAG_SINGLE_PASS_ENABLED=false `
         -e RAG_BGE_MODEL_DIR=/models @options --mount "type=bind,source=$out,target=/out" `
         --entrypoint python $Image -B -u /app/scripts/rag_ef1b_regression.py $suite
     if ($LASTEXITCODE -ne 0) { throw "E-F1-B regression failed for $suite. See $out" }

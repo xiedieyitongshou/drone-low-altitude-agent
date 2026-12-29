@@ -31,6 +31,7 @@ def test_notes_and_question_versioning():
 
 
 def test_missing_models_do_not_silently_switch_to_llm(monkeypatch, tmp_path):
+    monkeypatch.setenv("RAG_SINGLE_PASS_ENABLED", "false")
     monkeypatch.setenv("RAG_EF1B_ENABLED", "true")
     monkeypatch.setenv("RAG_BGE_MODEL_DIR", str(tmp_path))
     r = retrieve_knowledge_by_request(KnowledgeRetrievalRequest(task_type="cruise", query="电池寿命"))
@@ -41,6 +42,7 @@ def test_missing_models_do_not_silently_switch_to_llm(monkeypatch, tmp_path):
 
 @pytest.mark.skipif(not rag_ef1b.enabled(), reason="requires the optional Docker BGE runtime")
 def test_real_bge_switch_roundtrip(monkeypatch):
+    monkeypatch.setenv("RAG_SINGLE_PASS_ENABLED", "false")
     req = KnowledgeRetrievalRequest(task_type="cruise", query="深圳无人机作业报备政策有哪些注意事项？", city="深圳")
     for new, old, pipeline in [(1, 0, "ef1b"), (1, 1, "ef1b"), (0, 1, "e1_plus"), (0, 0, None), (1, 0, "ef1b")]:
         monkeypatch.setenv("RAG_EF1B_ENABLED", str(new))

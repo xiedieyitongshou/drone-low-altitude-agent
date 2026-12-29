@@ -118,7 +118,7 @@ class LocalEmbeddingKnowledgeStore:
             if not is_document_retrievable(chunk.metadata, access_context, business_context, document_id=chunk.id):
                 continue
 
-            score = cosine_similarity(query_embedding, embedding)
+            score = self._similarity(query_embedding, embedding, chunk)
             if score < self.min_score:
                 continue
             rerank_boost = rule_rerank_boost(chunk.metadata, business_context)
@@ -144,6 +144,9 @@ class LocalEmbeddingKnowledgeStore:
             )
             for score, rerank_boost, chunk in scored_chunks[:top_k]
         ]
+
+    def _similarity(self, query, embedding, chunk: IndexedKnowledgeChunk) -> float:
+        return cosine_similarity(query, embedding)
 
     def _query_vector(self, query_text: str) -> list[float]:
         return self.provider.embed_texts([query_text])[0]

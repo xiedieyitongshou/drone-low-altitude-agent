@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.schemas.advice import KnowledgeAdviceLibrary
-from app.services import rag_bge
+from app.services import rag_bge, rag_evidence
 from app.services.bm25_knowledge_store import LocalBm25KnowledgeStore
 from app.services.embedding_providers import cosine_similarity
 from app.services.knowledge_chunker import build_indexed_chunks
@@ -16,6 +16,31 @@ from app.services.knowledge_retrievers import HybridKnowledgeRetriever
 
 def enabled() -> bool:
     return os.getenv("RAG_EF1B_ENABLED", "").strip().lower() in {"true", "1", "yes", "on"}
+
+
+def question_recall_enabled() -> bool:
+    return os.getenv("RAG_QUESTION_RECALL_ENABLED", "").strip().lower() in {"true", "1", "yes", "on"}
+
+
+def single_pass_enabled() -> bool:
+    return os.getenv("RAG_SINGLE_PASS_ENABLED", "true").strip().lower() in {"true", "1", "yes", "on"}
+
+
+def rerank_bodies(query, snippets):
+    """Score each fused chunk once. Stable ties preserve hybrid ordering."""
+    pairs = [(query, rag_evidence.passage_body(s.content).strip()) for s in snippets]
+    if not pairs:
+        return []
+    scores = rag_bge.models().rerank(pairs)
+    ranked = [
+        s.model_copy(update={
+            "score": score,
+            "metadata": {**s.metadata, "hybrid_score": s.score, "rerank_score": score,
+                         "relevance_method": "bge_onnx"},
+        })
+        for s, score, (_, body) in zip(snippets, scores, pairs, strict=True) if body
+    ]
+    return sorted(ranked, key=lambda s: -s.score)
 
 
 @lru_cache(maxsize=1)
@@ -50,6 +75,29 @@ class _MergedBm25(LocalBm25KnowledgeStore):
 class _MergedEmbedding(rag_bge.SnapshotBgeStore):
     # A new store is created per request. A retry must not replace the first query.
     first_vector = None
+    question_recall = False
+    _question_index = None
+
+    def _question_vectors(self):
+        if self._question_index is None:
+            allowed = _view(self._snapshot.source)[2]
+            flat = tuple(dict.fromkeys(q for questions in allowed.values() for q in questions))
+            vectors = self.provider.question_vectors(flat) if flat else []
+            lookup = dict(zip(flat, vectors, strict=True))
+            self._question_index = {
+                key: [(q, lookup[q]) for q in dict.fromkeys(questions)]
+                for key, questions in allowed.items() if questions
+            }
+        return self._question_index
+
+    def _similarity(self, query, embedding, chunk):
+        # Called only after visibility and applicability checks. Reduce before top-k:
+        # a question is a search key, never a standalone result or evidence.
+        score = super()._similarity(query, embedding, chunk)
+        if self.question_recall:
+            for _, vector in self._question_vectors().get(chunk.id, ()):
+                score = max(score, cosine_similarity(query, vector))
+        return score
 
     def _read_documents(self):
         self._ensure_index()
@@ -66,9 +114,7 @@ class _MergedEmbedding(rag_bge.SnapshotBgeStore):
         return vector
 
     def score_candidates(self, pairs, items):
-        allowed = _view(self._snapshot.source)[2]
-        flat = tuple(q for entry in _questions().values() for q in entry["questions"])
-        vectors = dict(zip(flat, self.provider.question_vectors(flat), strict=True))
+        vectors = self._question_vectors()
         scores = []
         if not hasattr(self, "_scores"):
             self._scores = {}
@@ -78,18 +124,20 @@ class _MergedEmbedding(rag_bge.SnapshotBgeStore):
                 scores.append(self._scores[key])
                 continue
             score = self.provider.rerank([(query, body)])[0]
-            options = allowed.get(item.metadata.get("chunk_id"))
+            options = vectors.get(item.metadata.get("chunk_id"))
             if options:
-                _, best = max((cosine_similarity(self.first_vector, vectors[q]), q) for q in options)
+                _, best = max((cosine_similarity(self.first_vector, v), q) for q, v in options)
                 score = (score + self.provider.rerank([(query, best)])[0]) / 2
             self._scores[key] = score
             scores.append(score)
         return scores
 
 
-def create_retriever() -> HybridKnowledgeRetriever:
+def create_retriever(*, question_recall: bool = False) -> HybridKnowledgeRetriever:
     snapshot = selected_default_snapshot()
+    store = _MergedEmbedding(provider=rag_bge.models(), min_score=0.0)
+    store.question_recall = question_recall
     return HybridKnowledgeRetriever(
         bm25_store=bind_store(_MergedBm25(), snapshot),
-        embedding_store=bind_store(_MergedEmbedding(provider=rag_bge.models(), min_score=0.0), snapshot),
+        embedding_store=bind_store(store, snapshot),
     )

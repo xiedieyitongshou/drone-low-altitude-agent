@@ -73,6 +73,8 @@ services:
       KNOWLEDGE_SOURCE_PATH: ${KNOWLEDGE_SOURCE_PATH:-}
       KNOWLEDGE_RETRIEVER: ${KNOWLEDGE_RETRIEVER:-bm25}
       RAG_EF1B_ENABLED: ${RAG_EF1B_ENABLED:-true}
+      RAG_QUESTION_RECALL_ENABLED: ${RAG_QUESTION_RECALL_ENABLED:-false}
+      RAG_SINGLE_PASS_ENABLED: ${RAG_SINGLE_PASS_ENABLED:-true}
       RAG_LLM_EVIDENCE_ENABLED: ${RAG_LLM_EVIDENCE_ENABLED:-true}
       RAG_E1_PLUS_ENABLED: ${RAG_E1_PLUS_ENABLED:-false}
       RAG_BGE_MODEL_DIR: /models
@@ -213,6 +215,7 @@ services:
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
       RAG_EF1B_ENABLED: "false"
+      RAG_SINGLE_PASS_ENABLED: "false"
       RAG_LLM_EVIDENCE_ENABLED: "false"
       RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: ${AGENT_RUNTIME_MODE:-loop}
@@ -247,6 +250,7 @@ services:
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
       RAG_EF1B_ENABLED: "false"
+      RAG_SINGLE_PASS_ENABLED: "false"
       RAG_LLM_EVIDENCE_ENABLED: "false"
       RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: loop
@@ -282,6 +286,7 @@ services:
       SESSION_MEMORY_BACKEND: ttlcache
       LLM_ENABLED: "false"
       RAG_EF1B_ENABLED: "false"
+      RAG_SINGLE_PASS_ENABLED: "false"
       RAG_LLM_EVIDENCE_ENABLED: "false"
       RAG_E1_PLUS_ENABLED: "false"
       AGENT_RUNTIME_MODE: loop

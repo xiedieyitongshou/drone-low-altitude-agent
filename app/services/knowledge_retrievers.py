@@ -102,6 +102,8 @@ class HybridKnowledgeRetriever:
     bm25_weight: float = HYBRID_BM25_WEIGHT
     embedding_weight: float = HYBRID_EMBEDDING_WEIGHT
     metadata_weight: float = HYBRID_METADATA_WEIGHT
+    # Optional lexical expansion. Keep the original query for dense retrieval.
+    bm25_query: str | None = None
 
     def retrieve(
         self,
@@ -113,7 +115,7 @@ class HybridKnowledgeRetriever:
     ) -> list[RetrievedKnowledgeSnippet]:
         candidate_limit = max(top_k * 3, top_k)
         bm25_results = self.bm25_store.retrieve(
-            query,
+            self.bm25_query or query,
             top_k=candidate_limit,
             access_context=access_context,
             business_context=business_context,
