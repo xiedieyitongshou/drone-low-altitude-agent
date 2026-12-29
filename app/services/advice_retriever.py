@@ -6,7 +6,7 @@ from contextlib import nullcontext
 from app.services.run_observability import timed_stage, trace_summary
 from pathlib import Path
 
-from app.services import rag_bge, rag_e1_plus, rag_ef1b
+from app.services import rag_bge, rag_e1_plus, rag_ef1b, rag_llm_review
 from app.schemas.advice import (
     AdviceRetrievalContext,
     AdviceSuggestion,
@@ -425,6 +425,22 @@ def _retrieve_knowledge_by_request(
                         return KnowledgeRetrievalResponse(
                             context=context, retrieval_status="fallback", retrieval_metadata=retrieval_metadata,
                             retrieval_message="当前知识库没有找到能支持所问数值的依据，请补充具体指标或查询条件。",
+                        )
+                if payload.query and payload.query.strip() and rag_llm_review.enabled():
+                    selected, verdict = rag_llm_review.review(payload.query, selected)
+                    retrieval_metadata["llm_evidence_status"] = verdict
+                    if not selected:
+                        rejected = verdict in {"insufficient", "uncertain"}
+                        retrieval_metadata["reason_code"] = (
+                            "insufficient_llm_evidence" if rejected else "llm_evidence_error"
+                        )
+                        return KnowledgeRetrievalResponse(
+                            context=context, retrieval_status="fallback" if rejected else "error",
+                            retrieval_metadata=retrieval_metadata,
+                            retrieval_message=(
+                                "当前知识库没有足够依据回答该问题，请补充具体对象或条件。"
+                                if rejected else "知识证据校验暂时不可用，请稍后重试。"
+                            ),
                         )
                 return KnowledgeRetrievalResponse(
                     context=context, advice=advice,

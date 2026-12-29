@@ -227,9 +227,13 @@ def facts(text: str, kind: str):
                 recent = matches[-1].lastgroup
 
 
-def missing(content: str, needs: list[Need]) -> str | None:
+def passage_body(content: str) -> str:
     body = content.split("片段:", 1)[-1]
-    body = clean(re.split(r"\n(?:知识类型|任务类型|关键词|风险标签|适用地区)[:：]", body, maxsplit=1)[0])
+    return re.split(r"\n(?:知识类型|任务类型|关键词|风险标签|适用地区)[:：]", body, maxsplit=1)[0]
+
+
+def missing(content: str, needs: list[Need]) -> str | None:
+    body = clean(passage_body(content))
     for need in needs:
         if not any(
             (need.metric is None or term == need.metric) and (need.qual is None or need.qual in attrs)

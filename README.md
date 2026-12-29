@@ -30,6 +30,7 @@
 - 可解释 Trace：记录 plan、tool_call、tool_result、error、fallback、final_response 等事件，支持按用户查询执行链路。
 - 多轮上下文：支持 pending task、字段继承、字段覆盖、会话隔离和 Profile Memory 补全。
 - RAG 数据治理：支持知识类型、地域、租户、用户、可见性、生效/失效日期、审核状态、风险结论和预警要求等过滤；记录约束来源与候选拒绝原因。
+- [RAG 方案、开关与实验索引](docs/evidence/rag-optimization/README.md) 汇总混合检索和可选的 LLM 证据校验，后者默认关闭。
 - Eval 体系：包含 Tool Calling Eval、Multi-turn State Eval、Failure Recovery Eval 和 RAG Eval，用样例集量化 Agent 行为。
 - Docker 化：提供后端、前端、PostgreSQL 和 Redis 的 Docker Compose 联调环境，便于本地运行和服务器部署前验证。
 
