@@ -1,0 +1,47 @@
+{
+  "K0B": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K0C": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K0D": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K1B": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K1C": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K1D": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K2B": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K2C": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  },
+  "K2D": {
+    "rows": 200,
+    "outputs_verified": 200,
+    "scores_verified": 200
+  }
+}

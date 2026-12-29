@@ -1,0 +1,2826 @@
+[
+  {
+    "id": "V001",
+    "payload": {
+      "query": "任务排期时，如果原定执行窗口内出现雷暴或强对流风险，业务上应如何调整执行安排和起飞时段？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-thunderstorm-delay-001",
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V002",
+    "payload": {
+      "query": "在强对流天气可能影响任务的条件下，原计划窗口和起飞时段应怎样安排更稳妥？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-thunderstorm-delay-001",
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V003",
+    "payload": {
+      "query": "要是赶上雷暴或者强对流风险，原来定的那个时间段还适合继续飞吗？该怎么处理？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-thunderstorm-delay-001",
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V004",
+    "payload": {
+      "query": "同事问，天气里出现对流活跃的情况，任务窗口能不能不改就按点起飞？你会怎么建议他安排？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-thunderstorm-delay-001",
+    "evidence": [
+      "advice-thunderstorm-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V005",
+    "payload": {
+      "query": "强对流迫使任务推迟，延期申请最晚在起飞前多久递交？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V006",
+    "payload": {
+      "query": "遇雷暴改班次，哪一级值班员有最终签字权？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V007",
+    "payload": {
+      "query": "临时躲开雷暴，改到明早的队伍还能沿用今天的批复吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V008",
+    "payload": {
+      "query": "强对流推迟起飞后地勤的加班费怎么结算？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V009",
+    "payload": {
+      "query": "外业测绘点上空正有雷暴，是否还要保留这一班作业？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V010",
+    "payload": {
+      "query": "强对流期间，依赖气流稳定的悬停拍摄该如何处置当前窗口？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V011",
+    "payload": {
+      "query": "雷声越来越近，定点悬停拍照这趟是硬上还是撤？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V012",
+    "payload": {
+      "query": "航测排到强对流那阵了，这一场还有必要坚持吗？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-thunderstorm-cancel-002",
+    "evidence": [
+      "advice-thunderstorm-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V013",
+    "payload": {
+      "query": "悬停拍摄因雷暴撤销，本次空域额度什么时候退回？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V014",
+    "payload": {
+      "query": "测绘遇到强对流取消了，档案要保留几年？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V015",
+    "payload": {
+      "query": "打雷停了航测，客户的预付款能原路退回吗？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V016",
+    "payload": {
+      "query": "强对流放弃测绘窗口之后由谁签发复工令？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V017",
+    "payload": {
+      "query": "风速偏高但尚未达到绝对禁飞条件时，任务组织上应优先采取哪些安排，返航方面还要重新核对什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V018",
+    "payload": {
+      "query": "还没到停飞线的偏高风速下，悬停和长距离段适合延长吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V019",
+    "payload": {
+      "query": "风有点大但还没到绝对禁飞的程度，现场想尽快收工、少在空中耗着，任务安排上该优先怎么调，返航前还要再看什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V020",
+    "payload": {
+      "query": "外场风速偏高但仍在可飞范围内，负责人希望把暴露风险控制住，任务安排上应优先调整哪些地方，返航条件还要重新核实什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-high-wind-reduce-risk-001",
+    "evidence": [
+      "advice-high-wind-reduce-risk-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V021",
+    "payload": {
+      "query": "大风缩短巡航后，返程保底电量具体要留百分之几？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V022",
+    "payload": {
+      "query": "风速偏高但还没禁飞时，逆风返航的耗电系数是多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V023",
+    "payload": {
+      "query": "大风压缩任务时间后，机组的绩效里程也打折吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V024",
+    "payload": {
+      "query": "风大要少跑远路，最远离起点多远必须折返？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V025",
+    "payload": {
+      "query": "有风而又不能调整工期，任务替换时应如何考虑稳定性需求？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V026",
+    "payload": {
+      "query": "必须当班作业，可否优先选择高精度测绘而非稳定性要求低的工作？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V027",
+    "payload": {
+      "query": "风不小，偏得现在开工，悬停拍照和不挑稳定性的活先做哪个？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V028",
+    "payload": {
+      "query": "要是没法改时间，有哪些对稳定性挑剔的活最好先避开？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-high-wind-change-task-002",
+    "evidence": [
+      "advice-high-wind-change-task-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V029",
+    "payload": {
+      "query": "高风速改做别的任务，要不要重新缴纳测绘保证金？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V030",
+    "payload": {
+      "query": "风太大要把航测换成巡逻，审批单的编号从哪查？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V031",
+    "payload": {
+      "query": "大风天切换低敏感任务，原订单的工时如何核销？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V032",
+    "payload": {
+      "query": "大风下替换高精度测绘项目，系统允许一天换几次？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V033",
+    "payload": {
+      "query": "连续降水会从哪些方面影响无人机姿态、成像或设备安全？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V034",
+    "payload": {
+      "query": "任务执行期间出现持续降水时，是否还应继续在该降水窗口中执行？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V035",
+    "payload": {
+      "query": "外面雨一直没停，原定执行时段还适合按原计划进行吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V036",
+    "payload": {
+      "query": "预报说这场雨会贯穿整个班次，有必要把活儿挪到另一天吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-rainfall-delay-001",
+    "evidence": [
+      "advice-rainfall-delay-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V037",
+    "payload": {
+      "query": "持续降水改期后设备进水应找哪个厂家报修？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V038",
+    "payload": {
+      "query": "降雨影响镜头成像时防水罩要选哪个型号？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V039",
+    "payload": {
+      "query": "下雨延期，保险能赔付租机损失吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V040",
+    "payload": {
+      "query": "雨停以后至少晾干多少分钟才可以重新出勤？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V041",
+    "payload": {
+      "query": "在高湿环境下执行任务前，对设备需要重点核查哪些方面？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V042",
+    "payload": {
+      "query": "湿度很高，设备外部防护是否也属于重点检查项？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V043",
+    "payload": {
+      "query": "要是赶上湿度很大的天气，准备飞之前想确认设备状态，一般该重点看哪些地方？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V044",
+    "payload": {
+      "query": "湿度高的时候准备起飞，怕设备出问题，起飞前可以怎么加强检查，必要时还能多做什么观察？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-humidity-equipment-002",
+    "evidence": [
+      "advice-humidity-equipment-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V045",
+    "payload": {
+      "query": "高湿天气下电池触点清洁要用哪种溶剂？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V046",
+    "payload": {
+      "query": "镜头已经结露时，除雾加热器应该调到几度？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V047",
+    "payload": {
+      "query": "潮湿环境下起飞前待机观察，电压波动允许多大？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V048",
+    "payload": {
+      "query": "高湿下外壳出现水珠，保修是否失效？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V049",
+    "payload": {
+      "query": "在黄色高风险预警条件下，是否建议按原计划执行？如果当前仍存在局部可执行窗口，任务安排上应如何处理？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V050",
+    "payload": {
+      "query": "黄色预警下仍能局部作业，是否适合将任务强度往下调？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V051",
+    "payload": {
+      "query": "黄色高风险预警已经亮起来了，眼前还有局部能执行的窗口，这时候还照着原计划走合适吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V052",
+    "payload": {
+      "query": "任务执行环境处于黄色高风险预警，但局部可执行窗口仍然存在；从稳妥角度出发，是继续原计划，还是应该改变执行安排？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-yellow-caution-001",
+    "evidence": [
+      "advice-warning-yellow-caution-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V053",
+    "payload": {
+      "query": "黄色预警降低任务强度后一天最多飞几架次？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V054",
+    "payload": {
+      "query": "黄色预警下切换推荐窗口需要哪位主管授权？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V055",
+    "payload": {
+      "query": "黄色预警降级的气象局内部评审标准是什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V056",
+    "payload": {
+      "query": "黄色预警时缩短任务的工单状态码是什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V057",
+    "payload": {
+      "query": "任务执行过程中如果出现橙色及以上高风险预警，按照现有要求，当前任务和当前窗口应怎么处置，任务时间后续怎么安排？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V058",
+    "payload": {
+      "query": "预警从橙色升到红色后，原时段是否还应保留？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V059",
+    "payload": {
+      "query": "这边正忙着一个任务，突然来了橙色以上的高风险预警，大家拿不准这活还能不能接着干、这个窗口要不要先处理，应该怎么答复？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V060",
+    "payload": {
+      "query": "要是任务做到一半碰到橙色甚至更高等级的高风险预警，负责人问是继续推进还是调整安排，窗口和任务时间按规则该怎么弄？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-warning-orange-cancel-002",
+    "evidence": [
+      "advice-warning-orange-cancel-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V061",
+    "payload": {
+      "query": "橙色预警取消当前窗口，客户能领到改期券吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V062",
+    "payload": {
+      "query": "红色高风险预警后重新排期，名单由谁审核？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V063",
+    "payload": {
+      "query": "橙色预警停飞会扣掉飞手当月积分吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V064",
+    "payload": {
+      "query": "取消橙色预警时段的任务后怎么打印退款凭证？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V065",
+    "payload": {
+      "query": "有一个悬停拍摄项目，预报显示风速中等偏高，业务上应如何安排执行时机？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-hover-sensitive-001",
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V066",
+    "payload": {
+      "query": "外景悬停拍摄遇到天气不稳定时，按业务判断应不应该按原计划执行？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-hover-sensitive-001",
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V067",
+    "payload": {
+      "query": "手头这个悬停镜头赶上风有点大、天气也不太稳，这时候怎么排更稳妥？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-hover-sensitive-001",
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V068",
+    "payload": {
+      "query": "拍摄里需要悬停，现场风况中等偏高且姿态稳定性要求高，这个档期你会建议怎么处理？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "advice-hover-sensitive-001",
+    "evidence": [
+      "advice-hover-sensitive-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V069",
+    "payload": {
+      "query": "悬停拍摄遇风抖动，云台增益调到多少合适？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V070",
+    "payload": {
+      "query": "悬停对风敏感，哪些机型有双重稳像认证？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V071",
+    "payload": {
+      "query": "强风中定点摄影的防抖滤镜品牌推荐哪个？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V072",
+    "payload": {
+      "query": "不稳定天气影响悬停，稳像失效怎么走售后？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V073",
+    "payload": {
+      "query": "我们安排测绘飞行计划时，时段选择上最该优先保证什么？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-survey-precision-002",
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V074",
+    "payload": {
+      "query": "测绘任务和一般巡航任务相比，在飞行时段选择上更依赖哪类窗口？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-survey-precision-002",
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V075",
+    "payload": {
+      "query": "手头只有一些零散的可飞小时，测绘任务要不要先排进去？你会怎么建议？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-survey-precision-002",
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V076",
+    "payload": {
+      "query": "做测绘的人说能飞的时间被切成一小段一小段，他们在纠结是马上飞还是再等等，这种情况通常怎么判断？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "advice-survey-precision-002",
+    "evidence": [
+      "advice-survey-precision-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V077",
+    "payload": {
+      "query": "碎片化测绘窗口拼接时控制点需要布设几个？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V078",
+    "payload": {
+      "query": "测绘等连续时段期间，外包人员的食宿谁承担？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V079",
+    "payload": {
+      "query": "测绘窗口不连贯时正射图的拼接误差允许多少厘米？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V080",
+    "payload": {
+      "query": "低空测绘按连续时段排班，跨天的夜班津贴如何发放？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V081",
+    "payload": {
+      "query": "在安排项目执行时段时，如果系统已经给出了推荐窗口，业务上应以哪个时间窗口作为执行依据？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-recommend-window-001",
+    "evidence": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V082",
+    "payload": {
+      "query": "业务排期时遇到原始计划时段和系统推荐窗口不一致，应优先采用哪一个来减少执行阶段的天气不确定性？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-recommend-window-001",
+    "evidence": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V083",
+    "payload": {
+      "query": "咱们排执行时间的时候，要是系统那边已经给了推荐窗口，那到底按推荐的那个来，还是按原来计划的那个来？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-recommend-window-001",
+    "evidence": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V084",
+    "payload": {
+      "query": "排班系统另外挑了个时间，采纳它对天气变化带来的不确定性有什么帮助？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-recommend-window-001",
+    "evidence": [
+      "advice-recommend-window-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V085",
+    "payload": {
+      "query": "系统推荐时段更合适，改签的手续费能免吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V086",
+    "payload": {
+      "query": "推荐窗口覆盖原计划时，旧时间在数据库哪张表里？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V087",
+    "payload": {
+      "query": "原始计划和推荐时段的差异记录在哪个页面导出？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V088",
+    "payload": {
+      "query": "系统优先选推荐窗口时会发短信给哪位联系人？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V089",
+    "payload": {
+      "query": "多地点作业排班除了敲定首选点以外还应保存哪些选项？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-compare-topk-002",
+    "evidence": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V090",
+    "payload": {
+      "query": "环境容易变化，多地点任务怎样安排备选以方便临时调序？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-compare-topk-002",
+    "evidence": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V091",
+    "payload": {
+      "query": "手里好几个场地，只留排名第一的那家够不够？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-compare-topk-002",
+    "evidence": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V092",
+    "payload": {
+      "query": "首选点天气一变就得换地方，排班前怎样留后手？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "advice-compare-topk-002",
+    "evidence": [
+      "advice-compare-topk-002::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V093",
+    "payload": {
+      "query": "多地点的备选清单具体用哪种排序算法？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V094",
+    "payload": {
+      "query": "保留多个备选地点时清单能一键导入车载导航吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V095",
+    "payload": {
+      "query": "多地点候选切换后怎么同步财务预算？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V096",
+    "payload": {
+      "query": "Top-K 备选地点最多能跨几个省？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V097",
+    "payload": {
+      "query": "我们准备在本地执行无人机低空巡检任务，起飞前需要核查哪些合规事项？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "policy-national-regulation-check-001",
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V098",
+    "payload": {
+      "query": "公司计划开展无人机低空作业，执行前应检查飞行活动是否满足哪些管理要求？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-national-regulation-check-001",
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V099",
+    "payload": {
+      "query": "周末想在本地用无人机做低空拍摄，飞之前得确认哪些事情才算合规？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-national-regulation-check-001",
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V100",
+    "payload": {
+      "query": "如果无人机低空任务涉及管制空域、敏感区域或高风险情况，遇到这类任务应以哪方面的最新要求为准？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-national-regulation-check-001",
+    "evidence": [
+      "policy-national-regulation-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V101",
+    "payload": {
+      "query": "管制空域申请材料寄到哪个邮政编码？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V102",
+    "payload": {
+      "query": "飞行计划备案后多长时间能拿到受理号？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V103",
+    "payload": {
+      "query": "现场安全管理要求里规定要配几名保安？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V104",
+    "payload": {
+      "query": "无人机违反实名登记要求会被罚款多少元？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V105",
+    "payload": {
+      "query": "启用无人机前，实名手续、设备激活和资料更新分别要确认什么状态？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-registration-activation-001",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "authored"
+  },
+  {
+    "id": "V106",
+    "payload": {
+      "query": "如果无人机机型、用途或运营主体有变化，执行任务前需要重新核对哪些内容？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-registration-activation-001",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V107",
+    "payload": {
+      "query": "我们队里一架无人机原来由一家公司运营，后来换成另一家公司来管，下次出任务前还用不用再把相关信息核对一遍？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-registration-activation-001",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V108",
+    "payload": {
+      "query": "有台无人机原先用于航拍，现在临时改作别的用途，准备执行飞行任务前，在手续上还要不要重新核对什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-registration-activation-001",
+    "evidence": [
+      "policy-registration-activation-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V109",
+    "payload": {
+      "query": "运营主体变更后，实名登记的证书补办费是多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V110",
+    "payload": {
+      "query": "设备已经激活，旧账号注销后怎样转移绑定？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V111",
+    "payload": {
+      "query": "无人机改用途后重新登记要提供哪种格式的照片？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V112",
+    "payload": {
+      "query": "核对实名登记和激活信息需要携带购机发票原件吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V113",
+    "payload": {
+      "city": "深圳",
+      "query": "在深圳执行无人机任务前，空域核查需要覆盖任务区域的哪些情况？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-shenzhen-airspace-check-001",
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V114",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳的无人机任务如果无法确认空域状态，系统在放行和用户提示方面应怎么处理？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-shenzhen-airspace-check-001",
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V115",
+    "payload": {
+      "city": "深圳",
+      "query": "我们准备在深圳飞一次无人机，飞前对任务区域空域状态拿不准，这种情况怎么处理比较稳妥？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-shenzhen-airspace-check-001",
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V116",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳这边要飞无人机，任务区域周边情况比较复杂，起飞前得先核查哪些区域类型，免得漏掉限制？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-shenzhen-airspace-check-001",
+    "evidence": [
+      "policy-shenzhen-airspace-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V117",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳机场净空保护区的矢量地图在哪里下载？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V118",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳临时管控区域核实空域时，周六人工窗口上班吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V119",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳人口密集区作业审批可否委托外地公司代办？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V120",
+    "payload": {
+      "city": "深圳",
+      "query": "深圳机场周围距离跑道多远算净空保护区？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V121",
+    "payload": {
+      "city": "广州",
+      "query": "我们在广州安排无人机任务前，需要重点核查哪些区域限制条件？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V122",
+    "payload": {
+      "city": "广州",
+      "query": "广州无人机项目启动前，关于可能涉及的管控区域，应按什么要求确认并提醒用户？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V123",
+    "payload": {
+      "city": "广州",
+      "query": "我准备在广州飞无人机做任务，起飞前得先留意哪些地方不能随便飞？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V124",
+    "payload": {
+      "city": "广州",
+      "query": "朋友要在广州操作无人机，我想提醒他任务前别漏掉管控区域，应该让他关注哪些限制，遇到管控区域又该以什么为准？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-guangzhou-controlled-airspace-001",
+    "evidence": [
+      "policy-guangzhou-controlled-airspace-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V125",
+    "payload": {
+      "city": "广州",
+      "query": "广州重点单位周边空域的电子围栏文件如何导出？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V126",
+    "payload": {
+      "city": "广州",
+      "query": "广州大型活动临时安保区的现场通行证在哪里领取？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V127",
+    "payload": {
+      "city": "广州",
+      "query": "广州限飞区批复的电子签章能否跨区复用？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V128",
+    "payload": {
+      "city": "广州",
+      "query": "广州体育中心下周一有没有新增临时管控公告？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V129",
+    "payload": {
+      "query": "我们准备用DJI设备执行外场任务，任务评估前在设备侧要关注哪类飞行限制信息？一旦看到禁飞、限飞或需解禁提示，任务评估中应怎样处理？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-geozone-check-001",
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V130",
+    "payload": {
+      "query": "巡检项目准备使用DJI设备执行任务，任务评估时除了常规计划，还要把设备侧哪些提示纳入考虑？遇到禁飞、限飞或需解禁提示时，评估中应如何对待？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "policy-geozone-check-001",
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "advice",
+    "source": "deepseek"
+  },
+  {
+    "id": "V131",
+    "payload": {
+      "query": "飞机自己跳出需要解禁的提醒，做任务评估时可以忽略它吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-geozone-check-001",
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "authored"
+  },
+  {
+    "id": "V132",
+    "payload": {
+      "query": "有人临时问，拿DJI设备出去执行任务前，设备上那些FlySafe或相关地理围栏提示要不要先过一眼？万一看到禁飞、限飞或需解禁提示，任务评估时又该怎么处理？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "policy-geozone-check-001",
+    "evidence": [
+      "policy-geozone-check-001::chunk-1"
+    ],
+    "suite": "original",
+    "category": "spoken",
+    "source": "deepseek"
+  },
+  {
+    "id": "V133",
+    "payload": {
+      "query": "DJI FlySafe 的地理围栏授权能否在两架设备间共享？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V134",
+    "payload": {
+      "query": "设备提示需解禁时，飞行器序列号从哪里读取？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V135",
+    "payload": {
+      "query": "DJI 限飞提醒弹出后用什么快捷键截屏？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V136",
+    "payload": {
+      "query": "DJI 地理围栏离线地图多久会自动更新？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "missing",
+    "source": "authored"
+  },
+  {
+    "id": "V137",
+    "payload": {
+      "query": "遥控器怎样恢复出厂设置？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V138",
+    "payload": {
+      "query": "航拍素材如何批量加水印？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V139",
+    "payload": {
+      "query": "锂电池走快递要不要特殊包装？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V140",
+    "payload": {
+      "query": "飞行模拟器在苹果电脑上怎么安装？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V141",
+    "payload": {
+      "query": "操控员考试理论科目满分多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V142",
+    "payload": {
+      "query": "相机照片偏紫怎么校正白平衡？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V143",
+    "payload": {
+      "query": "线上采购无人机的电子发票怎么开？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V144",
+    "payload": {
+      "query": "租赁无人机押金可以微信支付吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "original",
+    "category": "outside",
+    "source": "authored"
+  },
+  {
+    "id": "V145",
+    "payload": {
+      "query": "巡航每小时下到多少毫米雨就进了禁止起飞那一档？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_precip_mm",
+    "evidence": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V146",
+    "payload": {
+      "query": "按巡航逐小时规则，若小时降水量为0.29毫米，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_precip_mm",
+    "evidence": [
+      "numeric-cruise-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V147",
+    "payload": {
+      "query": "巡航时，每小时降雪深度到多少厘米就禁飞？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V148",
+    "payload": {
+      "query": "做巡航计划时，雨的可能性到百分之几会踩禁飞线？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_pop_percent",
+    "evidence": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V149",
+    "payload": {
+      "query": "在巡航逐小时规则中，若某一小时的降水概率为70%，按该指标是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_pop_percent",
+    "evidence": [
+      "numeric-cruise-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V150",
+    "payload": {
+      "query": "巡航时，大雾概率达到多少会禁飞？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V151",
+    "payload": {
+      "query": "巡航没有禁飞项，空气湿度到哪个百分比就得慎飞？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-caution_humidity_percent",
+    "evidence": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V152",
+    "payload": {
+      "query": "在巡航逐小时规则中，未触发禁飞条件时，若相对湿度为86%，是否会触发慎飞判定？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-caution_humidity_percent",
+    "evidence": [
+      "numeric-cruise-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V153",
+    "payload": {
+      "query": "巡航时，设备舱内湿度上限是多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V154",
+    "payload": {
+      "query": "巡航规则里的大风禁飞线换成公里每小时看是多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V155",
+    "payload": {
+      "query": "在巡航逐小时规则中，当风速为24km/h时，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-cruise-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-cruise-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V156",
+    "payload": {
+      "query": "巡航时，抗侧风测试的阵风上限是多少？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V157",
+    "payload": {
+      "query": "设备巡检看的是一小时雨量，红线设在几毫米？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_precip_mm",
+    "evidence": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V158",
+    "payload": {
+      "query": "在设备巡检逐小时规则中，若小时降水量为0.25毫米，按该指标是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_precip_mm",
+    "evidence": [
+      "numeric-inspection-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V159",
+    "payload": {
+      "query": "设备巡检时，累计六小时雨量达到多少要停工？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V160",
+    "payload": {
+      "query": "给设备做巡检，预报的降雨概率禁飞门槛怎么定的？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_pop_percent",
+    "evidence": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V161",
+    "payload": {
+      "query": "在设备巡检逐小时规则中，若设备巡检时的逐小时降水概率为64%，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_pop_percent",
+    "evidence": [
+      "numeric-inspection-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V162",
+    "payload": {
+      "query": "设备巡检时，冰雹发生概率禁飞线是多少？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V163",
+    "payload": {
+      "query": "巡检暂时没碰禁飞线，湿度要多高才会亮慎飞？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-caution_humidity_percent",
+    "evidence": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V164",
+    "payload": {
+      "query": "在设备巡检逐小时规则中，若未触发禁飞条件且相对湿度为79%，是否会触发慎飞判定？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-caution_humidity_percent",
+    "evidence": [
+      "numeric-inspection-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V165",
+    "payload": {
+      "query": "设备巡检时，电池剩余电量低于多少需要慎飞？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V166",
+    "payload": {
+      "query": "巡检按小时评估，风大到每小时多少公里必须停？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V167",
+    "payload": {
+      "query": "在设备巡检逐小时规则下，若逐小时风速为26km/h，按该指标是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": "numeric-inspection-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-inspection-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V168",
+    "payload": {
+      "query": "设备巡检时，风向偏转多少度算禁飞？",
+      "top_k": 3,
+      "task_type": "inspection"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V169",
+    "payload": {
+      "query": "定点悬停拍摄那档，触发禁飞的一小时积雨量下界是多少？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_precip_mm",
+    "evidence": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V170",
+    "payload": {
+      "query": "在定点悬停拍摄逐小时规则中，若小时降水量为0.19毫米，按该指标是否触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_precip_mm",
+    "evidence": [
+      "numeric-hover-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V171",
+    "payload": {
+      "query": "定点悬停拍摄时，镜头每分钟允许接触多少雨水？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V172",
+    "payload": {
+      "query": "给悬停摄影排班，哪个降水概率阈值开始禁止作业？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_pop_percent",
+    "evidence": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V173",
+    "payload": {
+      "query": "在定点悬停拍摄逐小时规则中，若降水概率为61%，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_pop_percent",
+    "evidence": [
+      "numeric-hover-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V174",
+    "payload": {
+      "query": "定点悬停拍摄时，雷暴概率达到多少会禁飞？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V175",
+    "payload": {
+      "query": "悬停拍摄未禁飞时，湿度触发慎飞的具体数值是多少？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-caution_humidity_percent",
+    "evidence": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V176",
+    "payload": {
+      "query": "在定点悬停拍摄逐小时规则下，若未触发禁飞条件，相对湿度为80%时，按该指标是否会触发慎飞判定？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-caution_humidity_percent",
+    "evidence": [
+      "numeric-hover-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V177",
+    "payload": {
+      "query": "定点悬停拍摄时，湿度连续超限几分钟才弹窗？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V178",
+    "payload": {
+      "query": "定点拍摄不移动，禁飞风速是从每小时多少千米算起？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V179",
+    "payload": {
+      "query": "按定点悬停拍摄逐小时规则，当风速为24 km/h时，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": "numeric-hover-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-hover-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V180",
+    "payload": {
+      "query": "定点悬停拍摄时，最大允许垂直风速是多少？",
+      "top_k": 3,
+      "task_type": "hover"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V181",
+    "payload": {
+      "query": "航测用的规则中，一小时多少毫米雨会让这一小时禁飞？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_precip_mm",
+    "evidence": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V182",
+    "payload": {
+      "query": "在低空测绘逐小时规则中，若小时降水量为0.22毫米，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_precip_mm",
+    "evidence": [
+      "numeric-survey-prohibited_precip_mm::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V183",
+    "payload": {
+      "query": "低空测绘时，降水量传感器的测量精度是多少？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V184",
+    "payload": {
+      "query": "做测绘，预报落雨的概率过哪条线就不许飞？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_pop_percent",
+    "evidence": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V185",
+    "payload": {
+      "query": "在低空测绘逐小时规则下，若降水概率为59%，按该指标是否触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_pop_percent",
+    "evidence": [
+      "numeric-survey-prohibited_pop_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V186",
+    "payload": {
+      "query": "低空测绘时，降雨概率预报的置信区间怎么求？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V187",
+    "payload": {
+      "query": "测绘排除禁飞因素后，从多高的相对湿度开始提示谨慎？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-caution_humidity_percent",
+    "evidence": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V188",
+    "payload": {
+      "query": "测绘这班没触发禁飞，湿度表显示77%，仅看这项需要按慎飞处理吗？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-caution_humidity_percent",
+    "evidence": [
+      "numeric-survey-caution_humidity_percent::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V189",
+    "payload": {
+      "query": "低空测绘时，湿度仪校验误差最多几个百分点？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V190",
+    "payload": {
+      "query": "测绘逐小时判定里，哪一个风速值是禁飞起点？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "threshold",
+    "source": "authored"
+  },
+  {
+    "id": "V191",
+    "payload": {
+      "query": "在低空测绘逐小时规则下，风速为26km/h时，是否会触发禁飞判定？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": "numeric-survey-prohibited_wind_speed_kmh",
+    "evidence": [
+      "numeric-survey-prohibited_wind_speed_kmh::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "boundary",
+    "source": "deepseek-edited"
+  },
+  {
+    "id": "V192",
+    "payload": {
+      "query": "低空测绘时，风速一小时内上升多少就要返航？",
+      "top_k": 3,
+      "task_type": "survey"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "numeric_missing",
+    "source": "authored"
+  },
+  {
+    "id": "V193",
+    "payload": {
+      "query": "想把推荐窗口往后搜索四天，这个扫描时长落在允许范围内吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "derived",
+    "source": "authored"
+  },
+  {
+    "id": "V194",
+    "payload": {
+      "query": "扫描时长取缺省值和上限时相差几天？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-scan_hours",
+    "evidence": [
+      "numeric-scan_hours::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "derived",
+    "source": "authored"
+  },
+  {
+    "id": "V195",
+    "payload": {
+      "query": "扫描时长最长可配多少小时，超出后扣多少积分？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "partial",
+    "source": "authored"
+  },
+  {
+    "id": "V196",
+    "payload": {
+      "query": "最小扫描时长是几小时，这个限制由哪个部门审批？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "partial",
+    "source": "authored"
+  },
+  {
+    "id": "V197",
+    "payload": {
+      "query": "推荐窗口连续时长的最低配置能选半小时吗？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "derived",
+    "source": "authored"
+  },
+  {
+    "id": "V198",
+    "payload": {
+      "query": "最短连续时长不填的话和允许设置的最小值差几个钟头？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": "numeric-min_window_hours",
+    "evidence": [
+      "numeric-min_window_hours::chunk-1"
+    ],
+    "suite": "numeric",
+    "category": "derived",
+    "source": "authored"
+  },
+  {
+    "id": "V199",
+    "payload": {
+      "query": "最短连续时长的默认值和数据库列名分别是什么？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "partial",
+    "source": "authored"
+  },
+  {
+    "id": "V200",
+    "payload": {
+      "query": "推荐窗口最短连续时长上限是多少，调大后怎么恢复历史配置？",
+      "top_k": 3,
+      "task_type": "cruise"
+    },
+    "expected": null,
+    "evidence": [],
+    "suite": "numeric",
+    "category": "partial",
+    "source": "authored"
+  }
+]

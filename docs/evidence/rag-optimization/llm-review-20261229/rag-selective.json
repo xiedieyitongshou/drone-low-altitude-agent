@@ -1,0 +1,102 @@
+{
+  "B": {
+    "counts": {
+      "核心命中": 98,
+      "正确拒答": 35,
+      "业务命中": 6,
+      "误放行": 6,
+      "非核心": 1,
+      "误杀": 2
+    },
+    "precision": 94.29,
+    "recall": 98.02,
+    "mean": 451.57,
+    "p50": 581.29,
+    "p95": 763.37,
+    "calls": 0,
+    "finish": {}
+  },
+  "D": {
+    "counts": {
+      "核心命中": 90,
+      "误杀": 11,
+      "正确拒答": 41,
+      "业务命中": 6
+    },
+    "precision": 100.0,
+    "recall": 89.11,
+    "mean": 1394.91,
+    "p50": 717.28,
+    "p95": 3521.02,
+    "calls": 73,
+    "finish": {
+      "stop": 72,
+      "length": 1
+    },
+    "prompt_tokens": 20129,
+    "completion_tokens": 20317,
+    "total_tokens": 40446,
+    "prompt_cache_hit_tokens": 7287,
+    "reasoning": 16289
+  },
+  "E": {
+    "counts": {
+      "核心命中": 100,
+      "正确拒答": 41,
+      "业务命中": 6,
+      "非核心": 1
+    },
+    "precision": 100.0,
+    "recall": 100.0,
+    "mean": 707.8,
+    "p50": 603.72,
+    "p95": 1848.85,
+    "calls": 24,
+    "finish": {
+      "stop": 24
+    },
+    "prompt_tokens": 7359,
+    "completion_tokens": 4215,
+    "total_tokens": 11574,
+    "prompt_cache_hit_tokens": 2035,
+    "reasoning": 3073
+  },
+  "rescue": {
+    "calls": 10,
+    "finish": {
+      "stop": 10
+    },
+    "prompt_tokens": 3698,
+    "completion_tokens": 1196,
+    "total_tokens": 4894,
+    "prompt_cache_hit_tokens": 1024,
+    "reasoning": 748
+  },
+  "check": {
+    "calls": 14,
+    "finish": {
+      "stop": 14
+    },
+    "prompt_tokens": 3661,
+    "completion_tokens": 3019,
+    "total_tokens": 6680,
+    "prompt_cache_hit_tokens": 1011,
+    "reasoning": 2325
+  },
+  "routes": {
+    "direct": 59,
+    "rescue_no_candidate": 7,
+    "rescue_INSUFFICIENT": 8,
+    "context": 6,
+    "empty": 20,
+    "INSUFFICIENT": 5,
+    "rescue_SUFFICIENT": 2,
+    "rule_reject": 1,
+    "SUFFICIENT": 9,
+    "rule_pass": 31
+  },
+  "recovered": {
+    "HP18": "核心命中",
+    "NP34": "核心命中"
+  }
+}

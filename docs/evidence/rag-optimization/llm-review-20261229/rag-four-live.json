@@ -1,0 +1,210 @@
+{
+  "A": {
+    "n": 148,
+    "counts": {
+      "核心命中": 85,
+      "正确拒答": 38,
+      "误杀": 16,
+      "业务命中": 3,
+      "业务未命中": 3,
+      "误放行": 3
+    },
+    "precision": 96.59,
+    "recall": 84.16,
+    "mean": 3903.96,
+    "p50": 2993.77,
+    "p95": 10917.06,
+    "called": 128,
+    "calls": 173,
+    "input": 141110,
+    "output": 110780,
+    "total": 251890,
+    "cached": 26361,
+    "reasoning": 66453,
+    "finish": {
+      "stop": 159,
+      "length": 14
+    },
+    "missing_usage": 0,
+    "routes": {
+      "not_needed": 32,
+      "completed": 159,
+      "unavailable": 8,
+      "invalid_response": 6
+    },
+    "errors": {
+      "误杀": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P10",
+        "P11",
+        "HP02",
+        "HP03",
+        "HP04",
+        "HP06",
+        "HP07",
+        "HP08",
+        "HP09",
+        "HP16",
+        "HP17",
+        "HP22"
+      ],
+      "误放行": [
+        "HN11",
+        "HN12",
+        "HN14"
+      ],
+      "非核心": []
+    }
+  },
+  "B": {
+    "n": 148,
+    "counts": {
+      "核心命中": 98,
+      "正确拒答": 35,
+      "业务命中": 6,
+      "误放行": 6,
+      "非核心": 1,
+      "误杀": 2
+    },
+    "precision": 94.29,
+    "recall": 98.02,
+    "mean": 447.62,
+    "p50": 569.81,
+    "p95": 796.77,
+    "called": 0,
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "cached": 0,
+    "reasoning": 0,
+    "finish": {},
+    "missing_usage": 0,
+    "routes": {
+      "not_needed": 20,
+      "disabled": 237
+    },
+    "errors": {
+      "误杀": [
+        "HP18",
+        "NP34"
+      ],
+      "误放行": [
+        "HN03",
+        "HN06",
+        "HN14",
+        "HN18",
+        "HN23",
+        "HN25"
+      ],
+      "非核心": [
+        "HP07"
+      ]
+    }
+  },
+  "C": {
+    "n": 148,
+    "counts": {
+      "核心命中": 90,
+      "误杀": 11,
+      "正确拒答": 41,
+      "业务命中": 6
+    },
+    "precision": 100.0,
+    "recall": 89.11,
+    "mean": 1758.52,
+    "p50": 1671.11,
+    "p95": 4598.57,
+    "called": 105,
+    "calls": 105,
+    "input": 28367,
+    "output": 27628,
+    "total": 55995,
+    "cached": 7411,
+    "reasoning": 22102,
+    "finish": {
+      "stop": 104,
+      "length": 1
+    },
+    "missing_usage": 0,
+    "routes": {
+      "SUFFICIENT": 90,
+      "INSUFFICIENT": 14,
+      "empty": 37,
+      "error_LLMClientError": 1,
+      "context": 6
+    },
+    "errors": {
+      "误杀": [
+        "REG",
+        "WIND",
+        "GZ",
+        "D06",
+        "P14",
+        "D15",
+        "D14",
+        "HP05",
+        "HP07",
+        "HP18",
+        "NP34"
+      ],
+      "误放行": [],
+      "非核心": []
+    }
+  },
+  "D": {
+    "n": 148,
+    "counts": {
+      "核心命中": 90,
+      "误杀": 11,
+      "正确拒答": 41,
+      "业务命中": 6
+    },
+    "precision": 100.0,
+    "recall": 89.11,
+    "mean": 1394.91,
+    "p50": 717.28,
+    "p95": 3521.02,
+    "called": 73,
+    "calls": 73,
+    "input": 20129,
+    "output": 20317,
+    "total": 40446,
+    "cached": 7287,
+    "reasoning": 16289,
+    "finish": {
+      "stop": 72,
+      "length": 1
+    },
+    "missing_usage": 0,
+    "routes": {
+      "SUFFICIENT": 59,
+      "INSUFFICIENT": 13,
+      "error_TypeError": 1,
+      "empty": 37,
+      "context": 6,
+      "rule_reject": 1,
+      "rule_pass": 31
+    },
+    "errors": {
+      "误杀": [
+        "REG",
+        "SZ1",
+        "WIND",
+        "D06",
+        "D11",
+        "D14",
+        "P14",
+        "D15",
+        "HP07",
+        "HP18",
+        "NP34"
+      ],
+      "误放行": [],
+      "非核心": []
+    }
+  }
+}

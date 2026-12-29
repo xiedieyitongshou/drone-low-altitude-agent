@@ -1,0 +1,114 @@
+{
+  "B": {
+    "counts": {
+      "core": 91,
+      "correct_reject": 59,
+      "false_accept": 37,
+      "off_target": 6,
+      "false_reject": 7
+    },
+    "accuracy": 78.0,
+    "precision": 72.39,
+    "recall": 93.27,
+    "mean": 867.22,
+    "p50": 905.16,
+    "p95": 1193.85,
+    "calls": 0,
+    "truncated": 0,
+    "missing_usage": 0
+  },
+  "D": {
+    "counts": {
+      "core": 91,
+      "correct_reject": 91,
+      "off_target": 2,
+      "false_reject": 11,
+      "false_accept": 5
+    },
+    "accuracy": 92.0,
+    "precision": 94.9,
+    "recall": 89.42,
+    "mean": 1852.28,
+    "p50": 1856.25,
+    "p95": 3305.34,
+    "calls": 124,
+    "truncated": 0,
+    "missing_usage": 0,
+    "prompt_tokens": 33864,
+    "completion_tokens": 24055,
+    "total_tokens": 57919,
+    "prompt_cache_hit_tokens": 11904,
+    "reasoning": 17521
+  },
+  "E": {
+    "counts": {
+      "core": 92,
+      "correct_reject": 66,
+      "false_accept": 30,
+      "off_target": 9,
+      "false_reject": 3
+    },
+    "accuracy": 83.5,
+    "precision": 77.1,
+    "recall": 97.12,
+    "mean": 1377.98,
+    "p50": 1061.32,
+    "p95": 2671.22,
+    "calls": 69,
+    "truncated": 0,
+    "missing_usage": 0,
+    "prompt_tokens": 24694,
+    "completion_tokens": 10859,
+    "total_tokens": 35553,
+    "prompt_cache_hit_tokens": 7538,
+    "reasoning": 7789
+  },
+  "source": {
+    "deepseek": 47,
+    "authored": 137,
+    "deepseek-edited": 16
+  },
+  "generation": {
+    "calls": 33,
+    "prompt_tokens": 5330,
+    "completion_tokens": 33544,
+    "total_tokens": 38874,
+    "reasoning": 30947
+  },
+  "routes": {
+    "direct": 110,
+    "empty": 4,
+    "rescue_INSUFFICIENT": 51,
+    "INSUFFICIENT": 7,
+    "rescue_no_candidate": 7,
+    "rescue_SUFFICIENT": 4,
+    "SUFFICIENT": 7,
+    "rule_pass": 10
+  },
+  "B_reasons": {
+    "insufficient_numeric_evidence": 4,
+    "insufficient_relevance": 62
+  },
+  "rescue": {
+    "calls": 55,
+    "prompt_tokens": 21126,
+    "completion_tokens": 8986,
+    "total_tokens": 30112,
+    "prompt_cache_hit_tokens": 7040,
+    "reasoning": 6538
+  },
+  "check": {
+    "calls": 14,
+    "prompt_tokens": 3568,
+    "completion_tokens": 1873,
+    "total_tokens": 5441,
+    "prompt_cache_hit_tokens": 498,
+    "reasoning": 1251
+  },
+  "recovered": {
+    "V036": "core",
+    "V081": "off_target",
+    "V084": "off_target",
+    "V092": "off_target"
+  }
+}

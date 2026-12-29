@@ -1,0 +1,60 @@
+{
+  "B": {
+    "default": {
+      "false_reject": 6,
+      "off_target": 2,
+      "correct_reject": 8
+    },
+    "explicit": {
+      "core": 6,
+      "false_reject": 2,
+      "correct_reject": 5,
+      "false_accept": 3
+    },
+    "usage": {}
+  },
+  "D": {
+    "default": {
+      "false_reject": 7,
+      "off_target": 1,
+      "correct_reject": 8
+    },
+    "explicit": {
+      "core": 6,
+      "false_reject": 2,
+      "correct_reject": 8
+    },
+    "usage": {
+      "calls": 9,
+      "prompt_tokens": 2401,
+      "completion_tokens": 1372,
+      "total_tokens": 3773,
+      "prompt_cache_hit_tokens": 896,
+      "reasoning": 940
+    }
+  },
+  "E": {
+    "default": {
+      "off_target": 5,
+      "correct_reject": 8,
+      "false_reject": 3
+    },
+    "explicit": {
+      "core": 8,
+      "correct_reject": 6,
+      "false_accept": 2
+    },
+    "usage": {
+      "calls": 8,
+      "prompt_tokens": 2106,
+      "completion_tokens": 1073,
+      "total_tokens": 3179,
+      "reasoning": 725,
+      "prompt_cache_hit_tokens": 640
+    },
+    "rescued": {
+      "V084": "core",
+      "V091": "core"
+    }
+  }
+}
