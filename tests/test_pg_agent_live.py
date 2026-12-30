@@ -132,12 +132,39 @@ def test_pg_agent_live(monkeypatch):
                 ("clarify", f"{day}14:00到16:00适合做无人机巡检吗？", None),
                 ("clarify", "地点是深圳，其他条件不变", "evaluate"),
             ]
+    dialogue = external and os.getenv("PG_DIALOGUE_TEST") == "1"
+    if dialogue:
+        from app.agent import tools
+        recorded = []
+        original = tools.retrieve_knowledge_by_request
+        def capture(request, **kwargs):
+            recorded.append((request.query, request.city))
+            return original(request, **kwargs)
+        monkeypatch.setattr(tools, "retrieve_knowledge_by_request", capture)
+        flight_requests = []
+        evaluate = tools.evaluate_cruise_request_with_artifacts
+
+        def capture_flight(request):
+            flight_requests.append(request.location)
+            return evaluate(request)
+
+        monkeypatch.setattr(tools, "evaluate_cruise_request_with_artifacts", capture_flight)
+        cases = [
+            ("short", "本地报备政策", None), ("short", "深圳", "knowledge"),
+            ("full", "本地无人机作业报备政策有哪些注意事项？", None),
+            ("full", "深圳", "knowledge"), ("full", "广州呢？", "knowledge"),
+            ("mixed", "明天14:00到16:00适合做无人机巡检吗？", None),
+            ("mixed", "本地报备政策", None), ("mixed", "深圳", "knowledge"),
+            ("mixed", "飞行地点填广州", "evaluate"),
+        ]
     with TestClient(app, raise_server_exceptions=False) as client:
         credentials = dict(username="pg_smoke", password=uuid4().hex)
         assert client.post("/auth/register", json=credentials).status_code == 201
         token = client.post("/auth/login", json=credentials).json()["access_token"]
         headers = {"Authorization": "Bearer " + token}
         for sid, query, intent in cases:
+            if dialogue:
+                recorded.clear()
             speed, scale = {"wind": ("18", "3"), "reject": ("60", "7-8")}.get(sid, ("5", "1-2"))
             calls.clear()
             traffic.clear()
@@ -169,7 +196,17 @@ def test_pg_agent_live(monkeypatch):
             else:
                 ok = data.get("intent") == intent and data.get("success") and bool(calls) and all(
                     c[0] == "pg_hybrid" and c[1] == stats["generation"] and c[2] != "error" for c in calls)
-                if sid == "follow" and calls and calls[-1][2] == "fallback":
+                if dialogue and intent == "knowledge":
+                    print("KNOWLEDGE_REQUEST", recorded, "success", data.get("success"), "calls", calls)
+                    city = "广州" if query == "广州呢？" else "深圳"
+                    topic = "本地无人机作业报备政策有哪些注意事项？" if sid == "full" else "本地报备政策"
+                    assert recorded == [(topic, city)] and not flight_requests
+                elif dialogue and intent == "evaluate":
+                    print("FLIGHT_REQUEST", flight_requests, flush=True)
+                    assert flight_requests == ["广州"] and not recorded
+                    ok = (data.get("success") and data["parsed"].get("location") == "广州"
+                          and data["parsed"].get("task_type") == "inspection" and "evaluate_flight_risk" in tools)
+                elif sid == "follow" and calls and calls[-1][2] == "fallback":
                     # The original BGE also abstains at 0.109566 for this short follow-up.
                     meta = result["tool_results"]["query_knowledge_snippets"]["data"]["retrieval_metadata"]
                     ok = ok and meta["reason_code"] == "low_confidence" and not calls[-1][4] and not calls[-1][5]
@@ -192,6 +229,9 @@ def test_pg_agent_live(monkeypatch):
                 ok = ok and any(t.get("received") for t in traffic)
                 if intent in {"evaluate", "recommend", "compare"}:
                     ok = ok and any(t.get("hours") and t.get("updated") for t in traffic)
+            if dialogue and intent is None:
+                expected_field = "location" if query.startswith("明天") else "city"
+                ok = ok and not tools and expected_field in (data.get("semantic_validation") or {}).get("missing_fields", [])
             if not ok:
                 errors.append((sid, intent))
     assert not errors, errors

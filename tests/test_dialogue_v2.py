@@ -20,6 +20,7 @@ BOUND = dict(BASE, intent="recommend_task", task_id="A", current_task_id="A",
 
 @pytest.fixture(autouse=True)
 def settings(monkeypatch):
+    monkeypatch.delenv("KNOWLEDGE_CONTEXT_ENABLED", raising=False)
     monkeypatch.setenv("NL_PARSER_STRATEGY", "semantic_v2")
     monkeypatch.setenv("NL_PARSER_MODE", "hybrid")
     monkeypatch.setenv("SEMANTIC_V2_CONFIRM_CREATE", "true")
@@ -44,6 +45,81 @@ def test_new_boundary(monkeypatch, action, old):
     assert not state.keys() & (BINDING | RESULTS | {"date","task_type","start_time","end_time"})
     assert state["location"] == "天津"
     assert set(result.semantic_validation["missing_fields"]) == {"date","task_type","start_time","end_time"}
+
+
+@pytest.fixture
+def mixed(monkeypatch):
+    from app.agent import knowledge_context
+    assert knowledge_context.enabled()
+    from app.agent.knowledge_context import KEY
+    return KEY
+
+
+def local_question(mp, ctx):
+    return turn(mp, ctx, "本地报备政策", "new", "knowledge", location_scope="local", topic_mode="new")
+
+
+def test_mixed_replies(monkeypatch, mixed):
+    _, draft = turn(monkeypatch, {}, "明天巡检", "new", "evaluate", {"day":BASE["date"],"kind":"inspection"})
+    result, ctx = local_question(monkeypatch, draft)
+    assert result.semantic_validation["missing_fields"] == ["city"]
+    assert ctx[mixed]["missing_city"]
+    result, ctx = turn(monkeypatch, ctx, "深圳", "fill", "evaluate", {"place":"深圳"})
+    assert result.intent == "knowledge" and result.parsed["city"] == "深圳"
+    assert result.parsed["query"] == "本地报备政策"
+    assert "location" not in ctx and ctx["request_id"] == draft["request_id"]
+    result, ctx = turn(monkeypatch, ctx, "飞行地点填广州", "fill", "evaluate", {"place":"广州"}, target="flight")
+    assert ctx["location"]=="广州" and ctx[mixed]["city"]=="深圳"
+
+
+def test_city_change_and_general(monkeypatch, mixed):
+    _, ctx = turn(monkeypatch, {}, "深圳报备政策", "new", "knowledge", {"place":"深圳"},
+                  topic_mode="new", location_scope="explicit")
+    result, ctx = turn(monkeypatch, ctx, "广州呢", "modify", "knowledge", {"place":"广州"},
+                       topic_mode="reuse", location_scope="explicit")
+    assert result.parsed["query"]=="报备政策" and result.parsed["city"]=="广州"
+    result, ctx = turn(monkeypatch, ctx, "雷暴应如何处理", "new", "knowledge",
+                       topic_mode="new", location_scope="general")
+    assert "city" not in ctx[mixed] and not result.semantic_validation["missing_fields"]
+
+
+def test_missing_explicit_city_does_not_reuse_previous_city(monkeypatch, mixed):
+    _, ctx = turn(monkeypatch, {}, "深圳报备政策", "new", "knowledge", {"place": "深圳"},
+                  topic_mode="new", location_scope="explicit")
+    result, ctx = turn(monkeypatch, ctx, "广州呢", "modify", "knowledge",
+                       topic_mode="reuse", location_scope="explicit")
+    assert result.semantic_validation["missing_fields"] == ["city"]
+    assert "city" not in ctx[mixed]
+
+
+def test_cancel_flight_preserves_knowledge(monkeypatch, mixed):
+    _, ctx = local_question(monkeypatch, BOUND)
+    _, ctx = turn(monkeypatch, ctx, "取消飞行请求", "cancel", None, target="flight")
+    assert ctx[mixed]["missing_city"] and not ctx.keys() & (BINDING | RESULTS)
+    assert ctx["dialogue_focus"]["awaiting"] == "knowledge"
+
+
+def test_knowledge_cannot_confirm_creation(monkeypatch, mixed):
+    draft = dict(BASE, intent="create_task", pending_task_intent="create_task",
+                 waiting_confirmation=True, _pending_fields=["confirmation"])
+    _, ctx = local_question(monkeypatch,draft)
+    result, ctx = turn(monkeypatch,ctx,"是的","confirm")
+    assert "waiting_confirmation" not in ctx and result.semantic_validation["missing_fields"]
+
+
+def test_knowledge_cancel_and_binding(monkeypatch,mixed):
+    _, ctx = local_question(monkeypatch,BOUND)
+    assert all(ctx[k]==v for k,v in BOUND.items())
+    _, ctx = turn(monkeypatch,ctx,"不查政策了","cancel",None,target="knowledge")
+    assert ctx==BOUND
+
+
+def test_explicit_flight_ref(monkeypatch,mixed):
+    result, ctx = turn(monkeypatch,BASE,"这个任务所在地怎么报备","new","knowledge",
+                       location_scope="task_location",topic_mode="new")
+    assert result.parsed["city"]=="深圳" and result.semantic_validation["field_sources"]["city"]=="context"
+    result, after = turn(monkeypatch,ctx,"改为广州","modify","evaluate",{"place":"广州"})
+    assert result.intent=="unknown" and after==ctx
 
 
 def test_copy_and_sources(monkeypatch):
@@ -95,6 +171,7 @@ def test_legacy_pending_import():
 
 
 def test_side_question_and_rejected_frame(monkeypatch):
+    monkeypatch.setenv("KNOWLEDGE_CONTEXT_ENABLED", "false")
     _, ctx = turn(monkeypatch, BOUND, "无人机报备流程", "new", "knowledge")
     assert ctx == BOUND
     with pytest.raises(NaturalLanguageParseError):

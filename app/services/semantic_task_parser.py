@@ -109,7 +109,9 @@ def _generate(query: str, context: dict, reference_time) -> dict:
     request = {"query": query, "context": model_context(context), "current_date": today.isoformat(),
                "relative_dates": {word: (today + timedelta(days=n)).isoformat() for n, word in enumerate(("今天", "明天", "后天", "大后天"))},
                "output_schema": schema}
-    messages = [{"role": "system", "content": protocol.PROMPT},
+    from app.agent import knowledge_context
+    prompt = protocol.PROMPT + (knowledge_context.PROMPT if v2_enabled() and knowledge_context.enabled() else "")
+    messages = [{"role": "system", "content": prompt},
                 {"role": "user", "content": json.dumps(request, ensure_ascii=False)}]
     if native:
         endpoint = base.removesuffix("/v1").removesuffix("/api") + "/api/chat"
@@ -192,7 +194,7 @@ def parse_request(query: str, *, context: dict | None = None, reference_time=Non
     if intent == "create_task":
         parsed["task_title"] = query[:80]
     if intent == "knowledge":
-        parsed["query"] = query
+        parsed["query"] = metadata.get("retrieval_query", query)
     if intent == "select_task_window":
         window = next((w for w in (context or {}).get("last_recommended_windows", [])
                        if w.get("rank") == parsed.get("window_rank")), None)

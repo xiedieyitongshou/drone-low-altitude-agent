@@ -5,6 +5,7 @@ from copy import deepcopy
 from uuid import uuid4
 
 from app.services import semantic_assembly as assembly
+from app.agent import knowledge_context as knowledge
 from app.services import semantic_parser_core as core
 
 FIELDS = core.COMMON | {"candidate_locations", "locations", "scan_hours", "min_window_hours"}
@@ -41,6 +42,8 @@ def output_schema():
     props["copy_scope"] = {"enum": [None, "all", "selected"]}
     props["reference"] = {"enum": [None, "active_request", "previous_request"]}
     props["created_date"] = props["values"]["properties"]["day"]
+    if knowledge.enabled():
+        knowledge.extend(schema)
     return schema
 
 
@@ -61,6 +64,11 @@ def project(record):
     allowed = FIELDS | BINDING | RESULTS | {"intent", "pending_task_intent", "_pending_fields",
               "_request_fields", "previous_request", "waiting_confirmation", "request_id", "ambiguous_task",
               "_cleared_fields"}
+    if knowledge.enabled():
+        for key in (knowledge.KEY, knowledge.FOCUS):
+            if key in record:
+                ctx[key] = record[key]
+                allowed.add(key)
     return {k: deepcopy(v) for k, v in ctx.items() if k in allowed}
 
 
@@ -76,7 +84,8 @@ def transition(raw, query, context, diagnostics):
         info.update(clarification_message=message, clarification_reason=reason, preserve=True)
         return {"intent": None, "missing_fields": ["intent"]}, {}, "clarify"
 
-    frame = {k: v for k, v in raw.items() if k not in EXTRA}
+    extra = EXTRA | knowledge.OPTIONS.keys() if knowledge.enabled() else EXTRA
+    frame = {k: v for k, v in raw.items() if k not in extra}
     if raw.get("copy_scope") not in (None, "all", "selected"):
         raise ValueError("Invalid copy scope")
     if raw.get("created_date") and action != "switch":
@@ -96,6 +105,10 @@ def transition(raw, query, context, diagnostics):
             or (clear and action not in {"modify", "fill"}) or raw.get("reference") not in
             (None, "active_request", "previous_request")):
         return ask("请明确需要保留和清除哪些条件。")
+    if knowledge.enabled():
+        decision = knowledge.resolve(raw, query, context, info, diagnostics, ask)
+        if decision is not None:
+            return decision
     if action == "resume_search":
         if (not context.get("search_id") or context.get("intent") not in {"recommend","recommend_task","compare_task"}
                 or supplied - {"location", "candidate_locations", "locations"}):
@@ -213,6 +226,8 @@ def transition(raw, query, context, diagnostics):
 
 
 def save(store, session_id, user_id, query, intent, parsed, meta):
+    if knowledge.enabled() and (intent == "knowledge" or meta.get("cancel_domain")):
+        return knowledge.save_side(store, session_id, user_id, query, parsed, meta)
     if intent == "knowledge":
         return
     action = meta.get("action")
@@ -250,4 +265,7 @@ def save(store, session_id, user_id, query, intent, parsed, meta):
         if meta.get("clarification_reason") == "confirmation":
             state["waiting_confirmation"] = True
     state["_request_fields"] = sorted(parsed.keys() & FIELDS)
+    if knowledge.enabled() and knowledge.KEY in old:
+        state[knowledge.KEY] = old[knowledge.KEY]
+        state[knowledge.FOCUS] = {"active": "flight", "awaiting": "flight" if meta.get("missing_fields") else None}
     store.set(session_id, state, user_id=user_id, title=query[:80])

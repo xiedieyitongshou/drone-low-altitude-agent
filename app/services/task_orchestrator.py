@@ -774,7 +774,8 @@ def _orchestrate_task_query_with_agent_loop(
         if semantic_parser.v2_enabled() and observation:
             observation.emit("state_update", metadata={"source": "context_transition", **{
                 k: meta.get(k) for k in ("raw_action", "action", "field_sources", "cleared_fields",
-                                         "invalidated_fields", "clarification_reason", "missing_fields")}})
+                                         "invalidated_fields", "clarification_reason", "missing_fields",
+                                         "domain", "location_scope", "topic_mode", "knowledge_id")}})
         if check_input_guardrail(state).allowed:
             semantic_parser.save_context(session_memory_store, session_id=session_id, user_id=normalized_user_id, query=query,
                                          intent=parsed_result.intent, parsed=parsed_result.parsed, metadata=parsed_result.semantic_validation)

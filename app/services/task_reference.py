@@ -148,6 +148,10 @@ def resolve(query, cached, store, execution, session_id, *, structured=None):
 
         return reply("请在任务单页面浏览和查看详情。")
     selected = None
+    from app.agent import knowledge_context
+    if (v2_enabled() and knowledge_context.enabled() and pending and choice and not choice[2]
+            and "任务" not in text and (cached.get(knowledge_context.FOCUS) or {}).get("active") == "knowledge"):
+        return reply("请明确选择候选任务还是继续知识查询。", options=pending)
     if v2_enabled() and pending and cached.get("last_recommended_windows") and choice and not choice[2] and "任务" not in text:
         return reply("请明确选择候选任务还是推荐窗口。", options=pending)
     if structured:
