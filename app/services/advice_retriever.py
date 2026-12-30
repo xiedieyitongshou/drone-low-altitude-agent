@@ -406,7 +406,11 @@ def _retrieve_knowledge_by_request(
             snippets = filter_runtime_results(snippets, access_context)
             if single_pass:
                 # Both stores already applied visibility and applicability before scoring.
-                snippets = rag_ef1b.rerank_bodies(question, snippets)
+                hints = active_retriever.matched_questions if isinstance(active_retriever, PgRetriever) else None
+                if hints:
+                    snippets = rag_ef1b.rerank_bodies(question, snippets, matched_questions=hints)
+                else:
+                    snippets = rag_ef1b.rerank_bodies(question, snippets)
             decision = evaluate_rag_confidence(snippets)
             accepted = []
             rejections = list(business_context.rejected_candidates)

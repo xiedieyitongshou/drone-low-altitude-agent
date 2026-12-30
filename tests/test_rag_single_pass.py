@@ -32,6 +32,18 @@ def enabled(monkeypatch):
     return bge, llm
 
 
+def test_spoken_hint_only_changes_model_input(enabled):
+    bge, _ = enabled
+    bge.rerank.return_value = [0.9, 0.7]
+    snippets = [item("x", "正文一"), item("y", "正文二")]
+    ranked = rag_ef1b.rerank_bodies("查询", snippets, matched_questions={"x": "口语问法"})
+    bge.rerank.assert_called_once_with([("查询", "口语问法\n正文一"), ("查询", "正文二")])
+    assert [s.content for s in ranked] == [s.content for s in snippets]
+    assert all("口语问法" not in str(s.metadata) for s in ranked)
+    rag_ef1b.rerank_bodies("查询", snippets)
+    bge.rerank.assert_called_with([("查询", "正文一"), ("查询", "正文二")])
+
+
 def test_single_fusion_original_query_and_body_only(enabled, monkeypatch):
     bge, llm = enabled
     query = "  打雷了  能飞吗？ "

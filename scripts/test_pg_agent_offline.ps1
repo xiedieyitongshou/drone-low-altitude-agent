@@ -1,8 +1,12 @@
-param([Parameter(Mandatory=$true)][string]$ModelDir, [switch]$Incremental, [switch]$Admin, [switch]$Compare)
+param([Parameter(Mandatory=$true)][string]$ModelDir, [switch]$Incremental, [switch]$Admin, [switch]$Compare, [ValidateSet("documents")][string]$Replay)
 $testFile = if ($Admin) { "tests/test_pg_admin.py" } elseif ($Incremental) { "tests/test_pg_incremental.py" } else { "tests/test_pg_agent_live.py" }
 $ErrorActionPreference = "Stop"
 if ($Compare) { $testFile = "tests/test_pg_compare.py" }
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
+$articleTest = $Replay -eq "documents"
+if ($articleTest -and $env:PG_INTEGRATED -eq "1") {
+    $testFile = "tests/test_pg_integrated.py"
+}
 $ModelDir = (Resolve-Path -LiteralPath $ModelDir).Path
 if (!(Test-Path -LiteralPath (Join-Path $ModelDir 'embedding/model.safetensors'))) {
     throw "Missing local BGE embedding model"
@@ -30,6 +34,9 @@ docker run --pull never --rm --network $name `
   -v "${PWD}/scripts:/app/scripts:ro" `
   -v "${PWD}/evals/rag/retrieval_experiments/rag-bcde-20261220/frozen.json:/cases.json:ro" `
   -e PG_COMPARE_TEST=$([int]$Compare.IsPresent) `
+  -v "${PWD}/evals/rag:/fixtures:ro" `
+  -e PG_REPLAY=$Replay `
+  -e RAG_POLICY_ARTICLES_V2=$([int]$articleTest) `
   -e RAG_PG_BACKEND=parade `
   -e PG_AGENT_LIVE=1 `
   -e PG_ADMIN_TEST=$([int]$Admin.IsPresent) `

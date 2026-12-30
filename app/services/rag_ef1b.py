@@ -26,9 +26,14 @@ def single_pass_enabled() -> bool:
     return os.getenv("RAG_SINGLE_PASS_ENABLED", "true").strip().lower() in {"true", "1", "yes", "on"}
 
 
-def rerank_bodies(query, snippets):
+def rerank_bodies(query, snippets, *, matched_questions=None):
     """Score each fused chunk once. Stable ties preserve hybrid ordering."""
-    pairs = [(query, rag_evidence.passage_body(s.content).strip()) for s in snippets]
+    pairs = []
+    for snippet in snippets:
+        body = rag_evidence.passage_body(snippet.content).strip()
+        # Question variants are ranking hints only, never evidence.
+        hint = (matched_questions or {}).get(snippet.metadata.get("chunk_id"))
+        pairs.append((query, f"{hint}\n{body}" if hint and body else body))
     if not pairs:
         return []
     scores = rag_bge.models().rerank(pairs)

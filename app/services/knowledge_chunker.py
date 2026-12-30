@@ -1,3 +1,4 @@
+import os
 import re
 from dataclasses import dataclass
 
@@ -103,7 +104,38 @@ def _chunk_type_for_knowledge(knowledge_type: str) -> str:
     }.get(knowledge_type, "text_block")
 
 
+_ARTICLE = re.compile(r"^[ \t　]*第[一二三四五六七八九十百千万零〇两\d]+条(?=[\s：:、.]|$)[：:、.]?", re.M)
+
+
+def _pack_article(body: str, limit: int = 360) -> list[str]:
+    """Keep paragraphs together and reserve room for query and index fields."""
+    if len(body) <= limit:
+        return [body]
+    lines = body.splitlines(keepends=True)
+    intro = lines[0] if lines[0].rstrip().endswith(("：", ":")) and len(lines[0]) <= 100 else ""
+    room = limit - len(intro)
+    units = []
+    for line in lines[1 if intro else 0:]:
+        while len(line) > room:
+            stop = max(line.rfind(ch, 0, room) for ch in "。！？；")
+            cut = stop + 1 if stop >= room // 3 else room
+            units.append(line[:cut])
+            line = line[cut:]
+        units.append(line)
+    groups = []
+    current = ""
+    for unit in units:
+        if len(current + unit) > room:
+            groups.append(current)
+            current = ""
+        current += unit
+    groups.append(current)
+    return [(intro + group).strip() for group in groups if group.strip()]
+
+
 def _split_policy_text(text: str) -> list[str]:
+    if os.getenv("RAG_POLICY_ARTICLES_V2") == "1" and _ARTICLE.match(text):
+        return [part for body in _non_empty_parts(_ARTICLE.split(text)) for part in _pack_article(body)] or [text]
     return _non_empty_parts(
         re.split(r"(?:\n{2,}|第[一二三四五六七八九十\d]+条[:：、.]?|Article\s*\d+[:：.]?)", text, flags=re.IGNORECASE)
     ) or [text]

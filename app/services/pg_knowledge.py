@@ -159,7 +159,7 @@ NATIVE_LEXICAL = """
 """
 
 
-def search_sql(native, *, structured=False):
+def search_sql(native, *, structured=False, spoken=False):
     # BGE outputs unit vectors. Native PostgreSQL is an exact small-corpus baseline.
     def similarity(alias):
         if native:
@@ -167,17 +167,27 @@ def search_sql(native, *, structured=False):
         return f"1 - ({alias}.embedding <=> CAST(:vec AS vector))"
 
     dense = similarity("c")
-    if not structured:
+    join = extra = ""
+    if spoken and not structured:
+        join = f"""LEFT JOIN LATERAL (
+            SELECT q.question, {similarity("q")} AS score
+            FROM rag_questions q WHERE q.chunk_id=c.chunk_id
+            ORDER BY score DESC NULLS LAST, q.question COLLATE "C" DESC LIMIT 1
+        ) best ON true"""
+        dense = f"greatest({dense}, best.score)"
+        extra = "best.question AS matched_question,"
+    elif not structured:
         dense = f"""greatest({dense}, (SELECT max({similarity("q")})
                     FROM rag_questions q WHERE q.chunk_id=c.chunk_id))"""
     return f"""
 WITH lexical AS MATERIALIZED ({NATIVE_LEXICAL if native else PARADE_LEXICAL})
 SELECT c.chunk_id, c.document_id, c.generation, c.content, c.metadata,
        d.title, d.source, d.source_url, l.score AS lexical,
-       {dense} AS dense, {"to_jsonb(d)" if structured else "NULL"} AS document
+       {extra} {dense} AS dense, {"to_jsonb(d)" if structured else "NULL"} AS document
 FROM rag_chunks c JOIN knowledge_documents d
   ON d.id=c.document_id AND d.updated_at=c.revision AND d.xmin=c.source_xid
 LEFT JOIN lexical l ON c.id=l.id
+{join}
 WHERE d.is_active AND d.review_status='approved' AND c.model=:model
   AND (d.effective_at IS NULL OR d.effective_at <= timezone('UTC',now()))
   AND (d.expires_at IS NULL OR d.expires_at >= timezone('UTC',now()))
@@ -198,6 +208,7 @@ class PgRetriever:
 
     def __init__(self, *, structured=False):
         self.structured = structured
+        self.matched_questions = {}
         self.library = None
 
     def retrieve(self, query, *, top_k, access_context=None, business_context=None):
@@ -205,6 +216,8 @@ class PgRetriever:
 
         provider = rag_bge.models()
         native = backend() == "native"
+        spoken = not self.structured and os.getenv("RAG_RERANK_SPOKEN_ENABLED", "").strip().lower() in {"1", "true", "on", "yes"}
+        self.matched_questions = {}
         tokens = tokenize_text(self.bm25_query or query)
         vector = provider.embed_texts([query])[0]
         params = dict(terms=(" | " if native else " ").join(dict.fromkeys(tokens)),
@@ -214,7 +227,8 @@ class PgRetriever:
         try:
             with SessionLocal() as db:
                 _use_schema(db, native)
-                rows = db.execute(text(search_sql(native, structured=self.structured)), params).mappings().all()
+                sql = search_sql(native, structured=self.structured, spoken=spoken)
+                rows = db.execute(text(sql), params).mappings().all()
         except SQLAlchemyError as exc:
             raise RuntimeError("PostgreSQL knowledge index unavailable") from exc
         documents = {}
@@ -228,6 +242,8 @@ class PgRetriever:
             if not is_document_retrievable(row.metadata, access_context, business_context,
                                            document_id=row.chunk_id):
                 continue
+            if spoken and row.matched_question:
+                self.matched_questions[row.chunk_id] = row.matched_question
             boost = rule_rerank_boost(row.metadata, business_context)
             for pool, score in ((lexical, row.lexical), (dense, row.dense)):
                 if score is None or score < 0 or (pool is lexical and score == 0):

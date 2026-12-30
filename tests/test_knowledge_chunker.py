@@ -3,6 +3,28 @@ from app.services.knowledge_chunker import build_indexed_chunks
 from app.services.knowledge_reranker import rule_rerank_boost
 
 
+def test_optional_article_boundaries(monkeypatch):
+    from app.services.knowledge_chunker import _split_policy_text
+    text = "第二十六条　除本条例第三十一条另有规定外，提交申请。\n第二十七条　提交材料。"
+    monkeypatch.setenv("RAG_POLICY_ARTICLES_V2", "1")
+    assert _split_policy_text(text) == ["除本条例第三十一条另有规定外，提交申请。", "提交材料。"]
+    monkeypatch.delenv("RAG_POLICY_ARTICLES_V2")
+    assert len(_split_policy_text(text)) == 3
+
+
+def test_article_budget_and_intro(monkeypatch):
+    from app.services.knowledge_chunker import _split_policy_text
+    monkeypatch.setenv("RAG_POLICY_ARTICLES_V2", "1")
+    intro = "本条例下列用语的含义："
+    clauses = ["（一）" + "甲" * 175, "（二）" + "乙" * 180]
+    assert _split_policy_text("第一条　" + "\n".join([intro, *clauses])) == [
+        intro + "\n" + clause for clause in clauses
+    ]
+    body = "甲。" * 400
+    parts = _split_policy_text("第一条　" + body)
+    assert "".join(parts) == body and max(map(len, parts)) <= 360
+
+
 def test_build_indexed_chunks_uses_strategy_by_knowledge_type():
     library = KnowledgeAdviceLibrary.model_validate(
         {

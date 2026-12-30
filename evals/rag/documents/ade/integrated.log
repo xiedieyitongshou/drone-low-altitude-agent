@@ -1,0 +1,18 @@
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+vector|0.8.7
+pg_search|0.28.4
+INDEX {'generation': 'pg-889ffa46d14b4c909f433e713ee879cc', 'documents': 21, 'chunks': 249, 'questions': 85}
+CHECK D 25 cumulative differences 0
+CHECK D 50 cumulative differences 0
+CHECK D 75 cumulative differences 0
+CHECK D 100 cumulative differences 0
+CHECK D 125 cumulative differences 0
+CHECK D 150 cumulative differences 0
+CHECK A 25 cumulative differences 0
+CHECK A 50 cumulative differences 0
+CHECK A 75 cumulative differences 0
+CHECK A 100 cumulative differences 0
+CHECK A 125 cumulative differences 0
+CHECK A 150 cumulative differences 0
+.
+1 passed in 408.30s (0:06:48)

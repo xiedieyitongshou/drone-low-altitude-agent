@@ -1,9 +1,10 @@
 services:
   app:
-    image: drone-agent-rag-bge:pg-release
+    image: drone-agent-rag-bge:pg-rerank-d
     environment:
       RAG_EF1B_ENABLED: "true"
       RAG_SINGLE_PASS_ENABLED: "true"
+      RAG_RERANK_SPOKEN_ENABLED: ${RAG_RERANK_SPOKEN_ENABLED:-true}
       RAG_PG_INDEX_ENABLED: "1"
       RAG_PG_BACKEND: parade
       RAG_PG_AUTO_INDEX: "1"

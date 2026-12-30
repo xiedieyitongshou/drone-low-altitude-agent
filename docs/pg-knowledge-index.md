@@ -1,5 +1,13 @@
 # PostgreSQL 知识索引与自动增量更新
 
+## 单次重排的 D / A 切换
+
+PostgreSQL Compose 覆盖文件默认启用 `RAG_RERANK_SPOKEN_ENABLED=true`（D）。文本查询用已有查询向量从每个切片的口语问法中选出最相近的一条，拼在正文前送入 BGE 重排。没有问法的切片仍用正文。问法不写入证据，结构化查询不受影响。未使用覆盖文件且未指定变量时，代码默认使用 A。
+
+回退到 A 时，在 .env 设置 `RAG_RERANK_SPOKEN_ENABLED=false`，用下文的 Compose 配置执行 `docker compose up -d --no-deps --no-build --wait app`。恢复 D 时改回 true 并重复执行。切换无需重建数据库索引，A 仍保留召回阶段的口语向量。
+
+复测使用独立数据库。在 PowerShell 设置 `$env:PG_INTEGRATED="1"`，执行 `./scripts/test_pg_agent_offline.ps1 -ModelDir <模型目录> -Replay documents`。需要本地实验数据及 `evals/rag/documents/ade/ade.jsonl`。测试临时启用实验切片配置，逐题核对两组送审前的切片和顺序，不调用 DeepSeek。
+
 ## 使用 PostgreSQL 检索部署
 
 在项目根目录使用 `docker compose -f docker-compose.yml -f docker-compose.pg-rag.yml`，下文简写为 Compose。Windows 可在本地 .env 设置 `COMPOSE_FILE=docker-compose.yml;docker-compose.pg-rag.yml` 后直接使用 docker compose。单独使用基础文件仍指向旧卷和文件检索。
