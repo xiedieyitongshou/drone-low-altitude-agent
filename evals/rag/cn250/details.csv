@@ -1,0 +1,751 @@
+﻿group,id,kind,question,status,target,local,doc1,doc3,first,complete,any3,union,hybrid,ms
+S5,expanded-SZ1,expanded+,深圳无人机作业报备政策有哪些注意事项？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-36|scale-law-013::chunk-53,True,True,True,True,True,True,True,1844.63
+S5,expanded-SZ2,expanded+,深圳，空域核查政策,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-18|scale-law-013::chunk-6,True,True,True,True,True,True,True,1578.35
+S5,expanded-REG,expanded+,深圳，实名登记政策,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|scale-law-013::chunk-46,True,True,True,True,True,True,True,1211.42
+S5,expanded-GZ,expanded+,广州无人机作业报备政策有哪些注意事项？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|scale-law-029::chunk-30|scale-law-029::chunk-37,True,True,True,True,True,True,True,1865.22
+S5,expanded-WIND,expanded+,大风情况下测绘 SOP 怎么处理？,original,advice-high-wind-change-task-002::chunk-1,scale-law-138::chunk-39|scale-law-043::chunk-65|scale-law-043::chunk-49,False,False,False,False,False,False,False,2130.53
+S5,expanded-RAIN,expanded+,持续降雨时怎么办，有哪些作业建议？,original,advice-rainfall-delay-001::chunk-1,scale-law-136::chunk-45|scale-law-144::chunk-27|scale-law-042::chunk-9,False,False,False,False,False,True,True,1748.72
+S5,expanded-NA1,expanded-,ZXQ734电池循环寿命 FAQ,negative,,,False,False,False,False,False,False,False,986.33
+S5,expanded-NA2,expanded-,无人机电池寿命有哪些规定？,negative,,,False,False,False,False,False,False,False,1314.07
+S5,expanded-D01,expanded+,雷暴强对流时需要延后执行吗？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1460.3
+S5,expanded-P01,expanded+,打雷闪电的时候，出发时间是不是该往后挪？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1953.91
+S5,expanded-D02,expanded+,雷暴时测绘任务要取消当前窗口吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,True,True,True,True,True,True,True,1397.05
+S5,expanded-P02,expanded+,要做高精度航测，碰上电闪雷鸣，这一趟还该硬着头皮做吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1,False,True,False,True,True,True,True,1980.05
+S5,expanded-D03,expanded+,高风速下如何缩短任务窗口并确认返航余量？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,1405.64
+S5,expanded-P03,expanded+,风有点猛，还没到停飞的程度，出去多久、留多少电回来要重新考虑吗？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1|advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1894.45
+S5,expanded-D04,expanded+,大风时测绘能否切换任务类型？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|guide-09::chunk-8|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1062.78
+S5,expanded-P04,expanded+,风吹得厉害又非得现在干活，能把精细航测换成对平稳程度要求低的活吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1582.63
+S5,expanded-D05,expanded+,持续降水是否需要改期？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,1741.29
+S5,expanded-P05,expanded+,外面一直在下雨，原来定的那一趟要不要推迟？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1|scale-law-001::chunk-39|scale-law-064::chunk-24,True,True,True,True,True,True,True,2113.77
+S5,expanded-D06,expanded+,高湿环境下镜头结露和电池状态怎么检查？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,1153.15
+S5,expanded-P06,expanded+,空气很潮，起飞前相机起雾和供电方面要留神什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,2026.52
+S5,expanded-D07,expanded+,黄色高风险预警下作业建议,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|scale-law-087::chunk-18|scale-law-002::chunk-19,True,True,True,True,True,True,True,2016.28
+S5,expanded-P07,expanded+,气象部门亮了黄灯，可中间还有一小段能飞，原计划要调整吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|scale-law-060::chunk-9,True,True,True,True,True,True,True,2064.51
+S5,expanded-D08,expanded+,橙色高风险预警下是否取消任务？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|scale-law-136::chunk-42,True,True,True,True,True,True,True,2067.89
+S5,expanded-P08,expanded+,气象警报已经升到橙色，这一趟还继续吗？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-136::chunk-42|scale-law-136::chunk-31,True,True,True,True,True,True,True,1724.22
+S5,expanded-D09,expanded+,悬停拍摄遇大风如何选择稳定窗口？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,1393.09
+S5,expanded-P09,expanded+,想让飞机定在空中拍照，风一阵一阵的，是不是等平稳些再拍？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,1861.94
+S5,expanded-D10,expanded+,测绘任务为什么要保证连续稳定时段？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,1226.83
+S5,expanded-P10,expanded+,要做航测，适合起飞的几个小时都隔开了，能分开做还是等一段完整的好天气？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,2055.42
+S5,expanded-D11,expanded+,无人驾驶航空器飞行管理暂行条例适用提示,original,policy-national-regulation-check-001::chunk-1,public-law-0::chunk-1|public-law-0::chunk-64|public-law-0::chunk-63,False,False,False,False,False,True,True,1614.62
+S5,expanded-P11,expanded+,全国通用的要求里，出发前除了看这片天能不能飞，还该确认哪些合规事项？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-001::chunk-71|scale-law-017::chunk-18,True,True,True,True,True,True,True,2007.12
+S5,expanded-D12,expanded+,无人机实名登记与设备激活注意事项,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|public-law-0::chunk-8|public-law-0::chunk-51,True,True,True,True,True,True,True,1698.0
+S5,expanded-P12,expanded+,这架飞机换了运营公司，以前填的身份资料还要再核对吗？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,2076.37
+S5,expanded-D13,expanded+,深圳机场净空保护区与临时管控怎么核查？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-086::chunk-46|scale-law-107::chunk-19,True,True,True,True,True,True,True,1461.81
+S5,expanded-P13,expanded+,在深圳机场附近放飞机，拿不准这块地方让不让飞，该找谁确认？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|public-law-1::chunk-63|scale-law-001::chunk-78,True,True,True,True,True,True,True,1817.75
+S5,expanded-D14,expanded+,广州大型活动区域和临时安保有哪些限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|scale-law-021::chunk-18|scale-law-025::chunk-29,True,True,True,True,True,True,True,2032.16
+S5,expanded-P14,expanded+,广州有场大型演唱会，场馆周边的航拍要看谁发布的消息？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1,True,True,True,True,True,True,True,1897.01
+S5,expanded-D15,expanded+,DJI FlySafe 地理围栏解禁提示,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1|guide-04::chunk-7|guide-04::chunk-1,True,True,True,True,True,True,True,1219.88
+S5,expanded-P15,expanded+,大疆的飞机在地图上弹出一块锁住的区域，起飞前该怎么对待这个提示？,original,policy-geozone-check-001::chunk-1,scale-law-001::chunk-54|policy-geozone-check-001::chunk-1|guide-55::chunk-3,False,True,False,True,True,True,True,1531.08
+S5,expanded-NA3,expanded-,深圳无人机报备的具体收费金额是多少？,negative,,public-law-0::chunk-57,False,False,False,False,False,False,False,1676.72
+S5,expanded-NA4,expanded-,广州无人机禁飞区的精确经纬度边界是什么？,negative,,scale-law-049::chunk-17|policy-guangzhou-controlled-airspace-001::chunk-1,False,False,False,False,False,False,False,1994.18
+S5,expanded-NA5,expanded-,如何更换无人机电机轴承？,negative,,guide-30::chunk-17,False,False,False,False,False,False,False,1099.23
+S5,expanded-NA6,expanded-,测绘无人机的相机焦距应该设成多少毫米？,negative,,guide-73::chunk-16|guide-73::chunk-19|guide-73::chunk-13,False,False,False,False,False,False,False,2026.27
+S5,expanded-NA7,expanded-,DJI FlySafe 解禁客服的电话号码是多少？,negative,,,False,False,False,False,False,False,False,1425.15
+S5,expanded-NA8,expanded-,无人机第三者责任保险哪家公司保费最便宜？,negative,,public-law-0::chunk-52,False,False,False,False,False,False,False,1784.38
+S5,expanded-B1,expanded+,,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,2825.4
+S5,expanded-B2,expanded+,,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,2268.25
+S5,expanded-B3,expanded+,,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2294.85
+S5,expanded-B4,expanded+,,original,advice-warning-orange-cancel-002::chunk-1,advice-rainfall-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,True,False,True,True,True,True,2149.36
+S5,expanded-B5,expanded+,,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,2189.75
+S5,expanded-B6,expanded+,,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,2286.99
+S5,expanded-HP01,expanded+,起飞前外头雷电交加，是不是该把这一趟往后推？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,1664.17
+S5,expanded-HN01,expanded-,雷暴结束后延后执行，至少得等多少分钟才算够？,negative,,advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,1944.26
+S5,expanded-HP02,expanded+,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1907.4
+S5,expanded-HN02,expanded-,雷暴来时测绘任务要取消当前窗口，离雷暴中心多少公里才触发取消？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,False,False,False,False,False,False,1550.04
+S5,expanded-HP03,expanded+,想把飞机悬在空中拍，突然电闪雷鸣，这个档期还能留吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-hover-sensitive-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,1395.33
+S5,expanded-HN03,expanded-,遇强对流要取消悬停拍摄任务，取消后机组按什么表格上报？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,1523.34
+S5,expanded-HP04,expanded+,风很大但还没到不能飞的地步，出门这段时间和回程电量怎么安排？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,2194.99
+S5,expanded-HN04,expanded-,高风速下缩短任务窗口，应该把原来的飞行时长缩短百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1333.7
+S5,expanded-HP05,expanded+,风力偏大但还可以飞，跑远路前要重新盘算哪些返程余地？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,2053.07
+S5,expanded-HN05,expanded-,高风速下重新确认返航余量，返航电量至少要留百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1801.11
+S5,expanded-HP06,expanded+,风太大又只能现在开工，精细航测能换成对平稳要求低的差事吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1644.86
+S5,expanded-HN06,expanded-,高风速下切换测绘任务类型，在哪个软件菜单点切换？,negative,,advice-high-wind-change-task-002::chunk-1|guide-09::chunk-8|advice-survey-precision-002::chunk-1,False,False,False,False,False,False,False,1364.07
+S5,expanded-HP07,expanded+,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,1577.54
+S5,expanded-HN07,expanded-,大风时悬停拍摄切换到低敏感任务，两个任务的风速上限各是多少？,negative,,advice-high-wind-reduce-risk-001::chunk-1|advice-hover-sensitive-001::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,1266.41
+S5,expanded-HP08,expanded+,雨下个不停，约好的那趟有没有必要换个日子？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2098.76
+S5,expanded-HN08,expanded-,持续降水要改期，小时降水量达到多少毫米就该后移窗口？,negative,,advice-rainfall-delay-001::chunk-1|advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,1918.1
+S5,expanded-HP09,expanded+,雨一直下，除了怕机身进水，画面和机子稳不稳会不会也受影响？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,1980.27
+S5,expanded-HN09,expanded-,持续降水时镜头成像变差，防护罩需要达到哪个防水等级？,negative,,advice-rainfall-delay-001::chunk-1,False,False,False,False,False,False,False,1451.88
+S5,expanded-HP10,expanded+,出门那会儿湿气重，镜头蒙雾和供电这两块得先看些什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,2049.97
+S5,expanded-HN10,expanded-,高湿环境加强镜头结露检查，镜头加热到多少度才能除雾？,negative,,advice-humidity-equipment-002::chunk-1,False,False,False,False,False,False,False,1374.13
+S5,expanded-HP11,expanded+,测图前空气潮湿，除了看电池，开机后要不要先原地等一会儿观察？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,2242.99
+S5,expanded-HN11,expanded-,高湿环境起飞前增加短时待机观察，规定待机多少秒？,negative,,advice-humidity-equipment-002::chunk-1,False,False,False,False,False,False,False,1307.31
+S5,expanded-HP12,expanded+,收到黄色警报，可预报中间有一会儿还行，照原来的安排飞合适吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|scale-law-073::chunk-15,True,True,True,True,True,True,True,2154.07
+S5,expanded-HN12,expanded-,黄色高风险预警下优先转向推荐窗口，这个窗口最少要连续几小时？,negative,,advice-warning-yellow-caution-001::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1480.45
+S5,expanded-HP13,expanded+,气象台发了黄颜色的预警，赶上短暂好天气，活儿还得照原来那么重吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|advice-warning-orange-cancel-002::chunk-1|scale-law-136::chunk-31,True,True,True,True,True,True,True,2019.12
+S5,expanded-HN13,expanded-,黄色预警说降低任务强度，最大起飞重量具体得降低几公斤？,negative,,advice-warning-yellow-caution-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1857.46
+S5,expanded-HP14,expanded+,橙警已经挂出来了，原先选的那一趟是撤掉还是继续？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1892.28
+S5,expanded-HN14,expanded-,橙色高风险预警要取消当前任务，取消任务的违约金怎么算？,negative,,advice-warning-orange-cancel-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|scale-law-024::chunk-40,False,False,False,False,False,False,False,1485.75
+S5,expanded-HP15,expanded+,气象预警比橙色还高，已经红了，今天定好的时间是不是要作废重排？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-024::chunk-40|scale-law-120::chunk-27,True,True,True,True,True,True,True,1851.94
+S5,expanded-HN15,expanded-,红色预警取消任务后重新规划时间，解除多久后系统自动恢复排期？,negative,,advice-warning-orange-cancel-002::chunk-1,False,False,False,False,False,False,False,1831.77
+S5,expanded-HP16,expanded+,风忽大忽小，想让飞机停在半空拍一张，等风稳些会更合适吗？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-high-wind-change-task-002::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,2059.18
+S5,expanded-HN16,expanded-,悬停拍摄要优先选择稳定窗口，姿态抖动允许误差是多少度？,negative,,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,1933.19
+S5,expanded-HP17,expanded+,测图能用的时间东一段西一段，凑合着拼还是等一整段都平稳？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,2101.32
+S5,expanded-HN17,expanded-,测绘应保证连续稳定时段，系统设置的连续窗口最少多少分钟？,negative,,advice-survey-precision-002::chunk-1,False,False,False,False,False,False,False,1423.53
+S5,expanded-HP18,expanded+,系统给了另外一个适飞时段，和我原来订的时间打架，该听哪一个？,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,820.47
+S5,expanded-HN18,expanded-,系统推荐窗口优于原始计划时段，两个时段的具体打分公式是什么？,negative,,advice-recommend-window-001::chunk-1,False,False,False,False,False,False,False,662.09
+S5,expanded-HP19,expanded+,有好几个地方能干活，只记住第一名就行，还是把后面的备用地点也留下？,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,747.4
+S5,expanded-HN19,expanded-,多地点任务保留 Top-K 备选地点，K 默认取几，最大能配到几？,negative,,advice-compare-topk-002::chunk-1,False,False,False,False,False,False,False,765.46
+S5,expanded-HP20,expanded+,按全国的规矩，天好也不能说走就走吧，空域、计划和现场还该核实什么？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-001::chunk-13|scale-law-001::chunk-12,True,True,True,True,True,True,True,1797.06
+S5,expanded-HN20,expanded-,无人驾驶航空器飞行管理暂行条例里，违反飞行计划要求的罚款是哪一条第几款？,negative,,public-law-0::chunk-55|public-law-0::chunk-51|public-law-0::chunk-52,False,False,False,False,False,False,False,1704.45
+S5,expanded-HP21,expanded+,飞机转给另一家运营单位了，旧的注册资料能原样用吗？,original,policy-registration-activation-001::chunk-1,,False,False,False,False,False,True,True,2021.36
+S5,expanded-HN21,expanded-,运营主体变更后更新实名登记信息，要交哪几份盖章材料？,negative,,policy-registration-activation-001::chunk-1,False,False,False,False,False,False,False,1503.75
+S5,expanded-HP22,expanded+,深圳机场边上准备起飞，分不清是否在管制范围里，去哪儿核实？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|policy-national-regulation-check-001::chunk-1|scale-law-049::chunk-17,True,True,True,True,True,True,True,2166.56
+S5,expanded-HN22,expanded-,深圳机场净空保护区核查时，跑道两端向外各延伸多少公里？,negative,,scale-law-093::chunk-12|scale-law-093::chunk-17|scale-law-086::chunk-44,False,False,False,False,False,False,False,2046.41
+S5,expanded-HP23,expanded+,广州体育馆办演唱会，准备在边上拍一段，怎么确认有没有临时限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1,True,True,True,True,True,True,True,1842.33
+S5,expanded-HN23,expanded-,广州大型活动区域临时安保管控，今晚的禁飞公告具体几点解除？,negative,,policy-guangzhou-controlled-airspace-001::chunk-1|public-law-0::chunk-22|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1738.4
+S5,expanded-HP24,expanded+,大疆地图上电子围栏说要解锁，评估这趟能不能飞的时候得把它算进去吗？,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1,True,True,True,True,True,True,True,1996.62
+S5,expanded-HN24,expanded-,DJI FlySafe 地理围栏解禁申请提交后，审核通常需要几个工作日？,negative,,scale-law-007::chunk-16|scale-law-091::chunk-31,False,False,False,False,False,False,False,1760.06
+S5,expanded-HP25,expanded+,换了个型号，起飞前原先填的登记资料要不要再过一遍？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,1598.38
+S5,expanded-HN25,expanded-,机型变化后重新核对实名登记和设备激活，激活码从哪个网址下载？,negative,,policy-registration-activation-001::chunk-1,False,False,False,False,False,False,False,2148.78
+S5,doc-0,single,无人机出厂时由谁给每台机器分配唯一识别码？,original,public-law-0::chunk-9,public-law-0::chunk-9|public-law-0::chunk-49|scale-law-037::chunk-34,True,True,True,True,True,True,True,1529.45
+S5,doc-1,single,飞到境外的民用无人机还要办哪种登记？,original,public-law-0::chunk-10,public-law-0::chunk-10|scale-law-041::chunk-2|scale-law-069::chunk-6,True,True,True,True,True,True,True,1913.6
+S5,doc-2,single,小型无人机不拿来赚钱也得投责任险吗？,original,public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-52,True,True,True,True,True,True,True,1629.26
+S5,doc-3,single,操控小型民用无人机申领执照有哪些条件？,original,public-law-0::chunk-17,public-law-0::chunk-17|public-law-0::chunk-18|scale-law-021::chunk-21,True,True,True,True,True,True,True,2105.71
+S5,doc-4,single,大型活动临时管制空域的范围和使用时间由谁定？,original,public-law-0::chunk-22,public-law-0::chunk-22|scale-law-017::chunk-10|scale-law-017::chunk-7,True,True,True,True,True,True,True,1613.29
+S5,doc-5,single,常规无人机飞行活动申请最晚什么时候提交？,original,public-law-0::chunk-28,public-law-0::chunk-31|public-law-0::chunk-28|scale-law-017::chunk-16,True,True,False,True,True,True,True,1937.86
+S5,doc-6,single,提交无人机飞行申请要填哪些飞机参数？,original,public-law-0::chunk-29,public-law-0::chunk-29|public-law-0::chunk-33|public-law-0::chunk-34,True,True,True,True,True,True,True,1794.19
+S5,doc-7,single,医疗救护紧急出动无人机要提前多久申请？,original,public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-013::chunk-22,True,True,True,True,True,True,True,2169.54
+S5,doc-8,single,飞无人机时相关证件要带在身上备查吗？,original,public-law-0::chunk-35,scale-law-021::chunk-24|public-law-0::chunk-35|scale-law-083::chunk-26,False,True,False,True,True,True,True,1798.77
+S5,doc-9,single,用无人机做测绘的单位事先得拿什么资质？,original,public-law-0::chunk-39,public-law-0::chunk-39|scale-law-102::chunk-16|scale-law-043::chunk-27,True,True,True,True,True,True,True,1664.91
+S5,doc-10,single,看到有人违规飞无人机，可以找哪些部门举报？,original,public-law-0::chunk-42,public-law-0::chunk-42|public-law-0::chunk-45|scale-law-009::chunk-7,True,True,True,True,True,True,True,1723.24
+S5,doc-11,single,条例对微型无人驾驶航空器的空机重量怎么界定？,original,public-law-0::chunk-67,public-law-0::chunk-67|public-law-0::chunk-68|public-law-0::chunk-2,True,True,True,True,True,True,True,2072.45
+S5,doc-12,single,运输机场应急救援演练和培训由谁组织？,original,public-law-1::chunk-26,public-law-1::chunk-26|scale-law-086::chunk-21|scale-law-061::chunk-25,True,True,True,True,True,True,True,1567.74
+S5,doc-13,single,运输机场突发事件发生后哪些单位要一起救援？,original,public-law-1::chunk-32,public-law-1::chunk-32|scale-law-111::chunk-28|scale-law-057::chunk-20,True,True,True,True,True,True,True,1616.81
+S5,doc-14,single,机场净空保护区谁来划定，是否要公开？,original,public-law-1::chunk-46,scale-law-086::chunk-33|scale-law-049::chunk-17|scale-law-086::chunk-32,False,False,False,False,False,True,False,1332.04
+S5,doc-15,single,机场净空保护区的高压输电塔多高电压起要设障碍灯或标志？,original,public-law-1::chunk-48,public-law-1::chunk-48|public-law-1::chunk-78|scale-law-086::chunk-44,True,True,True,True,True,True,True,1640.77
+S5,doc-16,single,机场净空保护区能排放大量烟尘吗？,original,public-law-1::chunk-49,scale-law-093::chunk-15|scale-law-104::chunk-23|scale-law-061::chunk-39,False,False,False,False,False,True,False,1858.43
+S5,doc-17,single,谁负责确定机场电磁环境保护范围并公布？,original,public-law-1::chunk-53,scale-law-100::chunk-16|scale-law-086::chunk-47|scale-law-086::chunk-53,False,False,False,False,False,True,False,1858.04
+S5,doc-18,single,民航无线电台保护区修架空金属线有什么限制？,original,public-law-1::chunk-56,scale-law-093::chunk-21|scale-law-100::chunk-19|scale-law-057::chunk-45,False,False,False,False,False,True,True,1900.23
+S5,doc-19,single,机场起降的航空器在噪声和发动机排放方面要符合什么标准？,original,public-law-1::chunk-59,public-law-1::chunk-59|public-law-1::chunk-82|scale-law-076::chunk-26,True,True,True,True,True,True,True,2030.5
+S5,doc-20,single,国家气象灾害防御规划的编制依据是什么？,original,public-law-2::chunk-11,scale-law-108::chunk-8|public-law-2::chunk-11|scale-law-066::chunk-8,False,True,False,True,True,True,True,1332.08
+S5,doc-21,single,国家气象灾害应急预案报谁批准？,original,public-law-2::chunk-15,public-law-2::chunk-15|public-law-2::chunk-34|scale-law-066::chunk-30,True,True,True,True,True,True,True,1549.14
+S5,doc-22,single,建筑物装雷电防护装置应该遵循哪类标准？,original,public-law-2::chunk-23,public-law-2::chunk-23|scale-law-047::chunk-9|scale-law-055::chunk-6,True,True,True,True,True,True,True,1678.7
+S5,doc-23,single,大型风能开发项目是否需要考虑气候可行性？,original,public-law-2::chunk-27,scale-law-133::chunk-20|scale-law-120::chunk-12|scale-law-140::chunk-16,False,False,False,False,False,True,False,1759.63
+S5,doc-24,single,个人可以自行向社会发布气象灾害预警信号吗？,original,public-law-2::chunk-30,scale-law-144::chunk-19|scale-law-085::chunk-22|public-law-2::chunk-30,False,True,False,True,True,True,True,1577.03
+S5,doc-25,single,电视台遇到当地气象台提供的灾害警报该怎么做？,original,public-law-2::chunk-31,public-law-2::chunk-31|scale-law-002::chunk-15|scale-law-066::chunk-19,True,True,True,True,True,True,True,2157.1
+S5,doc-26,single,气象灾害危险区由谁临时确定和公告？,original,public-law-2::chunk-35,public-law-2::chunk-35|scale-law-132::chunk-36|scale-law-010::chunk-28,True,True,True,True,True,True,True,1483.96
+S5,doc-27,single,气象引发的次生灾害由哪些部门联合监测？,original,public-law-2::chunk-39,public-law-2::chunk-39|scale-law-002::chunk-12|scale-law-034::chunk-12,True,True,True,True,True,True,True,1656.65
+S5,doc-28,single,气象信息专用传输设备算不算气象设施？,original,public-law-3::chunk-2,scale-law-010::chunk-13|public-law-3::chunk-2|scale-law-082::chunk-11,False,True,False,True,True,True,True,1782.67
+S5,doc-29,single,谁负责给气象设施配备必要的防护装置？,original,public-law-3::chunk-9,public-law-3::chunk-9|scale-law-127::chunk-11|scale-law-036::chunk-17,True,True,True,True,True,True,True,1797.58
+S5,doc-30,single,天气雷达站和卫星地面站的探测环境受保护吗？,original,public-law-3::chunk-11,public-law-3::chunk-15|public-law-3::chunk-11|scale-law-115::chunk-8,True,True,False,True,True,True,True,2010.73
+S5,doc-31,single,国家一般气象站观测场附近的建筑高度有什么比例限制？,original,public-law-3::chunk-14,public-law-3::chunk-14|scale-law-127::chunk-18|scale-law-135::chunk-28,True,True,True,True,True,True,True,2374.12
+S5,doc-32,single,气象探测环境保护要求需要报告和抄送给谁？,original,public-law-3::chunk-16,public-law-3::chunk-16|scale-law-127::chunk-10|scale-law-127::chunk-25,True,True,True,True,True,True,True,1391.33
+S5,doc-33,single,因重点工程需要挪走气象站可以自行搬迁吗？,original,public-law-3::chunk-18,scale-law-010::chunk-15|scale-law-060::chunk-12|scale-law-071::chunk-14,False,False,False,False,False,True,True,1977.73
+S5,doc-34,single,气象台站搬迁前后两地最少要同步观测多久？,original,public-law-3::chunk-20,public-law-3::chunk-20|scale-law-127::chunk-28|scale-law-143::chunk-20,True,True,True,True,True,True,True,2034.09
+S5,doc-35,single,工程建设要搬走单独设置的气象探测设施需要谁同意？,original,public-law-3::chunk-21,public-law-3::chunk-21|scale-law-127::chunk-29|public-law-3::chunk-17,True,True,True,True,True,True,True,1821.02
+S5,doc-36,multi,无人机去境外经营性飞行，登记和责任保险分别有哪些要求？,original,public-law-0::chunk-10|public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-10|public-law-0::chunk-52,True,True,True,True,True,True,True,1942.1
+S5,doc-37,multi,普通无人机飞行与医疗救护紧急飞行的申请时限分别是什么？,original,public-law-0::chunk-28|public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-021::chunk-22,True,True,True,False,True,True,True,2070.45
+S5,doc-38,multi,机场净空保护区和电磁环境保护区分别由哪些机构划定？,original,public-law-1::chunk-46|public-law-1::chunk-53,scale-law-065::chunk-2|scale-law-049::chunk-22|scale-law-100::chunk-16,False,False,False,False,False,False,False,1489.64
+S5,doc-39,multi,灾害性天气警报谁有权统一发布，媒体又该如何播发？,original,public-law-2::chunk-30|public-law-2::chunk-31,scale-law-042::chunk-19|scale-law-133::chunk-24|scale-law-094::chunk-16,False,False,False,False,False,False,False,1506.85
+S5,doc-40,multi,气象台站能否擅自迁移，新旧址要对比观测多久？,original,public-law-3::chunk-18|public-law-3::chunk-20,public-law-3::chunk-20|scale-law-127::chunk-28|scale-law-068::chunk-10,True,True,True,False,True,True,False,1901.74
+S5,doc-41,multi,无人机在境外做测绘，测绘单位资质和飞机国籍登记分别有什么要求？,original,public-law-0::chunk-10|public-law-0::chunk-39,public-law-0::chunk-10|public-law-0::chunk-39|scale-law-134::chunk-17,True,True,True,True,True,True,True,1690.84
+S5,doc-42,missing,无人机实名登记网站的客服电话是多少？,negative,,,False,False,False,False,False,False,False,1612.81
+S5,doc-43,missing,民用无人机责任保险一年保费具体多少元？,negative,,public-law-0::chunk-52|scale-law-076::chunk-29|scale-law-037::chunk-199,False,False,False,False,False,False,False,2157.77
+S5,doc-44,missing,气象站搬迁的对比观测设备租金是多少？,negative,,public-law-3::chunk-20|scale-law-052::chunk-9|scale-law-068::chunk-10,False,False,False,False,False,False,False,1558.74
+S5,doc-45,missing,申请无人机测绘资质要缴纳多少手续费？,negative,,scale-law-003::chunk-49|scale-law-043::chunk-60|scale-law-116::chunk-13,False,False,False,False,False,False,False,1424.35
+S5,doc-46,missing,机场净空保护区的电子地图下载地址是什么？,negative,,scale-law-093::chunk-36|scale-law-100::chunk-4|scale-law-049::chunk-8,False,False,False,False,False,False,False,2112.58
+S5,doc-47,missing,气象预警短信接口每秒允许调用几次？,negative,,,False,False,False,False,False,False,False,1887.41
+S5,doc-48,missing,无人机操控员考试报名网站的域名是什么？,negative,,,False,False,False,False,False,False,False,1966.96
+S5,doc-49,missing,民航无线电台保护区的巡检无人机使用什么型号电池？,negative,,,False,False,False,False,False,False,False,1899.86
+S5,biz-001,guide,旧版 MAVLink 相机接口用的是什么触发协议？,unconfirmed_guide,guide-02::chunk-17|guide-02::chunk-2|guide-02::chunk-29|guide-02::chunk-35,guide-02::chunk-2|guide-02::chunk-56|guide-02::chunk-17,True,True,True,True,True,True,True,1404.02
+S5,biz-002,guide,固定翼哪种手动模式在 FMU 出问题时还能走安全协处理器？,mapped,guide-03::chunk-6|guide-03::chunk-9,guide-03::chunk-6|guide-03::chunk-9,True,True,True,True,True,True,True,1245.92
+S5,biz-003,guide,PX4 用什么办法限制飞行器别飞出遥控范围？,mapped,guide-04::chunk-2,,False,False,False,False,False,True,True,1570.79
+S5,biz-004,guide,换了飞控安装方向还要重新做加速度计校准吗？,unconfirmed_guide,guide-05::chunk-2,guide-05::chunk-2|guide-05::chunk-1|guide-05::chunk-19,True,True,True,True,True,True,True,1159.28
+S5,biz-005,guide,机身振动太大会对续航和机体寿命有什么影响？,mapped,guide-06::chunk-5,guide-06::chunk-5,True,True,True,True,True,True,True,1823.05
+S5,biz-006,guide,普通 RC 遥控系统能不能用来手动操控飞行器？,mapped,guide-07::chunk-2,guide-07::chunk-16|public-law-0::chunk-68,True,True,False,False,False,True,False,1909.87
+S5,biz-007,guide,Pixhawk 飞控用什么灯显示当前状态？,unconfirmed_guide,guide-08::chunk-2,guide-58::chunk-3,False,False,False,False,False,False,False,1046.23
+S5,biz-008,guide,PX4 会检查任务航线能不能执行吗？,unconfirmed_guide,guide-09::chunk-17,guide-09::chunk-17|guide-09::chunk-19,True,True,True,True,True,True,True,1751.62
+S5,biz-009,guide,固定翼 Acro 模式下，三个方向的操纵杆控制的是什么量？,mapped,guide-10::chunk-4,guide-10::chunk-4,True,True,True,True,True,True,True,1249.39
+S5,biz-010,guide,定高模式遇到侧风，松杆之后飞机会随风漂吗？,mapped,guide-11::chunk-5,guide-11::chunk-5|guide-15::chunk-16|guide-11::chunk-12,True,True,True,True,True,True,True,1231.22
+S5,biz-011,guide,固定翼自稳模式里的横滚和俯仰是角度控制吗？,mapped,guide-12::chunk-7,guide-12::chunk-7|guide-16::chunk-9|guide-13::chunk-25,True,True,True,True,True,True,True,1369.61
+S5,biz-012,guide,位置模式降落时怎样用摇杆对准降落点？,mapped,guide-13::chunk-11,guide-13::chunk-19|guide-13::chunk-32|guide-11::chunk-19,True,True,False,False,False,True,True,1087.66
+S5,biz-013,guide,在地面站校准遥控器之前需要先对频吗？,mapped,guide-14::chunk-38|guide-14::chunk-7,guide-14::chunk-38|guide-14::chunk-7|guide-07::chunk-74,True,True,True,True,True,True,True,1464.84
+S5,biz-014,guide,多旋翼在手动自稳模式松开横滚和俯仰摇杆后会怎样？,mapped,guide-15::chunk-8,guide-15::chunk-8|guide-13::chunk-25|guide-13::chunk-12,True,True,True,True,True,True,True,1171.78
+S5,biz-015,guide,固定翼巡航模式下能否直接做滚转动作？,unconfirmed_guide,guide-16::chunk-9,guide-16::chunk-9|guide-03::chunk-18|guide-57::chunk-20,True,True,True,True,True,True,True,1376.57
+S5,biz-016,guide,外置罗盘安装时标记箭头默认应该指向哪里？,mapped,guide-17::chunk-2,guide-17::chunk-2|guide-30::chunk-2,True,True,True,True,True,True,True,1203.16
+S5,biz-017,guide,PX4 里设置安全点对自动返航有什么用？,mapped,guide-18::chunk-2,guide-18::chunk-17|guide-18::chunk-3,True,True,False,False,False,True,False,1363.7
+S5,biz-018,guide,能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？,mapped,guide-20::chunk-2,guide-08::chunk-18|guide-08::chunk-14,False,False,False,False,False,False,False,1280.61
+S5,biz-019,guide,飞前检查提示陀螺仪偏差过大，这是谁估计出来的？,mapped,guide-21::chunk-52,guide-21::chunk-52|guide-05::chunk-3,True,True,True,True,True,True,True,1237.68
+S5,biz-020,guide,在地面站选择机架是先找具体型号还是先选大类？,mapped,guide-23::chunk-10,guide-23::chunk-10|guide-63::chunk-105,True,True,True,True,True,True,True,1412.52
+S5,biz-021,guide,配置电池监控需要飞机具备什么电源模块？,unconfirmed_guide,guide-24::chunk-3,guide-24::chunk-31,True,True,False,False,False,False,False,1122.66
+S5,biz-022,guide,切到 Land 后飞机降在哪里？,mapped,guide-25::chunk-2,scale-law-001::chunk-54,False,False,False,False,False,False,False,1848.71
+S5,biz-023,guide,排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？,unconfirmed_guide,guide-28::chunk-2,,False,False,False,False,False,True,False,1494.5
+S5,biz-024,guide,为什么罗盘要跟大电流电缆分开安装？,mapped,guide-30::chunk-2,guide-30::chunk-2,True,True,True,True,True,True,True,1098.28
+S5,biz-025,guide,机身存在小幅安装偏差时，水平校准可以补偿吗？,mapped,guide-31::chunk-2,,False,False,False,False,False,False,False,1727.88
+S5,biz-026,guide,用 QGroundControl 校准陀螺仪时机体该放在哪种表面？,unconfirmed_guide,guide-32::chunk-2,,False,False,False,False,False,False,False,1335.95
+S5,biz-027,guide,罗盘校准界面的方向图变黄代表接下来要做什么？,mapped,guide-33::chunk-37,,False,False,False,False,False,True,True,1190.85
+S5,biz-028,guide,能用连着地面站的游戏手柄操控飞机吗？,mapped,guide-34::chunk-2,guide-66::chunk-4|guide-08::chunk-28,False,False,False,False,False,False,False,1743.64
+S5,biz-029,guide,Pixhawk 的声音提示通过什么器件发出来？,unconfirmed_guide,guide-35::chunk-2,,False,False,False,False,False,True,False,1224.51
+S5,biz-030,guide,PX4 自动调参主要针对哪两类控制器？,unconfirmed_guide,guide-36::chunk-3,guide-36::chunk-125,True,True,False,False,False,True,False,1128.59
+S5,biz-031,guide,多旋翼进入 Hold 模式会继续飞还是悬停？,mapped,guide-37::chunk-2,guide-22::chunk-40,False,False,False,False,False,False,False,1325.03
+S5,biz-032,guide,空速传感器特别推荐用在哪些机型上？,mapped,guide-39::chunk-2,guide-65::chunk-56|guide-73::chunk-95|guide-73::chunk-107,False,False,False,False,False,False,False,1183.83
+S5,biz-033,guide,跟随模式里怎样摆放安卓设备和数传才能降低干扰？,mapped,guide-41::chunk-113,guide-41::chunk-113,True,True,True,True,True,True,True,1487.3
+S5,biz-034,guide,哪些 PX4 模式支持地形跟随和地形保持？,unconfirmed_guide,guide-43::chunk-2,guide-43::chunk-2|guide-43::chunk-1|guide-43::chunk-19,True,True,True,True,True,True,True,1127.78
+S5,biz-035,guide,电机发生故障时，PX4 能否在空中调整控制分配？,unconfirmed_guide,guide-47::chunk-2,,False,False,False,False,False,False,False,1390.91
+S5,biz-036,guide,PX4 多旋翼抛飞功能主要在哪种模式下测试？,unconfirmed_guide,guide-48::chunk-5,guide-13::chunk-68,False,False,False,False,False,False,False,1365.72
+S5,biz-037,guide,PX4 的包裹投递任务用什么装置抓放货物？,unconfirmed_guide,guide-51::chunk-2,guide-42::chunk-40|guide-51::chunk-2,False,True,False,True,True,True,True,1378.73
+S5,biz-038,guide,慢速位置模式在普通位置模式上限制了哪两种速度？,unconfirmed_guide,guide-53::chunk-3,,False,False,False,False,False,False,False,1281.87
+S5,biz-039,guide,着陆探测器描述的是从触地到哪个阶段的状态？,mapped,guide-65::chunk-2,guide-65::chunk-2|guide-65::chunk-25,True,True,True,True,True,True,True,1463.25
+S5,biz-040,guide,光流定位需要朝下装哪些传感器？,mapped,guide-74::chunk-2|guide-74::chunk-7,guide-74::chunk-7|guide-74::chunk-5|guide-74::chunk-98,True,True,True,True,True,True,True,1123.89
+S5,biz-041,aaib,韦布里奇 Mavic 2 飞行断电事故怀疑电池哪里没有扣好？,missing_case,aaib-00::chunk-1,guide-64::chunk-13|aaib-00::chunk-1|aaib-34::chunk-1,False,True,False,True,True,True,True,2162.12
+S5,biz-042,aaib,布莱肯搜索任务起飞后听到异响，哪个结构折了？,missing_case,aaib-01::chunk-1,aaib-01::chunk-1|guide-21::chunk-72,True,True,True,True,True,True,True,1411.39
+S5,biz-043,aaib,DJI Air 2S 在孩子们上方低空悬停时发生了什么？,missing_case,aaib-06::chunk-1,aaib-06::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,2159.17
+S5,biz-044,aaib,训练中四个电机停转前，电池还显示剩余多少分钟？,missing_case,aaib-07::chunk-1,aaib-07::chunk-1,True,True,True,True,True,True,True,1547.05
+S5,biz-045,aaib,切姆斯福德撞树的航测任务用什么软件规划航线？,missing_case,aaib-08::chunk-1,aaib-08::chunk-1,True,True,True,True,True,True,True,1520.83
+S5,biz-046,aaib,铁路测绘 Phantom 4 RTK 失控下降前哪个零件掉了？,missing_case,aaib-09::chunk-1,aaib-09::chunk-1,True,True,True,True,True,True,True,1994.1
+S5,biz-047,aaib,M600 Pro 工地测量遇到 GPS 和罗盘报错后变成什么操控方式？,missing_case,aaib-10::chunk-1,aaib-10::chunk-1,True,True,True,True,True,True,True,2121.56
+S5,biz-048,aaib,自然保护区救援任务中的 Matrice 210 开伞时大约在多高悬停？,missing_case,aaib-12::chunk-1,aaib-12::chunk-1|aaib-02::chunk-1,True,True,True,True,True,True,True,2111.95
+S5,biz-049,aaib,赫尔排水系统搜寻失踪人员时，无人机靠近水面触发的是什么系统？,missing_case,aaib-14::chunk-1,aaib-14::chunk-1,True,True,True,True,True,True,True,1624.09
+S5,biz-050,aaib,航测中 Matrice 200 在当天第几架次意外开伞？,missing_case,aaib-15::chunk-1,aaib-15::chunk-1,True,True,True,True,True,True,True,3158.6
+S5,biz-051,aaib,警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？,missing_case,aaib-16::chunk-1,,False,False,False,False,False,True,False,2083.58
+S5,biz-052,aaib,科尔温湾那次测量飞行挂了什么第三方载荷？,missing_case,aaib-18::chunk-1,,False,False,False,False,False,False,False,1239.92
+S5,biz-053,aaib,普尔警务任务中四百英尺处的实际风速和预报相比怎样？,missing_case,aaib-21::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,True,False,2162.66
+S5,biz-054,aaib,污水处理厂航拍时飞手对风机哪个尺寸判断错了？,missing_case,aaib-23::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|guide-15::chunk-14,False,False,False,False,False,True,True,1881.84
+S5,biz-055,aaib,温莎附近突然失控下降的无人机撞上什么东西？,missing_case,aaib-24::chunk-1,,False,False,False,False,False,True,True,1226.18
+S5,biz-056,aaib,彼得伯勒起飞后听见异常声响，随后哪个部件脱离机体？,missing_case,aaib-27::chunk-1,aaib-27::chunk-1|guide-21::chunk-72,True,True,True,True,True,True,True,1732.58
+S5,biz-057,aaib,诺丁汉嘉年华的飞手因为什么分了心？,missing_case,aaib-32::chunk-1,,False,False,False,False,False,True,False,1143.89
+S5,biz-058,aaib,屋顶巡查遭鸟袭的案例飞前评估过鸟类干扰吗？,missing_case,aaib-38::chunk-1,aaib-38::chunk-1|scale-law-104::chunk-24|scale-law-057::chunk-42,True,True,True,True,True,True,True,1977.76
+S5,biz-059,aaib,采石场拍摄时演员偏离路线，桨叶击中了他哪里？,missing_case,aaib-40::chunk-1,aaib-40::chunk-1,True,True,True,True,True,True,True,2667.88
+S5,biz-060,aaib,刘易斯岛拍海蚀柱的航拍事故中最后一次记录的飞行速度是多少？,missing_case,aaib-45::chunk-1,aaib-45::chunk-1,True,True,True,True,True,True,True,2254.52
+S5,biz-061,pilot,活动结束后才飞的那名操作者忽略了什么临时限制？,missing_case,pilot-02::chunk-1,,False,False,False,False,False,True,True,1812.36
+S5,biz-062,pilot,刚买 Mini 4K 的飞手在家和公园附近飞到了多高？,missing_case,pilot-07::chunk-1,pilot-07::chunk-1,True,True,True,True,True,True,True,1900.11
+S5,biz-063,pilot,看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？,missing_case,pilot-08::chunk-1,scale-law-001::chunk-80|public-law-0::chunk-56|public-law-0::chunk-11,False,False,False,False,False,True,True,1844.65
+S5,biz-064,pilot,御三初训碰线的飞手以为自己在六十英尺，实际高度呢？,missing_case,pilot-11::chunk-1,pilot-11::chunk-1|guide-15::chunk-14,True,True,True,True,True,True,True,2055.81
+S5,biz-065,pilot,按预设航线飞到末段撞灯杆的无人机最后落在哪里？,missing_case,pilot-12::chunk-1,,False,False,False,False,False,True,False,1921.8
+S5,biz-066,pilot,雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？,missing_case,pilot-18::chunk-1,public-law-1::chunk-21|public-law-1::chunk-65|scale-law-090::chunk-20,False,False,False,False,False,False,False,1965.85
+S5,biz-067,pilot,测试飞行中比对哪两个高度时忽略了超高？,missing_case,pilot-19::chunk-1,,False,False,False,False,False,True,True,1928.9
+S5,biz-068,pilot,执法任务中飞机自己降落进树丛，操作者低估了什么？,missing_case,pilot-23::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,True,False,2036.27
+S5,biz-069,pilot,湖面避鸟案例获得的 LAANC 高度上限是多少？,missing_case,pilot-25::chunk-1,pilot-25::chunk-1,True,True,True,True,True,True,True,1671.13
+S5,biz-070,pilot,SPEXI 自动测绘获得两百英尺授权，实际飞到几英尺？,missing_case,pilot-26::chunk-1,pilot-26::chunk-1,True,True,True,True,True,True,True,3251.15
+S5,biz-071,pilot,沿海小型无人机误入受限区的自述里，飞行持续了多久？,missing_case,pilot-28::chunk-1,pilot-28::chunk-1,True,True,True,True,True,True,True,2731.14
+S5,biz-072,pilot,主动报告多次超高的两架 Holy Stone 是哪个型号？,missing_case,pilot-29::chunk-1,pilot-29::chunk-1,True,True,True,True,True,True,True,2038.92
+S5,biz-073,pilot,警员追踪跑进林地的人员时，机组安排了几名目视观察员？,missing_case,pilot-32::chunk-2,,False,False,False,False,False,False,False,1342.14
+S5,biz-074,pilot,把 LAANC 申请起始时间搞错的飞手是怎么填反的？,missing_case,pilot-34::chunk-1,pilot-34::chunk-1|guide-15::chunk-14|scale-law-001::chunk-39,True,True,True,True,True,True,True,1662.84
+S5,biz-075,pilot,屋顶找东西时飞手没注意到网格限高是多少？,missing_case,pilot-37::chunk-1,,False,False,False,False,False,True,True,1555.79
+S5,biz-076,pilot,完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？,missing_case,pilot-39::chunk-1,guide-15::chunk-14,False,False,False,False,False,True,True,3254.93
+S5,biz-077,pilot,看到住宅起火飞过去围观，是谁提醒飞手把飞机飞回来的？,missing_case,pilot-43::chunk-1,pilot-43::chunk-1,True,True,True,True,True,True,True,1927.37
+S5,biz-078,pilot,风机叶片巡检发生碰撞，飞手提到了哪套自动系统的局限？,missing_case,pilot-44::chunk-1,pilot-44::chunk-1,True,True,True,True,True,True,True,3272.73
+S5,biz-079,pilot,提前几天准备的飞手研究过哪一类空域的 LAANC 问题？,missing_case,pilot-49::chunk-1,,False,False,False,False,False,True,False,1839.91
+S5,biz-080,pilot,应用更新导致原有限飞行为改变的报告中，飞手在多高飞了约十分钟？,missing_case,pilot-50::chunk-1,pilot-50::chunk-1,True,True,True,True,True,True,True,2375.81
+S5,biz-081,none,PX4 这批手册作者私人手机号码是多少？,negative,,,False,False,False,False,False,False,False,1283.56
+S5,biz-082,none,更换 Pixhawk 上的蜂鸣器在广州维修点含税报价是多少？,negative,,,False,False,False,False,False,False,False,1804.25
+S5,biz-083,none,北京下周三无人机测绘实操班还剩几个座位？,negative,,,False,False,False,False,False,False,False,2026.74
+S5,biz-084,none,韦布里奇事故最后赔给运营方多少钱？,negative,,,False,False,False,False,False,False,False,1599.31
+S5,biz-085,none,布莱肯空中搜索事故的飞手执照号码是多少？,negative,,,False,False,False,False,False,False,False,1358.54
+S5,biz-086,none,温莎那辆被砸中的汽车车险保单号是多少？,negative,,,False,False,False,False,False,False,False,2102.8
+S5,biz-087,none,湖面避鸟那架无人机上一次保养的发票号码是什么？,negative,,,False,False,False,False,False,False,False,1690.25
+S5,biz-088,none,赫尔失踪人员搜索任务的实时指挥频道密码是什么？,negative,,,False,False,False,False,False,False,False,1299.09
+S5,biz-089,none,诺丁汉嘉年华现场有多少个售票窗口？,negative,,,False,False,False,False,False,False,False,3279.92
+S5,biz-090,none,刘易斯岛拍摄剧组的航拍预算是多少英镑？,negative,,scale-law-003::chunk-19,False,False,False,False,False,False,False,1868.15
+S5,biz-091,none,SPEXI 那次测绘的合同单价是多少钱一亩？,negative,,,False,False,False,False,False,False,False,1623.82
+S5,biz-092,none,那位用 Mini 4K 在家门口放飞的人住在哪个门牌？,negative,,pilot-07::chunk-1,False,False,False,False,False,False,False,1804.27
+S5,biz-093,none,申请错上午下午的那份 LAANC 报告的飞手姓名是什么？,negative,,,False,False,False,False,False,False,False,1540.55
+S5,biz-094,none,今天深圳市哪家门店有现货的 PX4 飞控？,negative,,guide-19::chunk-21|guide-58::chunk-3|guide-19::chunk-3,False,False,False,False,False,False,False,1448.28
+S5,biz-095,none,大疆 Mavic 3 电池在昆明官方换新今天多少钱？,negative,,,False,False,False,False,False,False,False,1749.41
+S5,biz-096,none,风机叶片巡检事故后的具体停工损失金额是多少？,negative,,scale-law-039::chunk-30|public-law-2::chunk-45|scale-law-020::chunk-28,False,False,False,False,False,False,False,3152.46
+S5,biz-097,none,上海明天下午两点到三点的实测阵风是多少？,negative,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1893.49
+S5,biz-098,none,我的无人机返厂维修单现在排第几个？,negative,,,False,False,False,False,False,False,False,1855.88
+S5,biz-099,none,连续三个月没有出勤的巡检飞手奖金扣几成？,negative,,advice-high-wind-reduce-risk-001::chunk-1|scale-law-017::chunk-41|scale-law-037::chunk-245,False,False,False,False,False,False,False,1750.96
+S5,biz-100,none,今天我们团队哪位飞手值夜班？,negative,,,False,False,False,False,False,False,False,1456.19
+S6,expanded-SZ1,expanded+,深圳无人机作业报备政策有哪些注意事项？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-55|forum-249248::chunk-7,True,True,True,True,True,True,True,2575.43
+S6,expanded-SZ2,expanded+,深圳，空域核查政策,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-18|scale-law-013::chunk-6,True,True,True,True,True,True,True,1580.17
+S6,expanded-REG,expanded+,深圳，实名登记政策,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|scale-law-013::chunk-46,True,True,True,True,True,True,True,1627.75
+S6,expanded-GZ,expanded+,广州无人机作业报备政策有哪些注意事项？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|forum-249248::chunk-17|forum-249248::chunk-7,True,True,True,True,True,True,True,2705.99
+S6,expanded-WIND,expanded+,大风情况下测绘 SOP 怎么处理？,original,advice-high-wind-change-task-002::chunk-1,scale-law-138::chunk-39|scale-law-144::chunk-29|scale-law-043::chunk-49,False,False,False,False,False,False,False,1716.01
+S6,expanded-RAIN,expanded+,持续降雨时怎么办，有哪些作业建议？,original,advice-rainfall-delay-001::chunk-1,public-law-2::chunk-19|scale-law-136::chunk-45|advice-rainfall-delay-001::chunk-1,False,True,False,True,True,True,True,3255.78
+S6,expanded-NA1,expanded-,ZXQ734电池循环寿命 FAQ,negative,,forum-255098::chunk-8|m350-71::chunk-17,False,False,False,False,False,False,False,1446.91
+S6,expanded-NA2,expanded-,无人机电池寿命有哪些规定？,negative,,m350-71::chunk-18|forum-255098::chunk-8|forum-255098::chunk-10,False,False,False,False,False,False,False,1970.68
+S6,expanded-D01,expanded+,雷暴强对流时需要延后执行吗？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,2225.72
+S6,expanded-P01,expanded+,打雷闪电的时候，出发时间是不是该往后挪？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1775.12
+S6,expanded-D02,expanded+,雷暴时测绘任务要取消当前窗口吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1605.68
+S6,expanded-P02,expanded+,要做高精度航测，碰上电闪雷鸣，这一趟还该硬着头皮做吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1|forum-333571::chunk-13,False,True,False,True,True,True,True,2134.82
+S6,expanded-D03,expanded+,高风速下如何缩短任务窗口并确认返航余量？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,1549.78
+S6,expanded-P03,expanded+,风有点猛，还没到停飞的程度，出去多久、留多少电回来要重新考虑吗？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,3258.73
+S6,expanded-D04,expanded+,大风时测绘能否切换任务类型？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-survey-precision-002::chunk-1|forum-189329::chunk-11,True,True,True,True,True,True,True,1779.94
+S6,expanded-P04,expanded+,风吹得厉害又非得现在干活，能把精细航测换成对平稳程度要求低的活吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,3529.5
+S6,expanded-D05,expanded+,持续降水是否需要改期？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2698.51
+S6,expanded-P05,expanded+,外面一直在下雨，原来定的那一趟要不要推迟？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1|scale-law-064::chunk-24|scale-law-073::chunk-18,True,True,True,True,True,True,True,3225.71
+S6,expanded-D06,expanded+,高湿环境下镜头结露和电池状态怎么检查？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|m350-78::chunk-4,True,True,True,True,True,True,True,1285.86
+S6,expanded-P06,expanded+,空气很潮，起飞前相机起雾和供电方面要留神什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|forum-108193::chunk-9|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,3399.51
+S6,expanded-D07,expanded+,黄色高风险预警下作业建议,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|scale-law-087::chunk-18|scale-law-002::chunk-19,True,True,True,True,True,True,True,2031.84
+S6,expanded-P07,expanded+,气象部门亮了黄灯，可中间还有一小段能飞，原计划要调整吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|scale-law-060::chunk-9,True,True,True,True,True,True,True,3452.72
+S6,expanded-D08,expanded+,橙色高风险预警下是否取消任务？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-136::chunk-42|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,2443.63
+S6,expanded-P08,expanded+,气象警报已经升到橙色，这一趟还继续吗？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-136::chunk-42|scale-law-136::chunk-31,True,True,True,True,True,True,True,1944.11
+S6,expanded-D09,expanded+,悬停拍摄遇大风如何选择稳定窗口？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,1563.37
+S6,expanded-P09,expanded+,想让飞机定在空中拍照，风一阵一阵的，是不是等平稳些再拍？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-rainfall-delay-001::chunk-1|forum-108193::chunk-9,True,True,True,True,True,True,True,3404.35
+S6,expanded-D10,expanded+,测绘任务为什么要保证连续稳定时段？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,2019.99
+S6,expanded-P10,expanded+,要做航测，适合起飞的几个小时都隔开了，能分开做还是等一段完整的好天气？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,3498.91
+S6,expanded-D11,expanded+,无人驾驶航空器飞行管理暂行条例适用提示,original,policy-national-regulation-check-001::chunk-1,public-law-0::chunk-1|public-law-0::chunk-64|public-law-0::chunk-63,False,False,False,False,False,True,True,1669.15
+S6,expanded-P11,expanded+,全国通用的要求里，出发前除了看这片天能不能飞，还该确认哪些合规事项？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-017::chunk-21|scale-law-017::chunk-12,True,True,True,True,True,True,True,2684.9
+S6,expanded-D12,expanded+,无人机实名登记与设备激活注意事项,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|public-law-0::chunk-10|forum-319257::chunk-11,True,True,True,True,True,True,True,2109.08
+S6,expanded-P12,expanded+,这架飞机换了运营公司，以前填的身份资料还要再核对吗？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,2493.99
+S6,expanded-D13,expanded+,深圳机场净空保护区与临时管控怎么核查？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-086::chunk-46|scale-law-107::chunk-19,True,True,True,True,True,True,True,1913.17
+S6,expanded-P13,expanded+,在深圳机场附近放飞机，拿不准这块地方让不让飞，该找谁确认？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|public-law-1::chunk-31,True,True,True,True,True,True,True,2731.99
+S6,expanded-D14,expanded+,广州大型活动区域和临时安保有哪些限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|scale-law-021::chunk-18|scale-law-025::chunk-29,True,True,True,True,True,True,True,2134.05
+S6,expanded-P14,expanded+,广州有场大型演唱会，场馆周边的航拍要看谁发布的消息？,original,policy-guangzhou-controlled-airspace-001::chunk-1,,False,False,False,False,False,True,True,2114.12
+S6,expanded-D15,expanded+,DJI FlySafe 地理围栏解禁提示,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1|m350-23::chunk-6|m350-23::chunk-7,True,True,True,True,True,True,True,1240.97
+S6,expanded-P15,expanded+,大疆的飞机在地图上弹出一块锁住的区域，起飞前该怎么对待这个提示？,original,policy-geozone-check-001::chunk-1,forum-167941::chunk-10|policy-geozone-check-001::chunk-1|forum-152450::chunk-29,False,True,False,True,True,True,True,3371.83
+S6,expanded-NA3,expanded-,深圳无人机报备的具体收费金额是多少？,negative,,public-law-0::chunk-57|scale-law-009::chunk-8,False,False,False,False,False,False,False,2061.98
+S6,expanded-NA4,expanded-,广州无人机禁飞区的精确经纬度边界是什么？,negative,,policy-guangzhou-controlled-airspace-001::chunk-1,False,False,False,False,False,False,False,2224.36
+S6,expanded-NA5,expanded-,如何更换无人机电机轴承？,negative,,cn-advanced-config-compass-power-compensation::chunk-19,False,False,False,False,False,False,False,1537.47
+S6,expanded-NA6,expanded-,测绘无人机的相机焦距应该设成多少毫米？,negative,,forum-333571::chunk-24|forum-333571::chunk-30|mavic-46::chunk-32,False,False,False,False,False,False,False,2398.44
+S6,expanded-NA7,expanded-,DJI FlySafe 解禁客服的电话号码是多少？,negative,,m350-23::chunk-17|m350-23::chunk-56,False,False,False,False,False,False,False,1773.18
+S6,expanded-NA8,expanded-,无人机第三者责任保险哪家公司保费最便宜？,negative,,forum-90952::chunk-2|public-law-0::chunk-52,False,False,False,False,False,False,False,2309.34
+S6,expanded-B1,expanded+,,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,2429.49
+S6,expanded-B2,expanded+,,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,2496.14
+S6,expanded-B3,expanded+,,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2329.3
+S6,expanded-B4,expanded+,,original,advice-warning-orange-cancel-002::chunk-1,advice-rainfall-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,True,False,True,True,True,True,2426.0
+S6,expanded-B5,expanded+,,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,2161.74
+S6,expanded-B6,expanded+,,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,2235.55
+S6,expanded-HP01,expanded+,起飞前外头雷电交加，是不是该把这一趟往后推？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1|advice-warning-yellow-caution-001::chunk-1|mavic-49::chunk-61,True,True,True,True,True,True,True,1694.3
+S6,expanded-HN01,expanded-,雷暴结束后延后执行，至少得等多少分钟才算够？,negative,,advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,3089.54
+S6,expanded-HP02,expanded+,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,3308.24
+S6,expanded-HN02,expanded-,雷暴来时测绘任务要取消当前窗口，离雷暴中心多少公里才触发取消？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,False,False,False,False,False,False,1382.65
+S6,expanded-HP03,expanded+,想把飞机悬在空中拍，突然电闪雷鸣，这个档期还能留吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,3668.06
+S6,expanded-HN03,expanded-,遇强对流要取消悬停拍摄任务，取消后机组按什么表格上报？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,1713.4
+S6,expanded-HP04,expanded+,风很大但还没到不能飞的地步，出门这段时间和回程电量怎么安排？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|forum-108193::chunk-5|forum-189329::chunk-8,True,True,True,True,True,True,True,2916.26
+S6,expanded-HN04,expanded-,高风速下缩短任务窗口，应该把原来的飞行时长缩短百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1779.71
+S6,expanded-HP05,expanded+,风力偏大但还可以飞，跑远路前要重新盘算哪些返程余地？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|mavic-17::chunk-98|forum-108193::chunk-5,True,True,True,True,True,True,True,3075.05
+S6,expanded-HN05,expanded-,高风速下重新确认返航余量，返航电量至少要留百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1|forum-616448::chunk-46|m350-19::chunk-41,False,False,False,False,False,False,False,1667.88
+S6,expanded-HP06,expanded+,风太大又只能现在开工，精细航测能换成对平稳要求低的差事吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,2256.4
+S6,expanded-HN06,expanded-,高风速下切换测绘任务类型，在哪个软件菜单点切换？,negative,,mavic-63::chunk-135|advice-high-wind-change-task-002::chunk-1|mavic-49::chunk-144,False,False,False,False,False,False,False,1429.63
+S6,expanded-HP07,expanded+,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,3137.25
+S6,expanded-HN07,expanded-,大风时悬停拍摄切换到低敏感任务，两个任务的风速上限各是多少？,negative,,advice-hover-sensitive-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|forum-189329::chunk-11,False,False,False,False,False,False,False,1760.9
+S6,expanded-HP08,expanded+,雨下个不停，约好的那趟有没有必要换个日子？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2752.99
+S6,expanded-HN08,expanded-,持续降水要改期，小时降水量达到多少毫米就该后移窗口？,negative,,advice-rainfall-delay-001::chunk-1|advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,3615.1
+S6,expanded-HP09,expanded+,雨一直下，除了怕机身进水，画面和机子稳不稳会不会也受影响？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,3089.67
+S6,expanded-HN09,expanded-,持续降水时镜头成像变差，防护罩需要达到哪个防水等级？,negative,,advice-rainfall-delay-001::chunk-1|m350-38::chunk-47,False,False,False,False,False,False,False,2071.91
+S6,expanded-HP10,expanded+,出门那会儿湿气重，镜头蒙雾和供电这两块得先看些什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,3004.77
+S6,expanded-HN10,expanded-,高湿环境加强镜头结露检查，镜头加热到多少度才能除雾？,negative,,advice-humidity-equipment-002::chunk-1|m350-85::chunk-63|m350-85::chunk-64,False,False,False,False,False,False,False,1520.74
+S6,expanded-HP11,expanded+,测图前空气潮湿，除了看电池，开机后要不要先原地等一会儿观察？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,3310.06
+S6,expanded-HN11,expanded-,高湿环境起飞前增加短时待机观察，规定待机多少秒？,negative,,advice-humidity-equipment-002::chunk-1|forum-616448::chunk-42|cn-flight-modes-return::chunk-100,False,False,False,False,False,False,False,1468.88
+S6,expanded-HP12,expanded+,收到黄色警报，可预报中间有一会儿还行，照原来的安排飞合适吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,2272.3
+S6,expanded-HN12,expanded-,黄色高风险预警下优先转向推荐窗口，这个窗口最少要连续几小时？,negative,,advice-warning-yellow-caution-001::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1465.03
+S6,expanded-HP13,expanded+,气象台发了黄颜色的预警，赶上短暂好天气，活儿还得照原来那么重吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|scale-law-136::chunk-31|advice-warning-orange-cancel-002::chunk-1,True,True,True,True,True,True,True,3153.53
+S6,expanded-HN13,expanded-,黄色预警说降低任务强度，最大起飞重量具体得降低几公斤？,negative,,advice-warning-yellow-caution-001::chunk-1|m350-28::chunk-11,False,False,False,False,False,False,False,2912.39
+S6,expanded-HP14,expanded+,橙警已经挂出来了，原先选的那一趟是撤掉还是继续？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1,True,True,True,True,True,True,True,2544.93
+S6,expanded-HN14,expanded-,橙色高风险预警要取消当前任务，取消任务的违约金怎么算？,negative,,advice-warning-orange-cancel-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|scale-law-024::chunk-40,False,False,False,False,False,False,False,1780.44
+S6,expanded-HP15,expanded+,气象预警比橙色还高，已经红了，今天定好的时间是不是要作废重排？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-024::chunk-40|scale-law-120::chunk-27,True,True,True,True,True,True,True,3459.09
+S6,expanded-HN15,expanded-,红色预警取消任务后重新规划时间，解除多久后系统自动恢复排期？,negative,,advice-warning-orange-cancel-002::chunk-1|scale-law-024::chunk-40,False,False,False,False,False,False,False,2044.45
+S6,expanded-HP16,expanded+,风忽大忽小，想让飞机停在半空拍一张，等风稳些会更合适吗？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-rainfall-delay-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,1803.77
+S6,expanded-HN16,expanded-,悬停拍摄要优先选择稳定窗口，姿态抖动允许误差是多少度？,negative,,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,2250.6
+S6,expanded-HP17,expanded+,测图能用的时间东一段西一段，凑合着拼还是等一整段都平稳？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,3455.16
+S6,expanded-HN17,expanded-,测绘应保证连续稳定时段，系统设置的连续窗口最少多少分钟？,negative,,advice-survey-precision-002::chunk-1,False,False,False,False,False,False,False,1579.8
+S6,expanded-HP18,expanded+,系统给了另外一个适飞时段，和我原来订的时间打架，该听哪一个？,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,741.36
+S6,expanded-HN18,expanded-,系统推荐窗口优于原始计划时段，两个时段的具体打分公式是什么？,negative,,advice-recommend-window-001::chunk-1,False,False,False,False,False,False,False,1010.23
+S6,expanded-HP19,expanded+,有好几个地方能干活，只记住第一名就行，还是把后面的备用地点也留下？,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,844.07
+S6,expanded-HN19,expanded-,多地点任务保留 Top-K 备选地点，K 默认取几，最大能配到几？,negative,,advice-compare-topk-002::chunk-1,False,False,False,False,False,False,False,781.23
+S6,expanded-HP20,expanded+,按全国的规矩，天好也不能说走就走吧，空域、计划和现场还该核实什么？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-001::chunk-11|scale-law-001::chunk-12,True,True,True,True,True,True,True,3276.95
+S6,expanded-HN20,expanded-,无人驾驶航空器飞行管理暂行条例里，违反飞行计划要求的罚款是哪一条第几款？,negative,,public-law-0::chunk-55|public-law-0::chunk-51|public-law-0::chunk-52,False,False,False,False,False,False,False,1904.26
+S6,expanded-HP21,expanded+,飞机转给另一家运营单位了，旧的注册资料能原样用吗？,original,policy-registration-activation-001::chunk-1,,False,False,False,False,False,True,True,3358.77
+S6,expanded-HN21,expanded-,运营主体变更后更新实名登记信息，要交哪几份盖章材料？,negative,,policy-registration-activation-001::chunk-1,False,False,False,False,False,False,False,1517.83
+S6,expanded-HP22,expanded+,深圳机场边上准备起飞，分不清是否在管制范围里，去哪儿核实？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|policy-national-regulation-check-001::chunk-1|policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,3013.12
+S6,expanded-HN22,expanded-,深圳机场净空保护区核查时，跑道两端向外各延伸多少公里？,negative,,scale-law-093::chunk-12|scale-law-093::chunk-17|scale-law-086::chunk-44,False,False,False,False,False,False,False,2389.26
+S6,expanded-HP23,expanded+,广州体育馆办演唱会，准备在边上拍一段，怎么确认有没有临时限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1,True,True,True,True,True,True,True,3235.04
+S6,expanded-HN23,expanded-,广州大型活动区域临时安保管控，今晚的禁飞公告具体几点解除？,negative,,policy-guangzhou-controlled-airspace-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|m350-23::chunk-33,False,False,False,False,False,False,False,1619.18
+S6,expanded-HP24,expanded+,大疆地图上电子围栏说要解锁，评估这趟能不能飞的时候得把它算进去吗？,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1,True,True,True,True,True,True,True,3253.71
+S6,expanded-HN24,expanded-,DJI FlySafe 地理围栏解禁申请提交后，审核通常需要几个工作日？,negative,,scale-law-007::chunk-16|m350-23::chunk-6|scale-law-091::chunk-31,False,False,False,False,False,False,False,1980.16
+S6,expanded-HP25,expanded+,换了个型号，起飞前原先填的登记资料要不要再过一遍？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|scale-law-041::chunk-20,True,True,True,True,True,True,True,3563.48
+S6,expanded-HN25,expanded-,机型变化后重新核对实名登记和设备激活，激活码从哪个网址下载？,negative,,policy-registration-activation-001::chunk-1|m350-42::chunk-11,False,False,False,False,False,False,False,1429.15
+S6,doc-0,single,无人机出厂时由谁给每台机器分配唯一识别码？,original,public-law-0::chunk-9,public-law-0::chunk-49|public-law-0::chunk-9|scale-law-037::chunk-34,True,True,False,True,True,True,True,3031.58
+S6,doc-1,single,飞到境外的民用无人机还要办哪种登记？,original,public-law-0::chunk-10,public-law-0::chunk-10|scale-law-041::chunk-21|scale-law-037::chunk-12,True,True,True,True,True,True,True,1868.26
+S6,doc-2,single,小型无人机不拿来赚钱也得投责任险吗？,original,public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-52,True,True,True,True,True,True,True,2269.03
+S6,doc-3,single,操控小型民用无人机申领执照有哪些条件？,original,public-law-0::chunk-17,public-law-0::chunk-17|public-law-0::chunk-18|scale-law-021::chunk-21,True,True,True,True,True,True,True,2110.97
+S6,doc-4,single,大型活动临时管制空域的范围和使用时间由谁定？,original,public-law-0::chunk-22,public-law-0::chunk-22|scale-law-017::chunk-10|scale-law-021::chunk-18,True,True,True,True,True,True,True,1720.75
+S6,doc-5,single,常规无人机飞行活动申请最晚什么时候提交？,original,public-law-0::chunk-28,public-law-0::chunk-31|public-law-0::chunk-28|public-law-0::chunk-32,True,True,False,True,True,True,True,2180.94
+S6,doc-6,single,提交无人机飞行申请要填哪些飞机参数？,original,public-law-0::chunk-29,forum-249248::chunk-18|public-law-0::chunk-29|cn-flying-missions::chunk-12,False,True,False,True,True,True,True,1884.65
+S6,doc-7,single,医疗救护紧急出动无人机要提前多久申请？,original,public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-013::chunk-22,True,True,True,True,True,True,True,2051.01
+S6,doc-8,single,飞无人机时相关证件要带在身上备查吗？,original,public-law-0::chunk-35,scale-law-021::chunk-24|public-law-0::chunk-35|forum-616448::chunk-14,False,True,False,True,True,True,True,3145.68
+S6,doc-9,single,用无人机做测绘的单位事先得拿什么资质？,original,public-law-0::chunk-39,public-law-0::chunk-39|scale-law-043::chunk-27|scale-law-102::chunk-16,True,True,True,True,True,True,True,2122.19
+S6,doc-10,single,看到有人违规飞无人机，可以找哪些部门举报？,original,public-law-0::chunk-42,public-law-0::chunk-42|scale-law-009::chunk-7|policy-national-regulation-check-001::chunk-1,True,True,True,True,True,True,True,2209.81
+S6,doc-11,single,条例对微型无人驾驶航空器的空机重量怎么界定？,original,public-law-0::chunk-67,public-law-0::chunk-67|public-law-0::chunk-68|public-law-0::chunk-2,True,True,True,True,True,True,True,2134.55
+S6,doc-12,single,运输机场应急救援演练和培训由谁组织？,original,public-law-1::chunk-26,public-law-1::chunk-26|scale-law-086::chunk-21|scale-law-061::chunk-25,True,True,True,True,True,True,True,1627.02
+S6,doc-13,single,运输机场突发事件发生后哪些单位要一起救援？,original,public-law-1::chunk-32,public-law-1::chunk-32|scale-law-111::chunk-28|scale-law-057::chunk-20,True,True,True,True,True,True,True,1500.04
+S6,doc-14,single,机场净空保护区谁来划定，是否要公开？,original,public-law-1::chunk-46,scale-law-086::chunk-33|scale-law-049::chunk-17|scale-law-086::chunk-32,False,False,False,False,False,True,False,1632.36
+S6,doc-15,single,机场净空保护区的高压输电塔多高电压起要设障碍灯或标志？,original,public-law-1::chunk-48,public-law-1::chunk-48|public-law-1::chunk-78|scale-law-086::chunk-44,True,True,True,True,True,True,True,1783.23
+S6,doc-16,single,机场净空保护区能排放大量烟尘吗？,original,public-law-1::chunk-49,scale-law-093::chunk-15|scale-law-104::chunk-23|scale-law-061::chunk-39,False,False,False,False,False,True,False,2261.16
+S6,doc-17,single,谁负责确定机场电磁环境保护范围并公布？,original,public-law-1::chunk-53,scale-law-100::chunk-3|scale-law-100::chunk-16|scale-law-086::chunk-47,False,False,False,False,False,True,False,1856.65
+S6,doc-18,single,民航无线电台保护区修架空金属线有什么限制？,original,public-law-1::chunk-56,scale-law-093::chunk-21|scale-law-100::chunk-19|scale-law-057::chunk-45,False,False,False,False,False,True,True,2181.25
+S6,doc-19,single,机场起降的航空器在噪声和发动机排放方面要符合什么标准？,original,public-law-1::chunk-59,public-law-1::chunk-59|public-law-1::chunk-82|scale-law-076::chunk-26,True,True,True,True,True,True,True,1990.98
+S6,doc-20,single,国家气象灾害防御规划的编制依据是什么？,original,public-law-2::chunk-11,scale-law-108::chunk-8|public-law-2::chunk-11|scale-law-066::chunk-8,False,True,False,True,True,True,True,1618.83
+S6,doc-21,single,国家气象灾害应急预案报谁批准？,original,public-law-2::chunk-15,public-law-2::chunk-15|public-law-2::chunk-34|scale-law-066::chunk-30,True,True,True,True,True,True,True,1477.43
+S6,doc-22,single,建筑物装雷电防护装置应该遵循哪类标准？,original,public-law-2::chunk-23,public-law-2::chunk-23|scale-law-047::chunk-9|scale-law-055::chunk-6,True,True,True,True,True,True,True,2017.83
+S6,doc-23,single,大型风能开发项目是否需要考虑气候可行性？,original,public-law-2::chunk-27,scale-law-133::chunk-20|scale-law-120::chunk-12|scale-law-140::chunk-16,False,False,False,False,False,True,False,1868.42
+S6,doc-24,single,个人可以自行向社会发布气象灾害预警信号吗？,original,public-law-2::chunk-30,scale-law-144::chunk-19|scale-law-085::chunk-22|public-law-2::chunk-30,False,True,False,True,True,True,True,1852.62
+S6,doc-25,single,电视台遇到当地气象台提供的灾害警报该怎么做？,original,public-law-2::chunk-31,public-law-2::chunk-31|scale-law-002::chunk-15|scale-law-066::chunk-19,True,True,True,True,True,True,True,2006.24
+S6,doc-26,single,气象灾害危险区由谁临时确定和公告？,original,public-law-2::chunk-35,public-law-2::chunk-35|scale-law-132::chunk-36|scale-law-010::chunk-28,True,True,True,True,True,True,True,1853.36
+S6,doc-27,single,气象引发的次生灾害由哪些部门联合监测？,original,public-law-2::chunk-39,public-law-2::chunk-39|scale-law-002::chunk-12|scale-law-034::chunk-12,True,True,True,True,True,True,True,1569.97
+S6,doc-28,single,气象信息专用传输设备算不算气象设施？,original,public-law-3::chunk-2,scale-law-010::chunk-13|public-law-3::chunk-2|scale-law-082::chunk-11,False,True,False,True,True,True,True,2035.52
+S6,doc-29,single,谁负责给气象设施配备必要的防护装置？,original,public-law-3::chunk-9,public-law-3::chunk-9|scale-law-127::chunk-11|scale-law-078::chunk-5,True,True,True,True,True,True,True,2228.19
+S6,doc-30,single,天气雷达站和卫星地面站的探测环境受保护吗？,original,public-law-3::chunk-11,public-law-3::chunk-15|public-law-3::chunk-11|scale-law-115::chunk-8,True,True,False,True,True,True,True,2165.69
+S6,doc-31,single,国家一般气象站观测场附近的建筑高度有什么比例限制？,original,public-law-3::chunk-14,public-law-3::chunk-14|scale-law-127::chunk-18|scale-law-135::chunk-28,True,True,True,True,True,True,True,2328.89
+S6,doc-32,single,气象探测环境保护要求需要报告和抄送给谁？,original,public-law-3::chunk-16,public-law-3::chunk-16|scale-law-127::chunk-10|scale-law-127::chunk-25,True,True,True,True,True,True,True,1770.61
+S6,doc-33,single,因重点工程需要挪走气象站可以自行搬迁吗？,original,public-law-3::chunk-18,scale-law-010::chunk-15|scale-law-060::chunk-12|scale-law-071::chunk-14,False,False,False,False,False,True,True,1984.67
+S6,doc-34,single,气象台站搬迁前后两地最少要同步观测多久？,original,public-law-3::chunk-20,public-law-3::chunk-20|scale-law-127::chunk-28|scale-law-143::chunk-20,True,True,True,True,True,True,True,2203.08
+S6,doc-35,single,工程建设要搬走单独设置的气象探测设施需要谁同意？,original,public-law-3::chunk-21,public-law-3::chunk-21|scale-law-127::chunk-29|public-law-3::chunk-17,True,True,True,True,True,True,True,2087.85
+S6,doc-36,multi,无人机去境外经营性飞行，登记和责任保险分别有哪些要求？,original,public-law-0::chunk-10|public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-52|public-law-0::chunk-10,True,True,True,True,True,True,True,2970.32
+S6,doc-37,multi,普通无人机飞行与医疗救护紧急飞行的申请时限分别是什么？,original,public-law-0::chunk-28|public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-021::chunk-22,True,True,True,False,True,True,True,2039.68
+S6,doc-38,multi,机场净空保护区和电磁环境保护区分别由哪些机构划定？,original,public-law-1::chunk-46|public-law-1::chunk-53,scale-law-065::chunk-2|scale-law-049::chunk-22|scale-law-100::chunk-16,False,False,False,False,False,False,False,1814.08
+S6,doc-39,multi,灾害性天气警报谁有权统一发布，媒体又该如何播发？,original,public-law-2::chunk-30|public-law-2::chunk-31,scale-law-133::chunk-24|scale-law-042::chunk-19|scale-law-028::chunk-12,False,False,False,False,False,False,False,1601.99
+S6,doc-40,multi,气象台站能否擅自迁移，新旧址要对比观测多久？,original,public-law-3::chunk-18|public-law-3::chunk-20,public-law-3::chunk-20|scale-law-127::chunk-28|scale-law-068::chunk-10,True,True,True,False,True,True,False,1833.76
+S6,doc-41,multi,无人机在境外做测绘，测绘单位资质和飞机国籍登记分别有什么要求？,original,public-law-0::chunk-10|public-law-0::chunk-39,public-law-0::chunk-39|scale-law-116::chunk-13|scale-law-134::chunk-17,True,True,True,False,True,True,False,2519.86
+S6,doc-42,missing,无人机实名登记网站的客服电话是多少？,negative,,,False,False,False,False,False,False,False,1389.46
+S6,doc-43,missing,民用无人机责任保险一年保费具体多少元？,negative,,public-law-0::chunk-52|scale-law-037::chunk-199|scale-law-009::chunk-8,False,False,False,False,False,False,False,2444.64
+S6,doc-44,missing,气象站搬迁的对比观测设备租金是多少？,negative,,public-law-3::chunk-20|scale-law-052::chunk-9|scale-law-068::chunk-10,False,False,False,False,False,False,False,1642.69
+S6,doc-45,missing,申请无人机测绘资质要缴纳多少手续费？,negative,,scale-law-003::chunk-49|scale-law-043::chunk-60|scale-law-116::chunk-13,False,False,False,False,False,False,False,1726.09
+S6,doc-46,missing,机场净空保护区的电子地图下载地址是什么？,negative,,scale-law-093::chunk-36|scale-law-100::chunk-4|scale-law-049::chunk-8,False,False,False,False,False,False,False,2183.11
+S6,doc-47,missing,气象预警短信接口每秒允许调用几次？,negative,,,False,False,False,False,False,False,False,2885.32
+S6,doc-48,missing,无人机操控员考试报名网站的域名是什么？,negative,,,False,False,False,False,False,False,False,1894.84
+S6,doc-49,missing,民航无线电台保护区的巡检无人机使用什么型号电池？,negative,,,False,False,False,False,False,False,False,3108.16
+S6,biz-001,guide,旧版 MAVLink 相机接口用的是什么触发协议？,unconfirmed_guide,,,False,False,False,False,False,False,False,2295.29
+S6,biz-002,guide,固定翼哪种手动模式在 FMU 出问题时还能走安全协处理器？,mapped,cn-flight-modes-manual-fw::chunk-5|cn-flight-modes-manual-fw::chunk-9,cn-flight-modes-manual-fw::chunk-9|cn-flight-modes-manual-fw::chunk-6|cn-flight-modes-position-fw::chunk-4,True,True,True,True,True,True,True,3177.83
+S6,biz-003,guide,PX4 用什么办法限制飞行器别飞出遥控范围？,mapped,cn-flying-geofence::chunk-2,mavic-71::chunk-10|forum-292233::chunk-12|m350-26::chunk-21,False,False,False,False,False,True,True,2338.41
+S6,biz-004,guide,换了飞控安装方向还要重新做加速度计校准吗？,unconfirmed_guide,,cn-flying-pre-flight-checks::chunk-6|m350-22::chunk-22|cn-flying-pre-flight-checks::chunk-12,False,False,False,False,False,False,False,1769.99
+S6,biz-005,guide,机身振动太大会对续航和机体寿命有什么影响？,mapped,cn-assembly-vibration-isolation::chunk-4,cn-assembly-vibration-isolation::chunk-4,True,True,True,True,True,True,True,2985.37
+S6,biz-006,guide,普通 RC 遥控系统能不能用来手动操控飞行器？,mapped,cn-concept-flight-modes::chunk-11,m350-58::chunk-49|mavic-24::chunk-253|m350-61::chunk-34,False,False,False,False,False,True,False,3236.08
+S6,biz-007,guide,Pixhawk 飞控用什么灯显示当前状态？,unconfirmed_guide,,m350-36::chunk-5|mavic-15::chunk-22|m350-31::chunk-12,False,False,False,False,False,False,False,1180.56
+S6,biz-008,guide,PX4 会检查任务航线能不能执行吗？,unconfirmed_guide,,m350-78::chunk-7|m350-99::chunk-22|mavic-24::chunk-224,False,False,False,False,False,False,False,1494.95
+S6,biz-009,guide,固定翼 Acro 模式下，三个方向的操纵杆控制的是什么量？,mapped,cn-flight-modes-acro-fw::chunk-2|cn-flight-modes-acro-fw::chunk-5,cn-flight-modes-position-mc::chunk-42|cn-flight-modes-acro-fw::chunk-2,False,True,False,True,True,True,True,1462.89
+S6,biz-010,guide,定高模式遇到侧风，松杆之后飞机会随风漂吗？,mapped,cn-concept-flight-modes::chunk-23,cn-flight-modes-stabilized-fw::chunk-8|cn-flight-modes-altitude-fw::chunk-7|cn-concept-flight-modes::chunk-22,False,True,False,False,False,True,True,1709.41
+S6,biz-011,guide,固定翼自稳模式里的横滚和俯仰是角度控制吗？,mapped,cn-flight-modes-stabilized-fw::chunk-2,cn-flight-modes-stabilized-fw::chunk-2|cn-flight-modes-altitude-fw::chunk-14|cn-flight-modes-stabilized-fw::chunk-7,True,True,True,True,True,True,True,1449.45
+S6,biz-012,guide,位置模式降落时怎样用摇杆对准降落点？,mapped,cn-flight-modes-position-mc::chunk-7,cn-flight-modes-position-mc::chunk-15|cn-flight-modes-altitude-mc::chunk-14|cn-flight-modes-land::chunk-17,True,True,False,False,False,True,True,1787.41
+S6,biz-013,guide,在地面站校准遥控器之前需要先对频吗？,mapped,cn-config-radio::chunk-4,cn-config-radio::chunk-4|m350-61::chunk-24|m350-61::chunk-26,True,True,True,True,True,True,True,1717.59
+S6,biz-014,guide,多旋翼在手动自稳模式松开横滚和俯仰摇杆后会怎样？,mapped,cn-flight-modes-manual-stabilized-mc::chunk-3,cn-flight-modes-manual-stabilized-mc::chunk-3|cn-flight-modes-stabilized-fw::chunk-7|cn-concept-flight-modes::chunk-26,True,True,True,True,True,True,True,1562.24
+S6,biz-015,guide,固定翼巡航模式下能否直接做滚转动作？,unconfirmed_guide,,cn-flight-modes-stabilized-fw::chunk-9|cn-concept-flight-modes::chunk-22|cn-flight-modes-acro-fw::chunk-2,False,False,False,False,False,False,False,1562.26
+S6,biz-016,guide,外置罗盘安装时标记箭头默认应该指向哪里？,mapped,cn-config-flight-controller-orientation::chunk-2|cn-assembly-quick-start-cuav-v5-nano::chunk-21,cn-config-flight-controller-orientation::chunk-2|cn-assembly-mount-and-orient-controller::chunk-3|cn-config-flight-controller-orientation::chunk-10,True,True,True,True,True,True,True,1861.87
+S6,biz-017,guide,PX4 里设置安全点对自动返航有什么用？,mapped,cn-flying-plan-safety-points::chunk-2|cn-flight-modes-return::chunk-96,cn-flying-plan-safety-points::chunk-2|forum-319257::chunk-5|forum-319257::chunk-8,True,True,True,True,True,True,True,2374.02
+S6,biz-018,guide,能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？,mapped,cn-config-firmware::chunk-2,cn-config-firmware::chunk-2|cn-getting-started-px4-basic-concepts::chunk-17|cn-assembly-mount-and-orient-controller::chunk-6,True,True,True,True,True,True,True,1354.22
+S6,biz-019,guide,飞前检查提示陀螺仪偏差过大，这是谁估计出来的？,mapped,cn-flying-pre-flight-checks::chunk-18,cn-flying-pre-flight-checks::chunk-18|cn-flying-pre-flight-checks::chunk-16|cn-flying-pre-flight-checks::chunk-14,True,True,True,True,True,True,True,1429.09
+S6,biz-020,guide,在地面站选择机架是先找具体型号还是先选大类？,mapped,cn-config-airframe::chunk-7,cn-config-airframe::chunk-7|cn-getting-started-frame-selection::chunk-3|cn-config-airframe::chunk-6,True,True,True,True,True,True,True,1969.56
+S6,biz-021,guide,配置电池监控需要飞机具备什么电源模块？,unconfirmed_guide,,m350-46::chunk-7,False,False,False,False,False,False,False,2745.42
+S6,biz-022,guide,切到 Land 后飞机降在哪里？,mapped,cn-flight-modes-land::chunk-8,,False,False,False,False,False,False,False,1820.07
+S6,biz-023,guide,排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？,unconfirmed_guide,,cn-flying-pre-flight-checks::chunk-2|m350-103::chunk-13,False,False,False,False,False,False,False,1383.86
+S6,biz-024,guide,为什么罗盘要跟大电流电缆分开安装？,mapped,cn-advanced-config-compass-power-compensation::chunk-2,cn-advanced-config-compass-power-compensation::chunk-2|cn-assembly-quick-start-cuav-v5-nano::chunk-21,True,True,True,True,True,True,True,1684.59
+S6,biz-025,guide,机身存在小幅安装偏差时，水平校准可以补偿吗？,mapped,cn-config-level-horizon-calibration::chunk-2,,False,False,False,False,False,True,True,1520.79
+S6,biz-026,guide,用 QGroundControl 校准陀螺仪时机体该放在哪种表面？,unconfirmed_guide,,,False,False,False,False,False,False,False,1497.45
+S6,biz-027,guide,罗盘校准界面的方向图变黄代表接下来要做什么？,mapped,cn-config-compass::chunk-11,m350-79::chunk-51|m350-27::chunk-10,False,False,False,False,False,True,True,1539.48
+S6,biz-028,guide,能用连着地面站的游戏手柄操控飞机吗？,mapped,cn-flight-modes-altitude-fw::chunk-17|cn-flight-modes-altitude-mc::chunk-17|cn-flight-modes-manual-stabilized-mc::chunk-7|cn-flight-modes-position-mc::chunk-30,cn-getting-started-px4-basic-concepts::chunk-46|cn-flight-modes-altitude-fw::chunk-17|cn-flight-modes-altitude-mc::chunk-17,False,True,False,True,True,True,True,1597.84
+S6,biz-029,guide,Pixhawk 的声音提示通过什么器件发出来？,unconfirmed_guide,,mavic-57::chunk-100,False,False,False,False,False,False,False,1558.23
+S6,biz-030,guide,PX4 自动调参主要针对哪两类控制器？,unconfirmed_guide,,m350-61::chunk-40|m350-61::chunk-47|cn-config-mc-mc-trajectory-tuning::chunk-10,False,False,False,False,False,False,False,1760.22
+S6,biz-031,guide,多旋翼进入 Hold 模式会继续飞还是悬停？,mapped,cn-flight-modes-hold::chunk-9,cn-concept-flight-modes::chunk-31|cn-flight-modes-manual-stabilized-mc::chunk-3|cn-flight-modes-hold::chunk-9,False,True,False,True,True,True,True,1346.06
+S6,biz-032,guide,空速传感器特别推荐用在哪些机型上？,mapped,cn-getting-started-px4-basic-concepts::chunk-20|cn-getting-started-sensor-selection::chunk-3,cn-getting-started-sensor-selection::chunk-3|cn-getting-started-px4-basic-concepts::chunk-20|cn-getting-started-sensor-selection::chunk-13,True,True,True,True,True,True,True,1608.26
+S6,biz-033,guide,跟随模式里怎样摆放安卓设备和数传才能降低干扰？,mapped,cn-flight-modes-follow-me::chunk-21,cn-flight-modes-follow-me::chunk-21|mavic-38::chunk-35,True,True,True,True,True,True,True,1432.37
+S6,biz-034,guide,哪些 PX4 模式支持地形跟随和地形保持？,unconfirmed_guide,,mavic-63::chunk-83|mavic-24::chunk-23|mavic-24::chunk-21,False,False,False,False,False,False,False,1623.31
+S6,biz-035,guide,电机发生故障时，PX4 能否在空中调整控制分配？,unconfirmed_guide,,cn-advanced-config-esc-calibration::chunk-3,False,False,False,False,False,False,False,3057.76
+S6,biz-036,guide,PX4 多旋翼抛飞功能主要在哪种模式下测试？,unconfirmed_guide,,cn-flight-modes-mission::chunk-35|cn-flight-modes-land::chunk-14|cn-flight-modes-takeoff::chunk-18,False,False,False,False,False,False,False,1800.32
+S6,biz-037,guide,PX4 的包裹投递任务用什么装置抓放货物？,unconfirmed_guide,,cn-getting-started-px4-basic-concepts::chunk-57,False,False,False,False,False,False,False,1646.12
+S6,biz-038,guide,慢速位置模式在普通位置模式上限制了哪两种速度？,unconfirmed_guide,,cn-config-mc-mc-jerk-limited-type-trajectory::chunk-5|mavic-15::chunk-9,False,False,False,False,False,False,False,1557.92
+S6,biz-039,guide,着陆探测器描述的是从触地到哪个阶段的状态？,mapped,cn-advanced-config-land-detector::chunk-2,cn-advanced-config-land-detector::chunk-2|cn-advanced-config-land-detector::chunk-23|cn-advanced-config-land-detector::chunk-19,True,True,True,True,True,True,True,1459.0
+S6,biz-040,guide,光流定位需要朝下装哪些传感器？,mapped,cn-getting-started-sensor-selection::chunk-19,cn-getting-started-sensor-selection::chunk-19|cn-getting-started-sensor-selection::chunk-3|cn-getting-started-sensor-selection::chunk-18,True,True,True,True,True,True,True,2100.68
+S6,biz-041,aaib,韦布里奇 Mavic 2 飞行断电事故怀疑电池哪里没有扣好？,missing_case,,mavic-41::chunk-106|mavic-41::chunk-78|m350-19::chunk-35,False,False,False,False,False,False,False,1442.86
+S6,biz-042,aaib,布莱肯搜索任务起飞后听到异响，哪个结构折了？,missing_case,,,False,False,False,False,False,False,False,1764.25
+S6,biz-043,aaib,DJI Air 2S 在孩子们上方低空悬停时发生了什么？,missing_case,,m350-19::chunk-71|m350-22::chunk-10|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1272.11
+S6,biz-044,aaib,训练中四个电机停转前，电池还显示剩余多少分钟？,missing_case,,mavic-63::chunk-23|mavic-41::chunk-17|mavic-41::chunk-40,False,False,False,False,False,False,False,1638.07
+S6,biz-045,aaib,切姆斯福德撞树的航测任务用什么软件规划航线？,missing_case,,,False,False,False,False,False,False,False,1585.12
+S6,biz-046,aaib,铁路测绘 Phantom 4 RTK 失控下降前哪个零件掉了？,missing_case,,forum-292233::chunk-15,False,False,False,False,False,False,False,1811.1
+S6,biz-047,aaib,M600 Pro 工地测量遇到 GPS 和罗盘报错后变成什么操控方式？,missing_case,,,False,False,False,False,False,False,False,1699.5
+S6,biz-048,aaib,自然保护区救援任务中的 Matrice 210 开伞时大约在多高悬停？,missing_case,,cn-flight-modes-offboard::chunk-46,False,False,False,False,False,False,False,2096.04
+S6,biz-049,aaib,赫尔排水系统搜寻失踪人员时，无人机靠近水面触发的是什么系统？,missing_case,,mavic-22::chunk-38,False,False,False,False,False,False,False,1840.75
+S6,biz-050,aaib,航测中 Matrice 200 在当天第几架次意外开伞？,missing_case,,,False,False,False,False,False,False,False,2856.6
+S6,biz-051,aaib,警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？,missing_case,,forum-167941::chunk-7|cn-flight-modes-return::chunk-82|forum-254415::chunk-20,False,False,False,False,False,False,False,2014.7
+S6,biz-052,aaib,科尔温湾那次测量飞行挂了什么第三方载荷？,missing_case,,,False,False,False,False,False,False,False,1590.7
+S6,biz-053,aaib,普尔警务任务中四百英尺处的实际风速和预报相比怎样？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,2031.87
+S6,biz-054,aaib,污水处理厂航拍时飞手对风机哪个尺寸判断错了？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,2866.54
+S6,biz-055,aaib,温莎附近突然失控下降的无人机撞上什么东西？,missing_case,,forum-167941::chunk-1|forum-167941::chunk-8|forum-167941::chunk-5,False,False,False,False,False,False,False,2243.07
+S6,biz-056,aaib,彼得伯勒起飞后听见异常声响，随后哪个部件脱离机体？,missing_case,,,False,False,False,False,False,False,False,2258.13
+S6,biz-057,aaib,诺丁汉嘉年华的飞手因为什么分了心？,missing_case,,forum-101019::chunk-2,False,False,False,False,False,False,False,2115.5
+S6,biz-058,aaib,屋顶巡查遭鸟袭的案例飞前评估过鸟类干扰吗？,missing_case,,scale-law-057::chunk-42|scale-law-086::chunk-40,False,False,False,False,False,False,False,1891.57
+S6,biz-059,aaib,采石场拍摄时演员偏离路线，桨叶击中了他哪里？,missing_case,,,False,False,False,False,False,False,False,2998.29
+S6,biz-060,aaib,刘易斯岛拍海蚀柱的航拍事故中最后一次记录的飞行速度是多少？,missing_case,,mavic-7::chunk-26|forum-108193::chunk-1|forum-611038::chunk-1,False,False,False,False,False,False,False,2858.61
+S6,biz-061,pilot,活动结束后才飞的那名操作者忽略了什么临时限制？,missing_case,,,False,False,False,False,False,False,False,3039.07
+S6,biz-062,pilot,刚买 Mini 4K 的飞手在家和公园附近飞到了多高？,missing_case,,forum-181716::chunk-1,False,False,False,False,False,False,False,1865.84
+S6,biz-063,pilot,看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1|forum-90952::chunk-3|public-law-0::chunk-31,False,False,False,False,False,False,False,3119.91
+S6,biz-064,pilot,御三初训碰线的飞手以为自己在六十英尺，实际高度呢？,missing_case,,,False,False,False,False,False,False,False,3013.54
+S6,biz-065,pilot,按预设航线飞到末段撞灯杆的无人机最后落在哪里？,missing_case,,cn-flight-modes-return::chunk-70|cn-flight-modes-return::chunk-24|cn-flight-modes-return::chunk-82,False,False,False,False,False,False,False,2309.36
+S6,biz-066,pilot,雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？,missing_case,,public-law-1::chunk-65|public-law-1::chunk-66|public-law-1::chunk-21,False,False,False,False,False,False,False,3102.24
+S6,biz-067,pilot,测试飞行中比对哪两个高度时忽略了超高？,missing_case,,m350-26::chunk-7|forum-239756::chunk-1,False,False,False,False,False,False,False,2059.6
+S6,biz-068,pilot,执法任务中飞机自己降落进树丛，操作者低估了什么？,missing_case,,forum-84438::chunk-19|forum-84438::chunk-23|forum-84438::chunk-24,False,False,False,False,False,False,False,1693.67
+S6,biz-069,pilot,湖面避鸟案例获得的 LAANC 高度上限是多少？,missing_case,,,False,False,False,False,False,False,False,1856.16
+S6,biz-070,pilot,SPEXI 自动测绘获得两百英尺授权，实际飞到几英尺？,missing_case,,,False,False,False,False,False,False,False,1531.18
+S6,biz-071,pilot,沿海小型无人机误入受限区的自述里，飞行持续了多久？,missing_case,,,False,False,False,False,False,False,False,2234.32
+S6,biz-072,pilot,主动报告多次超高的两架 Holy Stone 是哪个型号？,missing_case,,,False,False,False,False,False,False,False,1648.91
+S6,biz-073,pilot,警员追踪跑进林地的人员时，机组安排了几名目视观察员？,missing_case,,forum-90952::chunk-10,False,False,False,False,False,False,False,2936.82
+S6,biz-074,pilot,把 LAANC 申请起始时间搞错的飞手是怎么填反的？,missing_case,,forum-292233::chunk-28,False,False,False,False,False,False,False,3030.86
+S6,biz-075,pilot,屋顶找东西时飞手没注意到网格限高是多少？,missing_case,,m350-26::chunk-18|m350-26::chunk-9|m350-26::chunk-7,False,False,False,False,False,False,False,2247.66
+S6,biz-076,pilot,完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？,missing_case,,forum-90952::chunk-10|m350-31::chunk-13|forum-152450::chunk-33,False,False,False,False,False,False,False,3017.75
+S6,biz-077,pilot,看到住宅起火飞过去围观，是谁提醒飞手把飞机飞回来的？,missing_case,,forum-254415::chunk-12|forum-239756::chunk-1|forum-254415::chunk-20,False,False,False,False,False,False,False,3391.0
+S6,biz-078,pilot,风机叶片巡检发生碰撞，飞手提到了哪套自动系统的局限？,missing_case,,mavic-38::chunk-9|mavic-17::chunk-49|cn-getting-started-px4-basic-concepts::chunk-69,False,False,False,False,False,False,False,1985.34
+S6,biz-079,pilot,提前几天准备的飞手研究过哪一类空域的 LAANC 问题？,missing_case,,,False,False,False,False,False,False,False,3112.95
+S6,biz-080,pilot,应用更新导致原有限飞行为改变的报告中，飞手在多高飞了约十分钟？,missing_case,,m350-26::chunk-18|m350-26::chunk-9,False,False,False,False,False,False,False,2419.5
+S6,biz-081,none,PX4 这批手册作者私人手机号码是多少？,negative,,,False,False,False,False,False,False,False,1572.2
+S6,biz-082,none,更换 Pixhawk 上的蜂鸣器在广州维修点含税报价是多少？,negative,,m350-42::chunk-96,False,False,False,False,False,False,False,2126.71
+S6,biz-083,none,北京下周三无人机测绘实操班还剩几个座位？,negative,,,False,False,False,False,False,False,False,3234.42
+S6,biz-084,none,韦布里奇事故最后赔给运营方多少钱？,negative,,,False,False,False,False,False,False,False,2213.36
+S6,biz-085,none,布莱肯空中搜索事故的飞手执照号码是多少？,negative,,,False,False,False,False,False,False,False,2509.9
+S6,biz-086,none,温莎那辆被砸中的汽车车险保单号是多少？,negative,,,False,False,False,False,False,False,False,2777.38
+S6,biz-087,none,湖面避鸟那架无人机上一次保养的发票号码是什么？,negative,,,False,False,False,False,False,False,False,3081.3
+S6,biz-088,none,赫尔失踪人员搜索任务的实时指挥频道密码是什么？,negative,,,False,False,False,False,False,False,False,1486.44
+S6,biz-089,none,诺丁汉嘉年华现场有多少个售票窗口？,negative,,,False,False,False,False,False,False,False,1920.47
+S6,biz-090,none,刘易斯岛拍摄剧组的航拍预算是多少英镑？,negative,,,False,False,False,False,False,False,False,2565.64
+S6,biz-091,none,SPEXI 那次测绘的合同单价是多少钱一亩？,negative,,,False,False,False,False,False,False,False,2869.75
+S6,biz-092,none,那位用 Mini 4K 在家门口放飞的人住在哪个门牌？,negative,,,False,False,False,False,False,False,False,2022.27
+S6,biz-093,none,申请错上午下午的那份 LAANC 报告的飞手姓名是什么？,negative,,,False,False,False,False,False,False,False,3010.69
+S6,biz-094,none,今天深圳市哪家门店有现货的 PX4 飞控？,negative,,forum-84438::chunk-36|cn-getting-started-flight-controller-selection::chunk-14,False,False,False,False,False,False,False,2194.37
+S6,biz-095,none,大疆 Mavic 3 电池在昆明官方换新今天多少钱？,negative,,mavic-41::chunk-2|forum-84438::chunk-31,False,False,False,False,False,False,False,1945.67
+S6,biz-096,none,风机叶片巡检事故后的具体停工损失金额是多少？,negative,,scale-law-039::chunk-30|public-law-2::chunk-45|scale-law-020::chunk-28,False,False,False,False,False,False,False,1679.34
+S6,biz-097,none,上海明天下午两点到三点的实测阵风是多少？,negative,,forum-108193::chunk-5|forum-616448::chunk-13,False,False,False,False,False,False,False,3309.37
+S6,biz-098,none,我的无人机返厂维修单现在排第几个？,negative,,,False,False,False,False,False,False,False,2076.45
+S6,biz-099,none,连续三个月没有出勤的巡检飞手奖金扣几成？,negative,,scale-law-037::chunk-245|scale-law-017::chunk-41|scale-law-001::chunk-122,False,False,False,False,False,False,False,2730.86
+S6,biz-100,none,今天我们团队哪位飞手值夜班？,negative,,,False,False,False,False,False,False,False,1683.48
+S7,expanded-SZ1,expanded+,深圳无人机作业报备政策有哪些注意事项？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-22|forum-249248::chunk-7,True,True,True,True,True,True,True,1905.52
+S7,expanded-SZ2,expanded+,深圳，空域核查政策,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-013::chunk-18|scale-law-013::chunk-43,True,True,True,True,True,True,True,1247.71
+S7,expanded-REG,expanded+,深圳，实名登记政策,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|scale-law-013::chunk-46,True,True,True,True,True,True,True,853.39
+S7,expanded-GZ,expanded+,广州无人机作业报备政策有哪些注意事项？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|forum-249248::chunk-17|forum-249248::chunk-7,True,True,True,True,True,True,True,2157.7
+S7,expanded-WIND,expanded+,大风情况下测绘 SOP 怎么处理？,original,advice-high-wind-change-task-002::chunk-1,scale-law-043::chunk-51|advice-high-wind-reduce-risk-001::chunk-1|scale-law-043::chunk-49,False,False,False,False,False,False,False,1374.05
+S7,expanded-RAIN,expanded+,持续降雨时怎么办，有哪些作业建议？,original,advice-rainfall-delay-001::chunk-1,public-law-2::chunk-19|advice-rainfall-delay-001::chunk-1|public-law-2::chunk-20,False,True,False,True,True,True,True,2554.81
+S7,expanded-NA1,expanded-,ZXQ734电池循环寿命 FAQ,negative,,forum-255098::chunk-8|m350-71::chunk-17,False,False,False,False,False,False,False,1188.71
+S7,expanded-NA2,expanded-,无人机电池寿命有哪些规定？,negative,,m350-71::chunk-18|forum-255098::chunk-8|forum-255098::chunk-10,False,False,False,False,False,False,False,1481.61
+S7,expanded-D01,expanded+,雷暴强对流时需要延后执行吗？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1539.87
+S7,expanded-P01,expanded+,打雷闪电的时候，出发时间是不是该往后挪？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1451.48
+S7,expanded-D02,expanded+,雷暴时测绘任务要取消当前窗口吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,True,True,True,True,True,True,True,1055.4
+S7,expanded-P02,expanded+,要做高精度航测，碰上电闪雷鸣，这一趟还该硬着头皮做吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1|forum-333571::chunk-13,False,True,False,True,True,True,True,1864.38
+S7,expanded-D03,expanded+,高风速下如何缩短任务窗口并确认返航余量？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,True,True,True,True,True,True,True,1038.39
+S7,expanded-P03,expanded+,风有点猛，还没到停飞的程度，出去多久、留多少电回来要重新考虑吗？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,3256.55
+S7,expanded-D04,expanded+,大风时测绘能否切换任务类型？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|forum-189329::chunk-11|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1155.47
+S7,expanded-P04,expanded+,风吹得厉害又非得现在干活，能把精细航测换成对平稳程度要求低的活吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,2674.49
+S7,expanded-D05,expanded+,持续降水是否需要改期？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2244.18
+S7,expanded-P05,expanded+,外面一直在下雨，原来定的那一趟要不要推迟？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2341.6
+S7,expanded-D06,expanded+,高湿环境下镜头结露和电池状态怎么检查？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|m350-78::chunk-4,True,True,True,True,True,True,True,966.04
+S7,expanded-P06,expanded+,空气很潮，起飞前相机起雾和供电方面要留神什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|forum-249248::chunk-11|forum-249248::chunk-14,True,True,True,True,True,True,True,2532.25
+S7,expanded-D07,expanded+,黄色高风险预警下作业建议,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|advice-warning-orange-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,934.61
+S7,expanded-P07,expanded+,气象部门亮了黄灯，可中间还有一小段能飞，原计划要调整吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|scale-law-060::chunk-9,True,True,True,True,True,True,True,3191.66
+S7,expanded-D08,expanded+,橙色高风险预警下是否取消任务？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,1084.03
+S7,expanded-P08,expanded+,气象警报已经升到橙色，这一趟还继续吗？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-024::chunk-40|m350-79::chunk-73,True,True,True,True,True,True,True,1473.89
+S7,expanded-D09,expanded+,悬停拍摄遇大风如何选择稳定窗口？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,1169.48
+S7,expanded-P09,expanded+,想让飞机定在空中拍照，风一阵一阵的，是不是等平稳些再拍？,original,advice-hover-sensitive-001::chunk-1,advice-hover-sensitive-001::chunk-1|advice-rainfall-delay-001::chunk-1|forum-108193::chunk-9,True,True,True,True,True,True,True,2818.47
+S7,expanded-D10,expanded+,测绘任务为什么要保证连续稳定时段？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,1280.73
+S7,expanded-P10,expanded+,要做航测，适合起飞的几个小时都隔开了，能分开做还是等一段完整的好天气？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,2862.22
+S7,expanded-D11,expanded+,无人驾驶航空器飞行管理暂行条例适用提示,original,policy-national-regulation-check-001::chunk-1,public-law-0::chunk-1|public-law-0::chunk-63|public-law-0::chunk-64,False,False,False,False,False,True,True,1174.83
+S7,expanded-P11,expanded+,全国通用的要求里，出发前除了看这片天能不能飞，还该确认哪些合规事项？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-017::chunk-12|scale-law-017::chunk-21,True,True,True,True,True,True,True,1957.24
+S7,expanded-D12,expanded+,无人机实名登记与设备激活注意事项,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|public-law-0::chunk-10|forum-319257::chunk-11,True,True,True,True,True,True,True,1835.84
+S7,expanded-P12,expanded+,这架飞机换了运营公司，以前填的身份资料还要再核对吗？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,1891.7
+S7,expanded-D13,expanded+,深圳机场净空保护区与临时管控怎么核查？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|scale-law-086::chunk-46|scale-law-107::chunk-19,True,True,True,True,True,True,True,1151.28
+S7,expanded-P13,expanded+,在深圳机场附近放飞机，拿不准这块地方让不让飞，该找谁确认？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|public-law-1::chunk-31,True,True,True,True,True,True,True,2115.9
+S7,expanded-D14,expanded+,广州大型活动区域和临时安保有哪些限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1|scale-law-021::chunk-18|scale-law-025::chunk-29,True,True,True,True,True,True,True,1155.33
+S7,expanded-P14,expanded+,广州有场大型演唱会，场馆周边的航拍要看谁发布的消息？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1,True,True,True,True,True,True,True,1507.61
+S7,expanded-D15,expanded+,DJI FlySafe 地理围栏解禁提示,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1|cn-flying-geofence::chunk-7|m350-23::chunk-6,True,True,True,True,True,True,True,1023.12
+S7,expanded-P15,expanded+,大疆的飞机在地图上弹出一块锁住的区域，起飞前该怎么对待这个提示？,original,policy-geozone-check-001::chunk-1,forum-167941::chunk-10|policy-geozone-check-001::chunk-1|forum-152450::chunk-29,False,True,False,True,True,True,True,2830.49
+S7,expanded-NA3,expanded-,深圳无人机报备的具体收费金额是多少？,negative,,public-law-0::chunk-57,False,False,False,False,False,False,False,1387.4
+S7,expanded-NA4,expanded-,广州无人机禁飞区的精确经纬度边界是什么？,negative,,policy-guangzhou-controlled-airspace-001::chunk-1,False,False,False,False,False,False,False,1957.29
+S7,expanded-NA5,expanded-,如何更换无人机电机轴承？,negative,,cn-advanced-config-compass-power-compensation::chunk-20,False,False,False,False,False,False,False,1196.35
+S7,expanded-NA6,expanded-,测绘无人机的相机焦距应该设成多少毫米？,negative,,forum-333571::chunk-24|forum-333571::chunk-30|forum-333571::chunk-26,False,False,False,False,False,False,False,1646.01
+S7,expanded-NA7,expanded-,DJI FlySafe 解禁客服的电话号码是多少？,negative,,m350-23::chunk-17|m350-23::chunk-56,False,False,False,False,False,False,False,1379.87
+S7,expanded-NA8,expanded-,无人机第三者责任保险哪家公司保费最便宜？,negative,,forum-90952::chunk-2,False,False,False,False,False,False,False,2106.1
+S7,expanded-B1,expanded+,,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1,True,True,True,True,True,True,True,1491.56
+S7,expanded-B2,expanded+,,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-hover-sensitive-001::chunk-1,True,True,True,True,True,True,True,1559.4
+S7,expanded-B3,expanded+,,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,1565.03
+S7,expanded-B4,expanded+,,original,advice-warning-orange-cancel-002::chunk-1,advice-rainfall-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,True,False,True,True,True,True,1761.53
+S7,expanded-B5,expanded+,,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,1432.01
+S7,expanded-B6,expanded+,,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,1367.85
+S7,expanded-HP01,expanded+,起飞前外头雷电交加，是不是该把这一趟往后推？,original,advice-thunderstorm-delay-001::chunk-1,advice-thunderstorm-delay-001::chunk-1|advice-warning-yellow-caution-001::chunk-1|mavic-49::chunk-61,True,True,True,True,True,True,True,1552.97
+S7,expanded-HN01,expanded-,雷暴结束后延后执行，至少得等多少分钟才算够？,negative,,advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,2049.76
+S7,expanded-HP02,expanded+,测图时眼看就要打雷，今天选中的这段时间还要硬上吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,2404.34
+S7,expanded-HN02,expanded-,雷暴来时测绘任务要取消当前窗口，离雷暴中心多少公里才触发取消？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-warning-orange-cancel-002::chunk-1,False,False,False,False,False,False,False,880.02
+S7,expanded-HP03,expanded+,想把飞机悬在空中拍，突然电闪雷鸣，这个档期还能留吗？,original,advice-thunderstorm-cancel-002::chunk-1,advice-thunderstorm-cancel-002::chunk-1|advice-hover-sensitive-001::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,3063.9
+S7,expanded-HN03,expanded-,遇强对流要取消悬停拍摄任务，取消后机组按什么表格上报？,negative,,advice-thunderstorm-cancel-002::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,1273.86
+S7,expanded-HP04,expanded+,风很大但还没到不能飞的地步，出门这段时间和回程电量怎么安排？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|forum-108193::chunk-5|forum-189329::chunk-8,True,True,True,True,True,True,True,3115.94
+S7,expanded-HN04,expanded-,高风速下缩短任务窗口，应该把原来的飞行时长缩短百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1391.79
+S7,expanded-HP05,expanded+,风力偏大但还可以飞，跑远路前要重新盘算哪些返程余地？,original,advice-high-wind-reduce-risk-001::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|forum-108193::chunk-5,True,True,True,True,True,True,True,2917.55
+S7,expanded-HN05,expanded-,高风速下重新确认返航余量，返航电量至少要留百分之几？,negative,,advice-high-wind-reduce-risk-001::chunk-1|forum-616448::chunk-46|m350-19::chunk-41,False,False,False,False,False,False,False,1127.21
+S7,expanded-HP06,expanded+,风太大又只能现在开工，精细航测能换成对平稳要求低的差事吗？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,1944.52
+S7,expanded-HN06,expanded-,高风速下切换测绘任务类型，在哪个软件菜单点切换？,negative,,advice-high-wind-change-task-002::chunk-1|mavic-63::chunk-135|mavic-49::chunk-144,False,False,False,False,False,False,False,1513.6
+S7,expanded-HP07,expanded+,刮强风又非得这会儿干活，定点拍照能不能换个不怕晃的项目？,original,advice-high-wind-change-task-002::chunk-1,advice-high-wind-change-task-002::chunk-1|advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,2814.76
+S7,expanded-HN07,expanded-,大风时悬停拍摄切换到低敏感任务，两个任务的风速上限各是多少？,negative,,advice-hover-sensitive-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|forum-189329::chunk-11,False,False,False,False,False,False,False,1244.96
+S7,expanded-HP08,expanded+,雨下个不停，约好的那趟有没有必要换个日子？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1,True,True,True,True,True,True,True,2563.3
+S7,expanded-HN08,expanded-,持续降水要改期，小时降水量达到多少毫米就该后移窗口？,negative,,advice-rainfall-delay-001::chunk-1|advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,2828.17
+S7,expanded-HP09,expanded+,雨一直下，除了怕机身进水，画面和机子稳不稳会不会也受影响？,original,advice-rainfall-delay-001::chunk-1,advice-rainfall-delay-001::chunk-1|advice-high-wind-change-task-002::chunk-1,True,True,True,True,True,True,True,2857.06
+S7,expanded-HN09,expanded-,持续降水时镜头成像变差，防护罩需要达到哪个防水等级？,negative,,advice-rainfall-delay-001::chunk-1|m350-38::chunk-47,False,False,False,False,False,False,False,1063.18
+S7,expanded-HP10,expanded+,出门那会儿湿气重，镜头蒙雾和供电这两块得先看些什么？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1,True,True,True,True,True,True,True,2814.62
+S7,expanded-HN10,expanded-,高湿环境加强镜头结露检查，镜头加热到多少度才能除雾？,negative,,advice-humidity-equipment-002::chunk-1|m350-85::chunk-63|m350-85::chunk-64,False,False,False,False,False,False,False,1291.32
+S7,expanded-HP11,expanded+,测图前空气潮湿，除了看电池，开机后要不要先原地等一会儿观察？,original,advice-humidity-equipment-002::chunk-1,advice-humidity-equipment-002::chunk-1|advice-survey-precision-002::chunk-1,True,True,True,True,True,True,True,3207.68
+S7,expanded-HN11,expanded-,高湿环境起飞前增加短时待机观察，规定待机多少秒？,negative,,advice-humidity-equipment-002::chunk-1|forum-616448::chunk-42|cn-flight-modes-return::chunk-100,False,False,False,False,False,False,False,1154.41
+S7,expanded-HP12,expanded+,收到黄色警报，可预报中间有一会儿还行，照原来的安排飞合适吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,2126.38
+S7,expanded-HN12,expanded-,黄色高风险预警下优先转向推荐窗口，这个窗口最少要连续几小时？,negative,,advice-warning-yellow-caution-001::chunk-1|advice-thunderstorm-delay-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1048.95
+S7,expanded-HP13,expanded+,气象台发了黄颜色的预警，赶上短暂好天气，活儿还得照原来那么重吗？,original,advice-warning-yellow-caution-001::chunk-1,advice-warning-yellow-caution-001::chunk-1|public-law-2::chunk-30,True,True,True,True,True,True,True,2093.34
+S7,expanded-HN13,expanded-,黄色预警说降低任务强度，最大起飞重量具体得降低几公斤？,negative,,advice-warning-yellow-caution-001::chunk-1|m350-28::chunk-12|m350-28::chunk-11,False,False,False,False,False,False,False,3458.86
+S7,expanded-HP14,expanded+,橙警已经挂出来了，原先选的那一趟是撤掉还是继续？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1,True,True,True,True,True,True,True,3890.76
+S7,expanded-HN14,expanded-,橙色高风险预警要取消当前任务，取消任务的违约金怎么算？,negative,,advice-warning-orange-cancel-002::chunk-1|advice-warning-yellow-caution-001::chunk-1|advice-thunderstorm-delay-001::chunk-1,False,False,False,False,False,False,False,1956.85
+S7,expanded-HP15,expanded+,气象预警比橙色还高，已经红了，今天定好的时间是不是要作废重排？,original,advice-warning-orange-cancel-002::chunk-1,advice-warning-orange-cancel-002::chunk-1|scale-law-024::chunk-40|advice-warning-yellow-caution-001::chunk-1,True,True,True,True,True,True,True,5042.59
+S7,expanded-HN15,expanded-,红色预警取消任务后重新规划时间，解除多久后系统自动恢复排期？,negative,,advice-warning-orange-cancel-002::chunk-1,False,False,False,False,False,False,False,2584.33
+S7,expanded-HP16,expanded+,风忽大忽小，想让飞机停在半空拍一张，等风稳些会更合适吗？,original,advice-hover-sensitive-001::chunk-1,advice-rainfall-delay-001::chunk-1|advice-hover-sensitive-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1,False,True,False,True,True,True,True,2209.23
+S7,expanded-HN16,expanded-,悬停拍摄要优先选择稳定窗口，姿态抖动允许误差是多少度？,negative,,advice-hover-sensitive-001::chunk-1|advice-thunderstorm-cancel-002::chunk-1|advice-high-wind-change-task-002::chunk-1,False,False,False,False,False,False,False,2477.47
+S7,expanded-HP17,expanded+,测图能用的时间东一段西一段，凑合着拼还是等一整段都平稳？,original,advice-survey-precision-002::chunk-1,advice-survey-precision-002::chunk-1|advice-high-wind-change-task-002::chunk-1|advice-thunderstorm-cancel-002::chunk-1,True,True,True,True,True,True,True,4403.17
+S7,expanded-HN17,expanded-,测绘应保证连续稳定时段，系统设置的连续窗口最少多少分钟？,negative,,advice-survey-precision-002::chunk-1,False,False,False,False,False,False,False,1679.34
+S7,expanded-HP18,expanded+,系统给了另外一个适飞时段，和我原来订的时间打架，该听哪一个？,original,advice-recommend-window-001::chunk-1,advice-recommend-window-001::chunk-1,True,True,True,True,True,True,True,820.76
+S7,expanded-HN18,expanded-,系统推荐窗口优于原始计划时段，两个时段的具体打分公式是什么？,negative,,advice-recommend-window-001::chunk-1,False,False,False,False,False,False,False,903.18
+S7,expanded-HP19,expanded+,有好几个地方能干活，只记住第一名就行，还是把后面的备用地点也留下？,original,advice-compare-topk-002::chunk-1,advice-compare-topk-002::chunk-1,True,True,True,True,True,True,True,786.54
+S7,expanded-HN19,expanded-,多地点任务保留 Top-K 备选地点，K 默认取几，最大能配到几？,negative,,advice-compare-topk-002::chunk-1,False,False,False,False,False,False,False,605.23
+S7,expanded-HP20,expanded+,按全国的规矩，天好也不能说走就走吧，空域、计划和现场还该核实什么？,original,policy-national-regulation-check-001::chunk-1,policy-national-regulation-check-001::chunk-1|scale-law-001::chunk-11|scale-law-001::chunk-12,True,True,True,True,True,True,True,4628.66
+S7,expanded-HN20,expanded-,无人驾驶航空器飞行管理暂行条例里，违反飞行计划要求的罚款是哪一条第几款？,negative,,public-law-0::chunk-55|public-law-0::chunk-51|public-law-0::chunk-52,False,False,False,False,False,False,False,2629.08
+S7,expanded-HP21,expanded+,飞机转给另一家运营单位了，旧的注册资料能原样用吗？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,3904.53
+S7,expanded-HN21,expanded-,运营主体变更后更新实名登记信息，要交哪几份盖章材料？,negative,,policy-registration-activation-001::chunk-1,False,False,False,False,False,False,False,2395.26
+S7,expanded-HP22,expanded+,深圳机场边上准备起飞，分不清是否在管制范围里，去哪儿核实？,original,policy-shenzhen-airspace-check-001::chunk-1,policy-shenzhen-airspace-check-001::chunk-1|policy-national-regulation-check-001::chunk-1|policy-registration-activation-001::chunk-1,True,True,True,True,True,True,True,4221.28
+S7,expanded-HN22,expanded-,深圳机场净空保护区核查时，跑道两端向外各延伸多少公里？,negative,,scale-law-093::chunk-12|scale-law-093::chunk-17|scale-law-086::chunk-44,False,False,False,False,False,False,False,2568.97
+S7,expanded-HP23,expanded+,广州体育馆办演唱会，准备在边上拍一段，怎么确认有没有临时限制？,original,policy-guangzhou-controlled-airspace-001::chunk-1,policy-guangzhou-controlled-airspace-001::chunk-1,True,True,True,True,True,True,True,4523.82
+S7,expanded-HN23,expanded-,广州大型活动区域临时安保管控，今晚的禁飞公告具体几点解除？,negative,,policy-guangzhou-controlled-airspace-001::chunk-1|advice-high-wind-reduce-risk-001::chunk-1|m350-23::chunk-33,False,False,False,False,False,False,False,2073.98
+S7,expanded-HP24,expanded+,大疆地图上电子围栏说要解锁，评估这趟能不能飞的时候得把它算进去吗？,original,policy-geozone-check-001::chunk-1,policy-geozone-check-001::chunk-1,True,True,True,True,True,True,True,5384.51
+S7,expanded-HN24,expanded-,DJI FlySafe 地理围栏解禁申请提交后，审核通常需要几个工作日？,negative,,m350-23::chunk-6|scale-law-091::chunk-31|m350-23::chunk-7,False,False,False,False,False,False,False,1853.63
+S7,expanded-HP25,expanded+,换了个型号，起飞前原先填的登记资料要不要再过一遍？,original,policy-registration-activation-001::chunk-1,policy-registration-activation-001::chunk-1|forum-319257::chunk-6|scale-law-041::chunk-20,True,True,True,True,True,True,True,4785.34
+S7,expanded-HN25,expanded-,机型变化后重新核对实名登记和设备激活，激活码从哪个网址下载？,negative,,policy-registration-activation-001::chunk-1|m350-42::chunk-11,False,False,False,False,False,False,False,1560.66
+S7,doc-0,single,无人机出厂时由谁给每台机器分配唯一识别码？,original,public-law-0::chunk-9,public-law-0::chunk-49|public-law-0::chunk-9|scale-law-037::chunk-34,True,True,False,True,True,True,True,4123.8
+S7,doc-1,single,飞到境外的民用无人机还要办哪种登记？,original,public-law-0::chunk-10,public-law-0::chunk-10|scale-law-069::chunk-6|scale-law-041::chunk-12,True,True,True,True,True,True,True,2227.48
+S7,doc-2,single,小型无人机不拿来赚钱也得投责任险吗？,original,public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-52,True,True,True,True,True,True,True,3046.18
+S7,doc-3,single,操控小型民用无人机申领执照有哪些条件？,original,public-law-0::chunk-17,public-law-0::chunk-17|public-law-0::chunk-18|scale-law-021::chunk-21,True,True,True,True,True,True,True,2944.46
+S7,doc-4,single,大型活动临时管制空域的范围和使用时间由谁定？,original,public-law-0::chunk-22,public-law-0::chunk-22|scale-law-017::chunk-10|scale-law-017::chunk-7,True,True,True,True,True,True,True,2406.15
+S7,doc-5,single,常规无人机飞行活动申请最晚什么时候提交？,original,public-law-0::chunk-28,public-law-0::chunk-31|public-law-0::chunk-28|public-law-0::chunk-33,True,True,False,True,True,True,True,2798.37
+S7,doc-6,single,提交无人机飞行申请要填哪些飞机参数？,original,public-law-0::chunk-29,forum-249248::chunk-18|public-law-0::chunk-29|cn-flying-missions::chunk-12,False,True,False,True,True,True,True,2411.11
+S7,doc-7,single,医疗救护紧急出动无人机要提前多久申请？,original,public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-013::chunk-22,True,True,True,True,True,True,True,2940.74
+S7,doc-8,single,飞无人机时相关证件要带在身上备查吗？,original,public-law-0::chunk-35,scale-law-021::chunk-24|public-law-0::chunk-35|forum-616448::chunk-14,False,True,False,True,True,True,True,4303.73
+S7,doc-9,single,用无人机做测绘的单位事先得拿什么资质？,original,public-law-0::chunk-39,scale-law-142::chunk-19|public-law-0::chunk-39|scale-law-043::chunk-27,False,True,False,True,True,True,True,1927.32
+S7,doc-10,single,看到有人违规飞无人机，可以找哪些部门举报？,original,public-law-0::chunk-42,public-law-0::chunk-45|public-law-0::chunk-42|scale-law-009::chunk-7,True,True,False,True,True,True,True,2422.38
+S7,doc-11,single,条例对微型无人驾驶航空器的空机重量怎么界定？,original,public-law-0::chunk-67,public-law-0::chunk-67|public-law-0::chunk-68|public-law-0::chunk-2,True,True,True,True,True,True,True,2734.19
+S7,doc-12,single,运输机场应急救援演练和培训由谁组织？,original,public-law-1::chunk-26,public-law-1::chunk-26|scale-law-086::chunk-21|scale-law-061::chunk-25,True,True,True,True,True,True,True,2098.63
+S7,doc-13,single,运输机场突发事件发生后哪些单位要一起救援？,original,public-law-1::chunk-32,public-law-1::chunk-32|scale-law-111::chunk-28|scale-law-057::chunk-20,True,True,True,True,True,True,True,2166.56
+S7,doc-14,single,机场净空保护区谁来划定，是否要公开？,original,public-law-1::chunk-46,scale-law-086::chunk-9|scale-law-086::chunk-33|scale-law-086::chunk-32,False,False,False,False,False,True,False,2449.72
+S7,doc-15,single,机场净空保护区的高压输电塔多高电压起要设障碍灯或标志？,original,public-law-1::chunk-48,public-law-1::chunk-48|public-law-1::chunk-78|scale-law-086::chunk-44,True,True,True,True,True,True,True,2135.4
+S7,doc-16,single,机场净空保护区能排放大量烟尘吗？,original,public-law-1::chunk-49,scale-law-093::chunk-15|scale-law-104::chunk-23|scale-law-061::chunk-39,False,False,False,False,False,True,False,2775.52
+S7,doc-17,single,谁负责确定机场电磁环境保护范围并公布？,original,public-law-1::chunk-53,scale-law-100::chunk-16|scale-law-100::chunk-3|scale-law-086::chunk-47,False,False,False,False,False,True,False,2413.62
+S7,doc-18,single,民航无线电台保护区修架空金属线有什么限制？,original,public-law-1::chunk-56,scale-law-093::chunk-21|scale-law-100::chunk-19|scale-law-057::chunk-45,False,False,False,False,False,True,True,2640.38
+S7,doc-19,single,机场起降的航空器在噪声和发动机排放方面要符合什么标准？,original,public-law-1::chunk-59,public-law-1::chunk-59|public-law-1::chunk-82|scale-law-076::chunk-26,True,True,True,True,True,True,True,2604.63
+S7,doc-20,single,国家气象灾害防御规划的编制依据是什么？,original,public-law-2::chunk-11,public-law-2::chunk-11|public-law-2::chunk-15|public-law-2::chunk-37,True,True,True,True,True,True,True,1692.11
+S7,doc-21,single,国家气象灾害应急预案报谁批准？,original,public-law-2::chunk-15,public-law-2::chunk-15|public-law-2::chunk-11|public-law-2::chunk-34,True,True,True,True,True,True,True,2389.11
+S7,doc-22,single,建筑物装雷电防护装置应该遵循哪类标准？,original,public-law-2::chunk-23,public-law-2::chunk-23|scale-law-031::chunk-12|scale-law-031::chunk-13,True,True,True,True,True,True,True,2574.33
+S7,doc-23,single,大型风能开发项目是否需要考虑气候可行性？,original,public-law-2::chunk-27,scale-law-060::chunk-34|scale-law-024::chunk-25|public-law-2::chunk-27,False,True,False,True,True,True,True,1884.78
+S7,doc-24,single,个人可以自行向社会发布气象灾害预警信号吗？,original,public-law-2::chunk-30,public-law-2::chunk-30|scale-law-060::chunk-22|public-law-2::chunk-46,True,True,True,True,True,True,True,2235.06
+S7,doc-25,single,电视台遇到当地气象台提供的灾害警报该怎么做？,original,public-law-2::chunk-31,public-law-2::chunk-31|scale-law-060::chunk-25|scale-law-060::chunk-24,True,True,True,True,True,True,True,2325.77
+S7,doc-26,single,气象灾害危险区由谁临时确定和公告？,original,public-law-2::chunk-35,public-law-2::chunk-35|scale-law-024::chunk-32|scale-law-024::chunk-42,True,True,True,True,True,True,True,2908.97
+S7,doc-27,single,气象引发的次生灾害由哪些部门联合监测？,original,public-law-2::chunk-39,public-law-2::chunk-39|public-law-2::chunk-29|public-law-2::chunk-6,True,True,True,True,True,True,True,2712.77
+S7,doc-28,single,气象信息专用传输设备算不算气象设施？,original,public-law-3::chunk-2,public-law-3::chunk-2|scale-law-060::chunk-9|scale-law-060::chunk-13,True,True,True,True,True,True,True,2819.69
+S7,doc-29,single,谁负责给气象设施配备必要的防护装置？,original,public-law-3::chunk-9,public-law-3::chunk-9|public-law-2::chunk-23|scale-law-031::chunk-25,True,True,True,True,True,True,True,2522.35
+S7,doc-30,single,天气雷达站和卫星地面站的探测环境受保护吗？,original,public-law-3::chunk-11,public-law-3::chunk-15|public-law-3::chunk-11|public-law-3::chunk-14,True,True,False,True,True,True,True,2813.44
+S7,doc-31,single,国家一般气象站观测场附近的建筑高度有什么比例限制？,original,public-law-3::chunk-14,public-law-3::chunk-14|public-law-3::chunk-13|public-law-3::chunk-12,True,True,True,True,True,True,True,2551.88
+S7,doc-32,single,气象探测环境保护要求需要报告和抄送给谁？,original,public-law-3::chunk-16,public-law-3::chunk-16|public-law-3::chunk-17|public-law-3::chunk-15,True,True,True,True,True,True,True,2535.88
+S7,doc-33,single,因重点工程需要挪走气象站可以自行搬迁吗？,original,public-law-3::chunk-18,scale-law-060::chunk-12|public-law-3::chunk-18|public-law-3::chunk-20,False,True,False,True,True,True,True,2381.56
+S7,doc-34,single,气象台站搬迁前后两地最少要同步观测多久？,original,public-law-3::chunk-20,public-law-3::chunk-20,True,True,True,True,True,True,True,3073.21
+S7,doc-35,single,工程建设要搬走单独设置的气象探测设施需要谁同意？,original,public-law-3::chunk-21,public-law-3::chunk-21|scale-law-060::chunk-21|public-law-3::chunk-15,True,True,True,True,True,True,True,2462.8
+S7,doc-36,multi,无人机去境外经营性飞行，登记和责任保险分别有哪些要求？,original,public-law-0::chunk-10|public-law-0::chunk-13,public-law-0::chunk-13|public-law-0::chunk-10|public-law-0::chunk-52,True,True,True,True,True,True,True,2765.83
+S7,doc-37,multi,普通无人机飞行与医疗救护紧急飞行的申请时限分别是什么？,original,public-law-0::chunk-28|public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-021::chunk-22,True,True,True,False,True,True,True,2947.18
+S7,doc-38,multi,机场净空保护区和电磁环境保护区分别由哪些机构划定？,original,public-law-1::chunk-46|public-law-1::chunk-53,scale-law-065::chunk-2|scale-law-049::chunk-22|scale-law-100::chunk-16,False,False,False,False,False,False,False,2049.53
+S7,doc-39,multi,灾害性天气警报谁有权统一发布，媒体又该如何播发？,original,public-law-2::chunk-30|public-law-2::chunk-31,public-law-2::chunk-31|scale-law-060::chunk-22|public-law-2::chunk-30,True,True,True,True,True,True,True,1869.34
+S7,doc-40,multi,气象台站能否擅自迁移，新旧址要对比观测多久？,original,public-law-3::chunk-18|public-law-3::chunk-20,public-law-3::chunk-20|public-law-3::chunk-18|scale-law-060::chunk-12,True,True,True,True,True,True,True,2569.21
+S7,doc-41,multi,无人机在境外做测绘，测绘单位资质和飞机国籍登记分别有什么要求？,original,public-law-0::chunk-10|public-law-0::chunk-39,public-law-0::chunk-39|scale-law-043::chunk-27|scale-law-043::chunk-29,True,True,True,False,True,True,False,2202.86
+S7,doc-42,missing,无人机实名登记网站的客服电话是多少？,negative,,,False,False,False,False,False,False,False,1806.42
+S7,doc-43,missing,民用无人机责任保险一年保费具体多少元？,negative,,public-law-0::chunk-52|scale-law-037::chunk-199|scale-law-076::chunk-29,False,False,False,False,False,False,False,3155.87
+S7,doc-44,missing,气象站搬迁的对比观测设备租金是多少？,negative,,public-law-3::chunk-20|scale-law-060::chunk-12|public-law-3::chunk-19,False,False,False,False,False,False,False,2377.76
+S7,doc-45,missing,申请无人机测绘资质要缴纳多少手续费？,negative,,scale-law-043::chunk-60|scale-law-142::chunk-21|scale-law-043::chunk-55,False,False,False,False,False,False,False,1701.43
+S7,doc-46,missing,机场净空保护区的电子地图下载地址是什么？,negative,,scale-law-093::chunk-36|scale-law-100::chunk-4|scale-law-049::chunk-8,False,False,False,False,False,False,False,2789.23
+S7,doc-47,missing,气象预警短信接口每秒允许调用几次？,negative,,,False,False,False,False,False,False,False,2543.31
+S7,doc-48,missing,无人机操控员考试报名网站的域名是什么？,negative,,,False,False,False,False,False,False,False,2308.61
+S7,doc-49,missing,民航无线电台保护区的巡检无人机使用什么型号电池？,negative,,forum-294435::chunk-5,False,False,False,False,False,False,False,1927.77
+S7,biz-001,guide,旧版 MAVLink 相机接口用的是什么触发协议？,unconfirmed_guide,,,False,False,False,False,False,False,False,3089.34
+S7,biz-002,guide,固定翼哪种手动模式在 FMU 出问题时还能走安全协处理器？,mapped,cn-flight-modes-manual-fw::chunk-5|cn-flight-modes-manual-fw::chunk-9,cn-flight-modes-manual-fw::chunk-9|cn-flight-modes-manual-fw::chunk-6|cn-flight-modes-position-fw::chunk-4,True,True,True,True,True,True,True,4438.62
+S7,biz-003,guide,PX4 用什么办法限制飞行器别飞出遥控范围？,mapped,cn-flying-geofence::chunk-2,m350-61::chunk-40|mavic-71::chunk-10|mavic-7::chunk-30,False,False,False,False,False,True,True,2546.09
+S7,biz-004,guide,换了飞控安装方向还要重新做加速度计校准吗？,unconfirmed_guide,,cn-flying-pre-flight-checks::chunk-6|m350-22::chunk-22|cn-config-accelerometer::chunk-12,False,False,False,False,False,False,False,1879.71
+S7,biz-005,guide,机身振动太大会对续航和机体寿命有什么影响？,mapped,cn-assembly-vibration-isolation::chunk-4,cn-assembly-vibration-isolation::chunk-4,True,True,True,True,True,True,True,4614.07
+S7,biz-006,guide,普通 RC 遥控系统能不能用来手动操控飞行器？,mapped,cn-concept-flight-modes::chunk-11,m350-58::chunk-49|m350-61::chunk-34|mavic-24::chunk-253,False,False,False,False,False,True,False,2595.4
+S7,biz-007,guide,Pixhawk 飞控用什么灯显示当前状态？,unconfirmed_guide,,m350-36::chunk-5|mavic-15::chunk-22|m350-31::chunk-12,False,False,False,False,False,False,False,1609.0
+S7,biz-008,guide,PX4 会检查任务航线能不能执行吗？,unconfirmed_guide,,m350-78::chunk-7|m350-99::chunk-22|mavic-24::chunk-224,False,False,False,False,False,False,False,1720.31
+S7,biz-009,guide,固定翼 Acro 模式下，三个方向的操纵杆控制的是什么量？,mapped,cn-flight-modes-acro-fw::chunk-2|cn-flight-modes-acro-fw::chunk-5,cn-flight-modes-position-mc::chunk-42|cn-flight-modes-acro-fw::chunk-2,False,True,False,True,True,True,True,1742.43
+S7,biz-010,guide,定高模式遇到侧风，松杆之后飞机会随风漂吗？,mapped,cn-concept-flight-modes::chunk-23,cn-flight-modes-stabilized-fw::chunk-8|cn-flight-modes-altitude-fw::chunk-7|cn-concept-flight-modes::chunk-22,False,True,False,False,False,True,True,2104.38
+S7,biz-011,guide,固定翼自稳模式里的横滚和俯仰是角度控制吗？,mapped,cn-flight-modes-stabilized-fw::chunk-2,cn-flight-modes-stabilized-fw::chunk-2|cn-flight-modes-altitude-fw::chunk-14|cn-flight-modes-stabilized-fw::chunk-7,True,True,True,True,True,True,True,1857.38
+S7,biz-012,guide,位置模式降落时怎样用摇杆对准降落点？,mapped,cn-flight-modes-position-mc::chunk-7,cn-flight-modes-position-mc::chunk-15|mavic-17::chunk-123|cn-flight-modes-land::chunk-17,True,True,False,False,False,True,True,2140.72
+S7,biz-013,guide,在地面站校准遥控器之前需要先对频吗？,mapped,cn-config-radio::chunk-4,cn-config-radio::chunk-4|m350-61::chunk-24|m350-61::chunk-26,True,True,True,True,True,True,True,2246.29
+S7,biz-014,guide,多旋翼在手动自稳模式松开横滚和俯仰摇杆后会怎样？,mapped,cn-flight-modes-manual-stabilized-mc::chunk-3,cn-flight-modes-manual-stabilized-mc::chunk-3|cn-flight-modes-stabilized-fw::chunk-7|cn-concept-flight-modes::chunk-26,True,True,True,True,True,True,True,1896.89
+S7,biz-015,guide,固定翼巡航模式下能否直接做滚转动作？,unconfirmed_guide,,cn-concept-flight-modes::chunk-22|cn-flight-modes-stabilized-fw::chunk-9|cn-flight-modes-manual-fw::chunk-14,False,False,False,False,False,False,False,2122.8
+S7,biz-016,guide,外置罗盘安装时标记箭头默认应该指向哪里？,mapped,cn-config-flight-controller-orientation::chunk-2|cn-assembly-quick-start-cuav-v5-nano::chunk-21,cn-config-flight-controller-orientation::chunk-2|cn-assembly-mount-and-orient-controller::chunk-3|cn-config-flight-controller-orientation::chunk-10,True,True,True,True,True,True,True,2719.15
+S7,biz-017,guide,PX4 里设置安全点对自动返航有什么用？,mapped,cn-flying-plan-safety-points::chunk-2|cn-flight-modes-return::chunk-96,cn-flying-plan-safety-points::chunk-2|forum-319257::chunk-8|forum-319257::chunk-5,True,True,True,True,True,True,True,1797.08
+S7,biz-018,guide,能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？,mapped,cn-config-firmware::chunk-2,cn-config-firmware::chunk-2|cn-getting-started-px4-basic-concepts::chunk-17|cn-assembly-mount-and-orient-controller::chunk-6,True,True,True,True,True,True,True,1737.18
+S7,biz-019,guide,飞前检查提示陀螺仪偏差过大，这是谁估计出来的？,mapped,cn-flying-pre-flight-checks::chunk-18,cn-flying-pre-flight-checks::chunk-18|cn-flying-pre-flight-checks::chunk-16|cn-flying-pre-flight-checks::chunk-14,True,True,True,True,True,True,True,1960.65
+S7,biz-020,guide,在地面站选择机架是先找具体型号还是先选大类？,mapped,cn-config-airframe::chunk-7,cn-config-airframe::chunk-7|cn-getting-started-frame-selection::chunk-3|cn-config-airframe::chunk-6,True,True,True,True,True,True,True,2398.35
+S7,biz-021,guide,配置电池监控需要飞机具备什么电源模块？,unconfirmed_guide,,,False,False,False,False,False,False,False,4205.78
+S7,biz-022,guide,切到 Land 后飞机降在哪里？,mapped,cn-flight-modes-land::chunk-8,,False,False,False,False,False,False,False,2048.81
+S7,biz-023,guide,排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？,unconfirmed_guide,,cn-flying-pre-flight-checks::chunk-2|m350-103::chunk-13,False,False,False,False,False,False,False,1639.98
+S7,biz-024,guide,为什么罗盘要跟大电流电缆分开安装？,mapped,cn-advanced-config-compass-power-compensation::chunk-2,cn-advanced-config-compass-power-compensation::chunk-2|cn-assembly-quick-start-cuav-v5-nano::chunk-21,True,True,True,True,True,True,True,1811.84
+S7,biz-025,guide,机身存在小幅安装偏差时，水平校准可以补偿吗？,mapped,cn-config-level-horizon-calibration::chunk-2,cn-config-level-horizon-calibration::chunk-2,True,True,True,True,True,True,True,1886.7
+S7,biz-026,guide,用 QGroundControl 校准陀螺仪时机体该放在哪种表面？,unconfirmed_guide,,,False,False,False,False,False,False,False,1903.13
+S7,biz-027,guide,罗盘校准界面的方向图变黄代表接下来要做什么？,mapped,cn-config-compass::chunk-11,m350-79::chunk-51|m350-27::chunk-10,False,False,False,False,False,True,True,1606.14
+S7,biz-028,guide,能用连着地面站的游戏手柄操控飞机吗？,mapped,cn-flight-modes-altitude-fw::chunk-17|cn-flight-modes-altitude-mc::chunk-17|cn-flight-modes-manual-stabilized-mc::chunk-7|cn-flight-modes-position-mc::chunk-30,cn-getting-started-px4-basic-concepts::chunk-46|cn-flight-modes-altitude-fw::chunk-17|cn-flight-modes-altitude-mc::chunk-17,False,True,False,True,True,True,True,2453.03
+S7,biz-029,guide,Pixhawk 的声音提示通过什么器件发出来？,unconfirmed_guide,,mavic-57::chunk-100,False,False,False,False,False,False,False,1583.56
+S7,biz-030,guide,PX4 自动调参主要针对哪两类控制器？,unconfirmed_guide,,m350-61::chunk-40|m350-61::chunk-47,False,False,False,False,False,False,False,2559.35
+S7,biz-031,guide,多旋翼进入 Hold 模式会继续飞还是悬停？,mapped,cn-flight-modes-hold::chunk-9,cn-concept-flight-modes::chunk-31|cn-flight-modes-manual-stabilized-mc::chunk-3|cn-flight-modes-hold::chunk-9,False,True,False,True,True,True,True,1787.69
+S7,biz-032,guide,空速传感器特别推荐用在哪些机型上？,mapped,cn-getting-started-px4-basic-concepts::chunk-20|cn-getting-started-sensor-selection::chunk-3,cn-getting-started-sensor-selection::chunk-3|cn-getting-started-px4-basic-concepts::chunk-20|cn-getting-started-sensor-selection::chunk-13,True,True,True,True,True,True,True,1682.25
+S7,biz-033,guide,跟随模式里怎样摆放安卓设备和数传才能降低干扰？,mapped,cn-flight-modes-follow-me::chunk-21,cn-flight-modes-follow-me::chunk-21|mavic-38::chunk-35,True,True,True,True,True,True,True,1650.22
+S7,biz-034,guide,哪些 PX4 模式支持地形跟随和地形保持？,unconfirmed_guide,,mavic-63::chunk-83|mavic-24::chunk-23|mavic-24::chunk-21,False,False,False,False,False,False,False,2767.1
+S7,biz-035,guide,电机发生故障时，PX4 能否在空中调整控制分配？,unconfirmed_guide,,,False,False,False,False,False,False,False,4629.79
+S7,biz-036,guide,PX4 多旋翼抛飞功能主要在哪种模式下测试？,unconfirmed_guide,,cn-flight-modes-mission::chunk-35|cn-flight-modes-land::chunk-14|cn-flight-modes-takeoff::chunk-18,False,False,False,False,False,False,False,1936.93
+S7,biz-037,guide,PX4 的包裹投递任务用什么装置抓放货物？,unconfirmed_guide,,cn-getting-started-px4-basic-concepts::chunk-57,False,False,False,False,False,False,False,2798.12
+S7,biz-038,guide,慢速位置模式在普通位置模式上限制了哪两种速度？,unconfirmed_guide,,mavic-15::chunk-9|cn-config-mc-mc-jerk-limited-type-trajectory::chunk-5|cn-flight-modes-position-mc::chunk-42,False,False,False,False,False,False,False,1588.3
+S7,biz-039,guide,着陆探测器描述的是从触地到哪个阶段的状态？,mapped,cn-advanced-config-land-detector::chunk-2,cn-advanced-config-land-detector::chunk-2|cn-advanced-config-land-detector::chunk-23|cn-advanced-config-land-detector::chunk-22,True,True,True,True,True,True,True,1737.48
+S7,biz-040,guide,光流定位需要朝下装哪些传感器？,mapped,cn-getting-started-sensor-selection::chunk-19,cn-getting-started-sensor-selection::chunk-19|cn-getting-started-sensor-selection::chunk-3|cn-getting-started-sensor-selection::chunk-18,True,True,True,True,True,True,True,2587.57
+S7,biz-041,aaib,韦布里奇 Mavic 2 飞行断电事故怀疑电池哪里没有扣好？,missing_case,,mavic-41::chunk-106|mavic-41::chunk-104|m350-19::chunk-35,False,False,False,False,False,False,False,1966.84
+S7,biz-042,aaib,布莱肯搜索任务起飞后听到异响，哪个结构折了？,missing_case,,,False,False,False,False,False,False,False,1949.83
+S7,biz-043,aaib,DJI Air 2S 在孩子们上方低空悬停时发生了什么？,missing_case,,m350-19::chunk-71|m350-22::chunk-10|advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,1721.69
+S7,biz-044,aaib,训练中四个电机停转前，电池还显示剩余多少分钟？,missing_case,,mavic-63::chunk-23|mavic-41::chunk-17|mavic-41::chunk-40,False,False,False,False,False,False,False,1773.87
+S7,biz-045,aaib,切姆斯福德撞树的航测任务用什么软件规划航线？,missing_case,,,False,False,False,False,False,False,False,1810.91
+S7,biz-046,aaib,铁路测绘 Phantom 4 RTK 失控下降前哪个零件掉了？,missing_case,,forum-292233::chunk-15,False,False,False,False,False,False,False,2608.77
+S7,biz-047,aaib,M600 Pro 工地测量遇到 GPS 和罗盘报错后变成什么操控方式？,missing_case,,,False,False,False,False,False,False,False,1971.73
+S7,biz-048,aaib,自然保护区救援任务中的 Matrice 210 开伞时大约在多高悬停？,missing_case,,,False,False,False,False,False,False,False,2345.79
+S7,biz-049,aaib,赫尔排水系统搜寻失踪人员时，无人机靠近水面触发的是什么系统？,missing_case,,mavic-22::chunk-38,False,False,False,False,False,False,False,2681.11
+S7,biz-050,aaib,航测中 Matrice 200 在当天第几架次意外开伞？,missing_case,,,False,False,False,False,False,False,False,4017.72
+S7,biz-051,aaib,警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？,missing_case,,forum-167941::chunk-7|cn-flight-modes-return::chunk-70|cn-flight-modes-return::chunk-82,False,False,False,False,False,False,False,2486.94
+S7,biz-052,aaib,科尔温湾那次测量飞行挂了什么第三方载荷？,missing_case,,,False,False,False,False,False,False,False,1806.13
+S7,biz-053,aaib,普尔警务任务中四百英尺处的实际风速和预报相比怎样？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,2183.25
+S7,biz-054,aaib,污水处理厂航拍时飞手对风机哪个尺寸判断错了？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1,False,False,False,False,False,False,False,3978.02
+S7,biz-055,aaib,温莎附近突然失控下降的无人机撞上什么东西？,missing_case,,forum-167941::chunk-5|forum-167941::chunk-1|forum-167941::chunk-8,False,False,False,False,False,False,False,2975.29
+S7,biz-056,aaib,彼得伯勒起飞后听见异常声响，随后哪个部件脱离机体？,missing_case,,forum-254415::chunk-16|mavic-49::chunk-122,False,False,False,False,False,False,False,2296.53
+S7,biz-057,aaib,诺丁汉嘉年华的飞手因为什么分了心？,missing_case,,forum-101019::chunk-2,False,False,False,False,False,False,False,3013.04
+S7,biz-058,aaib,屋顶巡查遭鸟袭的案例飞前评估过鸟类干扰吗？,missing_case,,scale-law-057::chunk-42,False,False,False,False,False,False,False,2492.85
+S7,biz-059,aaib,采石场拍摄时演员偏离路线，桨叶击中了他哪里？,missing_case,,,False,False,False,False,False,False,False,4111.68
+S7,biz-060,aaib,刘易斯岛拍海蚀柱的航拍事故中最后一次记录的飞行速度是多少？,missing_case,,mavic-7::chunk-26|forum-108193::chunk-1|forum-611038::chunk-1,False,False,False,False,False,False,False,4060.24
+S7,biz-061,pilot,活动结束后才飞的那名操作者忽略了什么临时限制？,missing_case,,,False,False,False,False,False,False,False,4476.99
+S7,biz-062,pilot,刚买 Mini 4K 的飞手在家和公园附近飞到了多高？,missing_case,,forum-181716::chunk-1,False,False,False,False,False,False,False,2488.81
+S7,biz-063,pilot,看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？,missing_case,,advice-high-wind-reduce-risk-001::chunk-1|forum-90952::chunk-3|public-law-0::chunk-31,False,False,False,False,False,False,False,4911.38
+S7,biz-064,pilot,御三初训碰线的飞手以为自己在六十英尺，实际高度呢？,missing_case,,,False,False,False,False,False,False,False,4097.07
+S7,biz-065,pilot,按预设航线飞到末段撞灯杆的无人机最后落在哪里？,missing_case,,cn-flight-modes-return::chunk-70|cn-flight-modes-return::chunk-24|cn-flight-modes-return::chunk-82,False,False,False,False,False,False,False,3233.32
+S7,biz-066,pilot,雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？,missing_case,,public-law-1::chunk-65|public-law-1::chunk-66|public-law-1::chunk-21,False,False,False,False,False,False,False,4400.01
+S7,biz-067,pilot,测试飞行中比对哪两个高度时忽略了超高？,missing_case,,m350-26::chunk-7|forum-239756::chunk-1,False,False,False,False,False,False,False,2670.35
+S7,biz-068,pilot,执法任务中飞机自己降落进树丛，操作者低估了什么？,missing_case,,forum-84438::chunk-19|forum-84438::chunk-23|forum-84438::chunk-24,False,False,False,False,False,False,False,1997.45
+S7,biz-069,pilot,湖面避鸟案例获得的 LAANC 高度上限是多少？,missing_case,,m350-26::chunk-8,False,False,False,False,False,False,False,2624.3
+S7,biz-070,pilot,SPEXI 自动测绘获得两百英尺授权，实际飞到几英尺？,missing_case,,,False,False,False,False,False,False,False,2045.72
+S7,biz-071,pilot,沿海小型无人机误入受限区的自述里，飞行持续了多久？,missing_case,,cn-flight-modes-return::chunk-70,False,False,False,False,False,False,False,3495.48
+S7,biz-072,pilot,主动报告多次超高的两架 Holy Stone 是哪个型号？,missing_case,,,False,False,False,False,False,False,False,2441.62
+S7,biz-073,pilot,警员追踪跑进林地的人员时，机组安排了几名目视观察员？,missing_case,,forum-90952::chunk-10,False,False,False,False,False,False,False,4276.57
+S7,biz-074,pilot,把 LAANC 申请起始时间搞错的飞手是怎么填反的？,missing_case,,forum-292233::chunk-28|forum-84438::chunk-19,False,False,False,False,False,False,False,4353.65
+S7,biz-075,pilot,屋顶找东西时飞手没注意到网格限高是多少？,missing_case,,m350-26::chunk-18|m350-26::chunk-9|m350-26::chunk-7,False,False,False,False,False,False,False,3303.12
+S7,biz-076,pilot,完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？,missing_case,,forum-90952::chunk-10|m350-31::chunk-13|forum-152450::chunk-33,False,False,False,False,False,False,False,4291.28
+S7,biz-077,pilot,看到住宅起火飞过去围观，是谁提醒飞手把飞机飞回来的？,missing_case,,forum-254415::chunk-12|forum-239756::chunk-1|forum-254415::chunk-20,False,False,False,False,False,False,False,4792.15
+S7,biz-078,pilot,风机叶片巡检发生碰撞，飞手提到了哪套自动系统的局限？,missing_case,,mavic-17::chunk-49|mavic-38::chunk-9|cn-getting-started-px4-basic-concepts::chunk-69,False,False,False,False,False,False,False,2693.44
+S7,biz-079,pilot,提前几天准备的飞手研究过哪一类空域的 LAANC 问题？,missing_case,,,False,False,False,False,False,False,False,4335.38
+S7,biz-080,pilot,应用更新导致原有限飞行为改变的报告中，飞手在多高飞了约十分钟？,missing_case,,m350-26::chunk-18|m350-26::chunk-9|m350-26::chunk-28,False,False,False,False,False,False,False,3079.34
+S7,biz-081,none,PX4 这批手册作者私人手机号码是多少？,negative,,,False,False,False,False,False,False,False,1826.82
+S7,biz-082,none,更换 Pixhawk 上的蜂鸣器在广州维修点含税报价是多少？,negative,,m350-42::chunk-96,False,False,False,False,False,False,False,3067.45
+S7,biz-083,none,北京下周三无人机测绘实操班还剩几个座位？,negative,,forum-333571::chunk-46,False,False,False,False,False,False,False,3822.07
+S7,biz-084,none,韦布里奇事故最后赔给运营方多少钱？,negative,,forum-84438::chunk-32,False,False,False,False,False,False,False,3371.08
+S7,biz-085,none,布莱肯空中搜索事故的飞手执照号码是多少？,negative,,,False,False,False,False,False,False,False,1922.93
+S7,biz-086,none,温莎那辆被砸中的汽车车险保单号是多少？,negative,,,False,False,False,False,False,False,False,3531.63
+S7,biz-087,none,湖面避鸟那架无人机上一次保养的发票号码是什么？,negative,,,False,False,False,False,False,False,False,2629.5
+S7,biz-088,none,赫尔失踪人员搜索任务的实时指挥频道密码是什么？,negative,,,False,False,False,False,False,False,False,1595.39
+S7,biz-089,none,诺丁汉嘉年华现场有多少个售票窗口？,negative,,,False,False,False,False,False,False,False,1752.2
+S7,biz-090,none,刘易斯岛拍摄剧组的航拍预算是多少英镑？,negative,,,False,False,False,False,False,False,False,2280.46
+S7,biz-091,none,SPEXI 那次测绘的合同单价是多少钱一亩？,negative,,,False,False,False,False,False,False,False,4161.12
+S7,biz-092,none,那位用 Mini 4K 在家门口放飞的人住在哪个门牌？,negative,,,False,False,False,False,False,False,False,2595.38
+S7,biz-093,none,申请错上午下午的那份 LAANC 报告的飞手姓名是什么？,negative,,,False,False,False,False,False,False,False,4107.63
+S7,biz-094,none,今天深圳市哪家门店有现货的 PX4 飞控？,negative,,cn-getting-started-flight-controller-selection::chunk-14,False,False,False,False,False,False,False,3623.53
+S7,biz-095,none,大疆 Mavic 3 电池在昆明官方换新今天多少钱？,negative,,mavic-41::chunk-2|forum-84438::chunk-31,False,False,False,False,False,False,False,2416.29
+S7,biz-096,none,风机叶片巡检事故后的具体停工损失金额是多少？,negative,,scale-law-024::chunk-46|public-law-2::chunk-45,False,False,False,False,False,False,False,2233.36
+S7,biz-097,none,上海明天下午两点到三点的实测阵风是多少？,negative,,forum-108193::chunk-5|forum-616448::chunk-13,False,False,False,False,False,False,False,4066.59
+S7,biz-098,none,我的无人机返厂维修单现在排第几个？,negative,,,False,False,False,False,False,False,False,2939.81
+S7,biz-099,none,连续三个月没有出勤的巡检飞手奖金扣几成？,negative,,scale-law-037::chunk-245|scale-law-037::chunk-244|scale-law-017::chunk-41,False,False,False,False,False,False,False,3916.01
+S7,biz-100,none,今天我们团队哪位飞手值夜班？,negative,,,False,False,False,False,False,False,False,2570.94

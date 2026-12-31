@@ -1,6 +1,6 @@
 services:
   app:
-    image: drone-agent-rag-bge:pg-rerank-d
+    image: drone-agent-rag-bge:pg-s7-d
     environment:
       RAG_EF1B_ENABLED: "true"
       RAG_SINGLE_PASS_ENABLED: "true"
@@ -8,6 +8,7 @@ services:
       RAG_PG_INDEX_ENABLED: "1"
       RAG_PG_BACKEND: parade
       RAG_PG_AUTO_INDEX: "1"
+      RAG_POLICY_ARTICLES_V2: "1"
   postgres:
     image: paradedb/paradedb@sha256:0cf32f28d852957549d95db28da7d8de9a5a73ccd52dedba5d8ad789cfc91f3e
     shm_size: 256mb

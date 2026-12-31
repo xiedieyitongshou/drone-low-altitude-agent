@@ -1,0 +1,13 @@
+﻿id,question,intent,runtime,message,verdict,returned,ms,tokens
+expanded-SZ1,深圳无人机作业报备政策有哪些注意事项？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,,9333.03,2667
+doc-0,无人机出厂时由谁给每台机器分配唯一识别码？,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,1550.53,1162
+s7-001,御3开机后的飞行数据保存在什么系统，能用什么软件读取？,knowledge,needs_clarification,解析结果需要核对：任务类型。请重新明确这些条件。,skipped,,2331.26,1204
+s7-009,M350的航点任务除了地图选点还有哪种规划方式？,knowledge,needs_clarification,解析结果需要核对：任务类型。请重新明确这些条件。,skipped,,1908.94,1271
+s7-012,飞友为什么建议炎热天气两次飞行之间留出冷却时间？,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,2272.28,1271
+s7-020,大师镜头根据目标类型和距离会匹配哪几类轨迹？,unknown,needs_clarification,解析结果需要核对：操作。请重新明确这些条件。,skipped,,1323.91,1058
+s7-030,李某某多次超高黑飞案中，无人机离民航飞机最近约多少米？,unknown,needs_clarification,解析结果需要核对：操作。请重新明确这些条件。,skipped,,1905.95,1216
+s7-036,秋粮一喷多促大面积飞防前，用什么工具检测喷雾均匀性，布放在哪里？,unknown,needs_clarification,解析结果需要核对：操作。请重新明确这些条件。,skipped,,1977.16,1116
+s7-043,对比宜兰的Sky Arrow 55和都兰的B-AAA01397，两次坠毁地点各在哪里？,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,2087.98,1275
+s7-047,深圳低空经济专家委员会是干什么的？,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,1776.41,1147
+expanded-NA1,ZXQ734电池循环寿命 FAQ,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,1628.31,1122
+doc-43,民用无人机责任保险一年保费具体多少元？,unknown,needs_clarification,还需要补充以下信息后才能继续：knowledge_evidence。,skipped,,1174.0,1057

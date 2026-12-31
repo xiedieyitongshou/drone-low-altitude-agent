@@ -1,0 +1,13 @@
+﻿id,question,intent,runtime,message,verdict,returned,ms,tokens
+expanded-SZ1,深圳无人机作业报备政策有哪些注意事项？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,insufficient,,7715.53,3805
+doc-0,无人机出厂时由谁给每台机器分配唯一识别码？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,public-law-0::chunk-9,8569.12,4055
+s7-001,御3开机后的飞行数据保存在什么系统，能用什么软件读取？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,mavic-38::chunk-2,4982.97,4095
+s7-009,M350的航点任务除了地图选点还有哪种规划方式？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,insufficient,,14779.68,5030
+s7-012,飞友为什么建议炎热天气两次飞行之间留出冷却时间？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,forum-249248::chunk-6,5458.71,3833
+s7-020,大师镜头根据目标类型和距离会匹配哪几类轨迹？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,forum-489538::chunk-1,3770.66,3821
+s7-030,李某某多次超高黑飞案中，无人机离民航飞机最近约多少米？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,police-1::chunk-1,4501.78,4034
+s7-036,秋粮一喷多促大面积飞防前，用什么工具检测喷雾均匀性，布放在哪里？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,ag-13::chunk-10,4400.1,4067
+s7-043,对比宜兰的Sky Arrow 55和都兰的B-AAA01397，两次坠毁地点各在哪里？,unknown,needs_clarification,请说明要处理的任务、地点或希望修改的条件。,skipped,,847.71,3116
+s7-047,深圳低空经济专家委员会是干什么的？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,sufficient,scale-law-005::chunk-41|scale-law-013::chunk-8,4698.99,4024
+expanded-NA1,ZXQ734电池循环寿命 FAQ,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,insufficient,,4747.87,3849
+doc-43,民用无人机责任保险一年保费具体多少元？,knowledge,completed,Agent Runtime 已完成工具调用：query_knowledge_snippets。,insufficient,,5877.76,3836

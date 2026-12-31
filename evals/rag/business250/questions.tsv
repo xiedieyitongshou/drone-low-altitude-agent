@@ -1,0 +1,100 @@
+guide-02	旧版 MAVLink 相机接口用的是什么触发协议？	简单触发协议
+guide-03	固定翼哪种手动模式在 FMU 出问题时还能走安全协处理器？	安全协处理器
+guide-04	PX4 用什么办法限制飞行器别飞出遥控范围？	防止机体飞出遥控器的范围
+guide-05	换了飞控安装方向还要重新做加速度计校准吗？	飞行控制器方向发生改变
+guide-06	机身振动太大会对续航和机体寿命有什么影响？	增加机体磨损
+guide-07	普通 RC 遥控系统能不能用来手动操控飞行器？	_manually_ control your vehicle
+guide-08	Pixhawk 飞控用什么灯显示当前状态？	use LEDs to indicate
+guide-09	PX4 会检查任务航线能不能执行吗？	任务是否可行
+guide-10	固定翼 Acro 模式下，三个方向的操纵杆控制的是什么量？	sticks control the rate
+guide-11	定高模式遇到侧风，松杆之后飞机会随风漂吗？	向风的方向漂移
+guide-12	固定翼自稳模式里的横滚和俯仰是角度控制吗？	横滚和俯仰是角度控制
+guide-13	位置模式降落时怎样用摇杆对准降落点？	水平位置于降落点
+guide-14	在地面站校准遥控器之前需要先对频吗？	接收机需要绑定
+guide-15	多旋翼在手动自稳模式松开横滚和俯仰摇杆后会怎样？	多旋翼无人机将平稳
+guide-16	固定翼巡航模式下能否直接做滚转动作？	不可能实现飞机滚转
+guide-17	外置罗盘安装时标记箭头默认应该指向哪里？	箭头朝向飞行器
+guide-18	PX4 里设置安全点对自动返航有什么用？	alternative Return Mode
+guide-20	能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？	install PX4 firmware
+guide-21	飞前检查提示陀螺仪偏差过大，这是谁估计出来的？	估计的 IMU 陀螺仪
+guide-23	在地面站选择机架是先找具体型号还是先选大类？	机架符合的大致分类
+guide-24	配置电池监控需要飞机具备什么电源模块？	Power Module (PM)
+guide-25	切到 Land 后飞机降在哪里？	land at the position
+guide-28	排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？	detailed aircraft state
+guide-30	为什么罗盘要跟大电流电缆分开安装？	大电流诱发的磁场
+guide-31	机身存在小幅安装偏差时，水平校准可以补偿吗？	compensate for small misalignments
+guide-32	用 QGroundControl 校准陀螺仪时机体该放在哪种表面？	vehicle on a flat surface
+guide-33	罗盘校准界面的方向图变黄代表接下来要做什么？	方向图像变为黄色
+guide-34	能用连着地面站的游戏手柄操控飞机吗？	joystick or gamepad
+guide-35	Pixhawk 的声音提示通过什么器件发出来？	tones/tunes from a buzzer
+guide-36	PX4 自动调参主要针对哪两类控制器？	tuning the PX4 rate and attitude
+guide-37	多旋翼进入 Hold 模式会继续飞还是悬停？	stop and hover
+guide-39	空速传感器特别推荐用在哪些机型上？	recommended for Fixed-wing
+guide-41	跟随模式里怎样摆放安卓设备和数传才能降低干扰？	保持数传和安卓设备
+guide-43	哪些 PX4 模式支持地形跟随和地形保持？	Terrain Hold in
+guide-47	电机发生故障时，PX4 能否在空中调整控制分配？	reconfigure control allocation
+guide-48	PX4 多旋翼抛飞功能主要在哪种模式下测试？	majority of testing
+guide-51	PX4 的包裹投递任务用什么装置抓放货物？	cargo delivery using a gripper
+guide-53	慢速位置模式在普通位置模式上限制了哪两种速度？	velocity and yaw rate limited
+guide-65	着陆探测器描述的是从触地到哪个阶段的状态？	着陆探测器是一个动态
+guide-74	光流定位需要朝下装哪些传感器？	downward facing camera and a downward facing distance sensor
+aaib-00	韦布里奇 Mavic 2 飞行断电事故怀疑电池哪里没有扣好？	fully latched
+aaib-01	布莱肯搜索任务起飞后听到异响，哪个结构折了？	motor arms folding
+aaib-06	DJI Air 2S 在孩子们上方低空悬停时发生了什么？	attempted to grab
+aaib-07	训练中四个电机停转前，电池还显示剩余多少分钟？	12 minutes
+aaib-08	切姆斯福德撞树的航测任务用什么软件规划航线？	Drone Deploy
+aaib-09	铁路测绘 Phantom 4 RTK 失控下降前哪个零件掉了？	propellers detached
+aaib-10	M600 Pro 工地测量遇到 GPS 和罗盘报错后变成什么操控方式？	required manual control
+aaib-12	自然保护区救援任务中的 Matrice 210 开伞时大约在多高悬停？	54 m
+aaib-14	赫尔排水系统搜寻失踪人员时，无人机靠近水面触发的是什么系统？	Collision Avo
+aaib-15	航测中 Matrice 200 在当天第几架次意外开伞？	fifth flight
+aaib-16	警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？	small stream
+aaib-18	科尔温湾那次测量飞行挂了什么第三方载荷？	lidar
+aaib-21	普尔警务任务中四百英尺处的实际风速和预报相比怎样？	forecast wind
+aaib-23	污水处理厂航拍时飞手对风机哪个尺寸判断错了？	misjudged
+aaib-24	温莎附近突然失控下降的无人机撞上什么东西？	car parked
+aaib-27	彼得伯勒起飞后听见异常声响，随后哪个部件脱离机体？	motors detached
+aaib-32	诺丁汉嘉年华的飞手因为什么分了心？	distracted by talking
+aaib-38	屋顶巡查遭鸟袭的案例飞前评估过鸟类干扰吗？	potential bird
+aaib-40	采石场拍摄时演员偏离路线，桨叶击中了他哪里？	back of the neck
+aaib-45	刘易斯岛拍海蚀柱的航拍事故中最后一次记录的飞行速度是多少？	6.5 mph
+pilot-02	活动结束后才飞的那名操作者忽略了什么临时限制？	unaware of a TFR
+pilot-07	刚买 Mini 4K 的飞手在家和公园附近飞到了多高？	393 feet
+pilot-08	看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？	preflight checklist
+pilot-11	御三初训碰线的飞手以为自己在六十英尺，实际高度呢？	48ft
+pilot-12	按预设航线飞到末段撞灯杆的无人机最后落在哪里？	halfway between
+pilot-18	雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？	ton of snow
+pilot-19	测试飞行中比对哪两个高度时忽略了超高？	Barometric altitude vs GPS
+pilot-23	执法任务中飞机自己降落进树丛，操作者低估了什么？	return home time
+pilot-25	湖面避鸟案例获得的 LAANC 高度上限是多少？	50' AGL
+pilot-26	SPEXI 自动测绘获得两百英尺授权，实际飞到几英尺？	270 feet
+pilot-28	沿海小型无人机误入受限区的自述里，飞行持续了多久？	15-20 minutes
+pilot-29	主动报告多次超高的两架 Holy Stone 是哪个型号？	HS790
+pilot-32	警员追踪跑进林地的人员时，机组安排了几名目视观察员？	two people acting
+pilot-34	把 LAANC 申请起始时间搞错的飞手是怎么填反的？	PM instead of AM
+pilot-37	屋顶找东西时飞手没注意到网格限高是多少？	0 foot
+pilot-39	完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？	packing up
+pilot-43	看到住宅起火飞过去围观，是谁提醒飞手把飞机飞回来的？	My wife
+pilot-44	风机叶片巡检发生碰撞，飞手提到了哪套自动系统的局限？	automated obstacle avoidance
+pilot-49	提前几天准备的飞手研究过哪一类空域的 LAANC 问题？	class E
+pilot-50	应用更新导致原有限飞行为改变的报告中，飞手在多高飞了约十分钟？	350 ft
+none	PX4 这批手册作者私人手机号码是多少？
+none	更换 Pixhawk 上的蜂鸣器在广州维修点含税报价是多少？
+none	北京下周三无人机测绘实操班还剩几个座位？
+none	韦布里奇事故最后赔给运营方多少钱？
+none	布莱肯空中搜索事故的飞手执照号码是多少？
+none	温莎那辆被砸中的汽车车险保单号是多少？
+none	湖面避鸟那架无人机上一次保养的发票号码是什么？
+none	赫尔失踪人员搜索任务的实时指挥频道密码是什么？
+none	诺丁汉嘉年华现场有多少个售票窗口？
+none	刘易斯岛拍摄剧组的航拍预算是多少英镑？
+none	SPEXI 那次测绘的合同单价是多少钱一亩？
+none	那位用 Mini 4K 在家门口放飞的人住在哪个门牌？
+none	申请错上午下午的那份 LAANC 报告的飞手姓名是什么？
+none	今天深圳市哪家门店有现货的 PX4 飞控？
+none	大疆 Mavic 3 电池在昆明官方换新今天多少钱？
+none	风机叶片巡检事故后的具体停工损失金额是多少？
+none	上海明天下午两点到三点的实测阵风是多少？
+none	我的无人机返厂维修单现在排第几个？
+none	连续三个月没有出勤的巡检飞手奖金扣几成？
+none	今天我们团队哪位飞手值夜班？

@@ -17,9 +17,28 @@ PostgreSQL Compose 覆盖文件默认启用 `RAG_RERANK_SPOKEN_ENABLED=true`（D
 准备好本地 BGE 模型目录和数据库参数后，用上述组合配置执行以下步骤。
 
 1. `build app frontend`，随后 `up -d --wait postgres redis`。确认目标库已安装 vector、pg_search。
-2. `run --rm --no-deps --entrypoint python app -m alembic upgrade head`。空库需要再用 `run --rm --no-deps --entrypoint python app -m scripts.import_knowledge_json` 导入初始知识。已有业务库跳过导入。
-3. `run --rm --no-deps --entrypoint python app -m scripts.pg_knowledge_index --rebuild`。
+2. `run --rm --no-deps --entrypoint python app -m alembic upgrade head`。
+3. 空库或原 17 条种子库执行 `run --rm --no-deps --entrypoint python app -m scripts.pg_knowledge_index --install-s7`。自有知识库只需重建时使用 `--rebuild`，不会引入 S7。
 4. `up -d --wait app frontend`。调用 /knowledge/advice/retrieve 确认 retrieval_metadata.retriever 为 pg_hybrid。后台每 2 秒检查变更。
+
+### S7 版本与验证
+
+PostgreSQL 覆盖文件启用法规分条 V2 和 D 重排。S7 安装从原 17 条、4 份基础法规、42 份筛选法规、156 条中文业务资料中按 ID 补缺。导入与全库重建共用事务，失败回滚，重复运行不覆盖已有 ID。仅在首次安装或明确需要补回缺失文档时运行。日常更新通过后台和 PostgreSQL 增量任务完成，启动时不会重新灌入已撤下的资料。更换分条策略后须用 `--rebuild` 重建存量。安装前备份数据库。已有自定义数据的库应先核对同名 ID 和权限。
+
+S7 基线为 219 条、8,081 个切片、85 条口语问句。安装后用以下查询核对覆盖和版本。
+
+```sql
+SELECT count(DISTINCT document_id), count(*),
+       (SELECT count(*) FROM rag_parade.rag_questions)
+FROM rag_parade.rag_chunks;
+SELECT count(*) FROM rag_parade.rag_chunks c
+JOIN knowledge_documents d ON d.id=c.document_id
+WHERE d.xmin<>c.source_xid OR d.updated_at<>c.revision;
+```
+
+冻结材料用于业务知识检索。部分手册为章节摘录，社区经验不能替代厂家操作要求。法规转录未逐条核实现行效力，请按来源、日期与适用地区复核。测试标签和参考答案不参与建库。
+
+[规模 S1–S4](../evals/rag/scale150/README.md) · [业务资料 S5](../evals/rag/business250/README.md) · [中文 S6/S7](../evals/rag/cn250/README.md) · [适配后 250 题](../evals/rag/cn250/adapted/README.md) · [端到端与资源](../evals/rag/cn250/e2e/README.md)
 
 ### 双链路对照
 

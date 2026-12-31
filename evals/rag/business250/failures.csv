@@ -1,0 +1,51 @@
+﻿id,kind,question,positive,lang,targets,local,top_title,doc1,doc3,hit1,hit3,any3,rr,union,hybrid,has_hits,ms,stage
+expanded-WIND,expanded+,大风情况下测绘 SOP 怎么处理？,True,,advice-high-wind-change-task-002::chunk-1,scale-law-138::chunk-39|scale-law-043::chunk-65|scale-law-043::chunk-49,,False,False,False,False,False,0,False,False,True,2130.53,recall
+expanded-RAIN,expanded+,持续降雨时怎么办，有哪些作业建议？,True,,advice-rainfall-delay-001::chunk-1,scale-law-136::chunk-45|scale-law-144::chunk-27|scale-law-042::chunk-9,,False,False,False,False,False,0,True,True,True,1748.72,post_fusion
+expanded-D11,expanded+,无人驾驶航空器飞行管理暂行条例适用提示,True,,policy-national-regulation-check-001::chunk-1,public-law-0::chunk-1|public-law-0::chunk-64|public-law-0::chunk-63,,False,False,False,False,False,0,True,True,True,1614.62,post_fusion
+expanded-HP21,expanded+,飞机转给另一家运营单位了，旧的注册资料能原样用吗？,True,,policy-registration-activation-001::chunk-1,,,False,False,False,False,False,0,True,True,False,2021.36,post_fusion
+doc-14,single,机场净空保护区谁来划定，是否要公开？,True,,public-law-1::chunk-46,scale-law-086::chunk-33|scale-law-049::chunk-17|scale-law-086::chunk-32,,False,False,False,False,False,0,True,False,True,1332.04,fusion
+doc-16,single,机场净空保护区能排放大量烟尘吗？,True,,public-law-1::chunk-49,scale-law-093::chunk-15|scale-law-104::chunk-23|scale-law-061::chunk-39,,False,False,False,False,False,0,True,False,True,1858.43,fusion
+doc-17,single,谁负责确定机场电磁环境保护范围并公布？,True,,public-law-1::chunk-53,scale-law-100::chunk-16|scale-law-086::chunk-47|scale-law-086::chunk-53,,False,False,False,False,False,0,True,False,True,1858.04,fusion
+doc-18,single,民航无线电台保护区修架空金属线有什么限制？,True,,public-law-1::chunk-56,scale-law-093::chunk-21|scale-law-100::chunk-19|scale-law-057::chunk-45,,False,False,False,False,False,0,True,True,True,1900.23,post_fusion
+doc-23,single,大型风能开发项目是否需要考虑气候可行性？,True,,public-law-2::chunk-27,scale-law-133::chunk-20|scale-law-120::chunk-12|scale-law-140::chunk-16,,False,False,False,False,False,0,True,False,True,1759.63,fusion
+doc-33,single,因重点工程需要挪走气象站可以自行搬迁吗？,True,,public-law-3::chunk-18,scale-law-010::chunk-15|scale-law-060::chunk-12|scale-law-071::chunk-14,,False,False,False,False,False,0,True,True,True,1977.73,post_fusion
+doc-37,multi,普通无人机飞行与医疗救护紧急飞行的申请时限分别是什么？,True,,public-law-0::chunk-28|public-law-0::chunk-31,public-law-0::chunk-31|scale-law-017::chunk-16|scale-law-021::chunk-22,,True,True,True,False,True,1.0,True,True,True,2070.45,post_fusion
+doc-38,multi,机场净空保护区和电磁环境保护区分别由哪些机构划定？,True,,public-law-1::chunk-46|public-law-1::chunk-53,scale-law-065::chunk-2|scale-law-049::chunk-22|scale-law-100::chunk-16,,False,False,False,False,False,0,False,False,True,1489.64,recall
+doc-39,multi,灾害性天气警报谁有权统一发布，媒体又该如何播发？,True,,public-law-2::chunk-30|public-law-2::chunk-31,scale-law-042::chunk-19|scale-law-133::chunk-24|scale-law-094::chunk-16,,False,False,False,False,False,0,False,False,True,1506.85,recall
+doc-40,multi,气象台站能否擅自迁移，新旧址要对比观测多久？,True,,public-law-3::chunk-18|public-law-3::chunk-20,public-law-3::chunk-20|scale-law-127::chunk-28|scale-law-068::chunk-10,,True,True,True,False,True,1.0,True,False,True,1901.74,fusion
+biz-003,guide,PX4 用什么办法限制飞行器别飞出遥控范围？,True,zh,guide-04::chunk-2,,,False,False,False,False,False,0,True,True,False,1570.79,post_fusion
+biz-006,guide,普通 RC 遥控系统能不能用来手动操控飞行器？,True,en,guide-07::chunk-2,guide-07::chunk-16|public-law-0::chunk-68,遥控系统,True,True,False,False,False,0,True,False,True,1909.87,fusion
+biz-007,guide,Pixhawk 飞控用什么灯显示当前状态？,True,en,guide-08::chunk-2,guide-58::chunk-3,STM32 Bootloader,False,False,False,False,False,0,False,False,True,1046.23,recall
+biz-012,guide,位置模式降落时怎样用摇杆对准降落点？,True,zh,guide-13::chunk-11,guide-13::chunk-19|guide-13::chunk-32|guide-11::chunk-19,位置模式（多旋翼）,True,True,False,False,False,0,True,True,True,1087.66,post_fusion
+biz-017,guide,PX4 里设置安全点对自动返航有什么用？,True,en,guide-18::chunk-2,guide-18::chunk-17|guide-18::chunk-3,安全点(集结点),True,True,False,False,False,0,True,False,True,1363.7,fusion
+biz-018,guide,能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？,True,en,guide-20::chunk-2,guide-08::chunk-18|guide-08::chunk-14,LED 含义（Pixhawk系列）,False,False,False,False,False,0,False,False,True,1280.61,recall
+biz-021,guide,配置电池监控需要飞机具备什么电源模块？,True,en,guide-24::chunk-3,guide-24::chunk-31,电池和电源模块设置,True,True,False,False,False,0,False,False,True,1122.66,recall
+biz-022,guide,切到 Land 后飞机降在哪里？,True,en,guide-25::chunk-2,scale-law-001::chunk-54,,False,False,False,False,False,0,False,False,True,1848.71,recall
+biz-023,guide,排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？,True,en,guide-28::chunk-2,,,False,False,False,False,False,0,True,False,False,1494.5,fusion
+biz-025,guide,机身存在小幅安装偏差时，水平校准可以补偿吗？,True,en,guide-31::chunk-2,,,False,False,False,False,False,0,False,False,False,1727.88,recall
+biz-026,guide,用 QGroundControl 校准陀螺仪时机体该放在哪种表面？,True,en,guide-32::chunk-2,,,False,False,False,False,False,0,False,False,False,1335.95,recall
+biz-027,guide,罗盘校准界面的方向图变黄代表接下来要做什么？,True,zh,guide-33::chunk-37,,,False,False,False,False,False,0,True,True,False,1190.85,post_fusion
+biz-028,guide,能用连着地面站的游戏手柄操控飞机吗？,True,en,guide-34::chunk-2,guide-66::chunk-4|guide-08::chunk-28,飞行模式,False,False,False,False,False,0,False,False,True,1743.64,recall
+biz-029,guide,Pixhawk 的声音提示通过什么器件发出来？,True,en,guide-35::chunk-2,,,False,False,False,False,False,0,True,False,False,1224.51,fusion
+biz-030,guide,PX4 自动调参主要针对哪两类控制器？,True,en,guide-36::chunk-3,guide-36::chunk-125,自动调参（多轴）,True,True,False,False,False,0,True,False,True,1128.59,fusion
+biz-031,guide,多旋翼进入 Hold 模式会继续飞还是悬停？,True,en,guide-37::chunk-2,guide-22::chunk-40,环绕模式 （多旋翼）,False,False,False,False,False,0,False,False,True,1325.03,recall
+biz-032,guide,空速传感器特别推荐用在哪些机型上？,True,en,guide-39::chunk-2,guide-65::chunk-56|guide-73::chunk-95|guide-73::chunk-107,着陆探测器配置,False,False,False,False,False,0,False,False,True,1183.83,recall
+biz-035,guide,电机发生故障时，PX4 能否在空中调整控制分配？,True,en,guide-47::chunk-2,,,False,False,False,False,False,0,False,False,False,1390.91,recall
+biz-036,guide,PX4 多旋翼抛飞功能主要在哪种模式下测试？,True,en,guide-48::chunk-5,guide-13::chunk-68,位置模式（多旋翼）,False,False,False,False,False,0,False,False,True,1365.72,recall
+biz-038,guide,慢速位置模式在普通位置模式上限制了哪两种速度？,True,en,guide-53::chunk-3,,,False,False,False,False,False,0,False,False,False,1281.87,recall
+biz-051,aaib,警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？,True,en,aaib-16::chunk-1,,,False,False,False,False,False,0,True,False,False,2083.58,fusion
+biz-052,aaib,科尔温湾那次测量飞行挂了什么第三方载荷？,True,en,aaib-18::chunk-1,,,False,False,False,False,False,0,False,False,False,1239.92,recall
+biz-053,aaib,普尔警务任务中四百英尺处的实际风速和预报相比怎样？,True,en,aaib-21::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,,False,False,False,False,False,0,True,False,True,2162.66,fusion
+biz-054,aaib,污水处理厂航拍时飞手对风机哪个尺寸判断错了？,True,en,aaib-23::chunk-1,advice-high-wind-reduce-risk-001::chunk-1|guide-15::chunk-14,,False,False,False,False,False,0,True,True,True,1881.84,post_fusion
+biz-055,aaib,温莎附近突然失控下降的无人机撞上什么东西？,True,en,aaib-24::chunk-1,,,False,False,False,False,False,0,True,True,False,1226.18,post_fusion
+biz-057,aaib,诺丁汉嘉年华的飞手因为什么分了心？,True,en,aaib-32::chunk-1,,,False,False,False,False,False,0,True,False,False,1143.89,fusion
+biz-061,pilot,活动结束后才飞的那名操作者忽略了什么临时限制？,True,en,pilot-02::chunk-1,,,False,False,False,False,False,0,True,True,False,1812.36,post_fusion
+biz-063,pilot,看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？,True,en,pilot-08::chunk-1,scale-law-001::chunk-80|public-law-0::chunk-56|public-law-0::chunk-11,,False,False,False,False,False,0,True,True,True,1844.65,post_fusion
+biz-065,pilot,按预设航线飞到末段撞灯杆的无人机最后落在哪里？,True,en,pilot-12::chunk-1,,,False,False,False,False,False,0,True,False,False,1921.8,fusion
+biz-066,pilot,雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？,True,en,pilot-18::chunk-1,public-law-1::chunk-21|public-law-1::chunk-65|scale-law-090::chunk-20,,False,False,False,False,False,0,False,False,True,1965.85,recall
+biz-067,pilot,测试飞行中比对哪两个高度时忽略了超高？,True,en,pilot-19::chunk-1,,,False,False,False,False,False,0,True,True,False,1928.9,post_fusion
+biz-068,pilot,执法任务中飞机自己降落进树丛，操作者低估了什么？,True,en,pilot-23::chunk-1,advice-high-wind-reduce-risk-001::chunk-1,,False,False,False,False,False,0,True,False,True,2036.27,fusion
+biz-073,pilot,警员追踪跑进林地的人员时，机组安排了几名目视观察员？,True,en,pilot-32::chunk-2,,,False,False,False,False,False,0,False,False,False,1342.14,recall
+biz-075,pilot,屋顶找东西时飞手没注意到网格限高是多少？,True,en,pilot-37::chunk-1,,,False,False,False,False,False,0,True,True,False,1555.79,post_fusion
+biz-076,pilot,完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？,True,en,pilot-39::chunk-1,guide-15::chunk-14,Manual/Stabilized Mode (Multicopter),False,False,False,False,False,0,True,True,True,3254.93,post_fusion
+biz-079,pilot,提前几天准备的飞手研究过哪一类空域的 LAANC 问题？,True,en,pilot-49::chunk-1,,,False,False,False,False,False,0,True,False,False,1839.91,fusion

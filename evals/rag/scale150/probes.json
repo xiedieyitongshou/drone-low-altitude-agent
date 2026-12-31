@@ -1,0 +1,114 @@
+[
+  {
+    "id": "new-9",
+    "query": "北京的无人驾驶航空器管理规定里，哪些部门按职责管理无人机？",
+    "anchor": "市市场监管、交通",
+    "min_n": 50,
+    "target": "scale-law-009::chunk-2"
+  },
+  {
+    "id": "new-13",
+    "query": "深圳低空经济专家委员会是干什么的？",
+    "anchor": "低空经济专家委员会，为",
+    "min_n": 50,
+    "target": "scale-law-013::chunk-8"
+  },
+  {
+    "id": "new-17",
+    "query": "搞通用航空活动需要临时飞行空域，该向谁申请划设？",
+    "anchor": "提出划设临时飞行空域的申请",
+    "min_n": 50,
+    "target": "scale-law-017::chunk-7"
+  },
+  {
+    "id": "new-21",
+    "query": "珠海低空交通基础设施建设和管理由哪个部门统筹？",
+    "anchor": "市交通运输部门负责统筹",
+    "min_n": 50,
+    "target": "scale-law-021::chunk-6"
+  },
+  {
+    "id": "new-29",
+    "query": "广州各区政府怎么落实低空经济发展部署？",
+    "anchor": "区人民政府应当根据市低空经济",
+    "min_n": 50,
+    "target": "scale-law-029::chunk-3"
+  },
+  {
+    "id": "new-7",
+    "query": "沈阳的防雷灾害规划需要纳入什么规划？",
+    "anchor": "并纳入城市总体规划",
+    "min_n": 50,
+    "target": "scale-law-007::chunk-5"
+  },
+  {
+    "id": "new-6",
+    "query": "山东省政府如何协调军地无线电管理？",
+    "anchor": "健全军地无线电管理协调机制",
+    "min_n": 50,
+    "target": "scale-law-006::chunk-4"
+  },
+  {
+    "id": "new-27",
+    "query": "北京各区的测绘工作归哪个行政部门管？",
+    "anchor": "市规划行政主管部门各分局",
+    "min_n": 50,
+    "target": "scale-law-027::chunk-4"
+  },
+  {
+    "id": "new-31",
+    "query": "汕头有的区没有气象主管机构，谁负责当地防雷？",
+    "anchor": "未设立气象主管机构",
+    "min_n": 100,
+    "target": "scale-law-031::chunk-5"
+  },
+  {
+    "id": "new-41",
+    "query": "民用航空器国籍登记申请交上去后要在几个工作日内审查？",
+    "anchor": "之日起7个工作日内，对申请书",
+    "min_n": 100,
+    "target": "scale-law-041::chunk-8"
+  },
+  {
+    "id": "new-51",
+    "query": "全国基础测绘的统一监督管理由谁负责？",
+    "anchor": "负责全国基础测绘工作",
+    "min_n": 100,
+    "target": "scale-law-051::chunk-5"
+  },
+  {
+    "id": "new-61",
+    "query": "重庆市的民用机场建设规划由谁会同发改部门编制？",
+    "anchor": "民用机场建设规划和通用航空规划",
+    "min_n": 100,
+    "target": "scale-law-061::chunk-5"
+  },
+  {
+    "id": "new-81",
+    "query": "天津跟京冀在测绘方面要开展哪些交流合作？",
+    "anchor": "测绘事业区域协同发展",
+    "min_n": 167,
+    "target": "scale-law-081::chunk-6"
+  },
+  {
+    "id": "new-91",
+    "query": "国家无线电管理机构承担哪些监测和干扰查处职责？",
+    "anchor": "负责无线电监测、干扰查处",
+    "min_n": 167,
+    "target": "scale-law-091::chunk-8"
+  },
+  {
+    "id": "new-111",
+    "query": "江苏省的民用航空管理和服务工作由哪个省级部门负责？",
+    "anchor": "负责全省民用航空的有关管理",
+    "min_n": 167,
+    "target": "scale-law-111::chunk-5"
+  },
+  {
+    "id": "new-131",
+    "query": "吉林省气象信息服务活动由哪个机构实施监督管理？",
+    "anchor": "气象信息服务活动的监督管理",
+    "min_n": 167,
+    "target": "scale-law-131::chunk-5"
+  }
+]

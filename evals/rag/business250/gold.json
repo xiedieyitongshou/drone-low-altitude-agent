@@ -1,0 +1,768 @@
+[
+  {
+    "id": "biz-001",
+    "kind": "guide",
+    "question": "旧版 MAVLink 相机接口用的是什么触发协议？",
+    "targets": [
+      "guide-02::chunk-2",
+      "guide-02::chunk-17",
+      "guide-02::chunk-29",
+      "guide-02::chunk-35"
+    ]
+  },
+  {
+    "id": "biz-002",
+    "kind": "guide",
+    "question": "固定翼哪种手动模式在 FMU 出问题时还能走安全协处理器？",
+    "targets": [
+      "guide-03::chunk-6",
+      "guide-03::chunk-9"
+    ]
+  },
+  {
+    "id": "biz-003",
+    "kind": "guide",
+    "question": "PX4 用什么办法限制飞行器别飞出遥控范围？",
+    "targets": [
+      "guide-04::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-004",
+    "kind": "guide",
+    "question": "换了飞控安装方向还要重新做加速度计校准吗？",
+    "targets": [
+      "guide-05::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-005",
+    "kind": "guide",
+    "question": "机身振动太大会对续航和机体寿命有什么影响？",
+    "targets": [
+      "guide-06::chunk-5"
+    ]
+  },
+  {
+    "id": "biz-006",
+    "kind": "guide",
+    "question": "普通 RC 遥控系统能不能用来手动操控飞行器？",
+    "targets": [
+      "guide-07::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-007",
+    "kind": "guide",
+    "question": "Pixhawk 飞控用什么灯显示当前状态？",
+    "targets": [
+      "guide-08::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-008",
+    "kind": "guide",
+    "question": "PX4 会检查任务航线能不能执行吗？",
+    "targets": [
+      "guide-09::chunk-17"
+    ]
+  },
+  {
+    "id": "biz-009",
+    "kind": "guide",
+    "question": "固定翼 Acro 模式下，三个方向的操纵杆控制的是什么量？",
+    "targets": [
+      "guide-10::chunk-4"
+    ]
+  },
+  {
+    "id": "biz-010",
+    "kind": "guide",
+    "question": "定高模式遇到侧风，松杆之后飞机会随风漂吗？",
+    "targets": [
+      "guide-11::chunk-5"
+    ]
+  },
+  {
+    "id": "biz-011",
+    "kind": "guide",
+    "question": "固定翼自稳模式里的横滚和俯仰是角度控制吗？",
+    "targets": [
+      "guide-12::chunk-7"
+    ]
+  },
+  {
+    "id": "biz-012",
+    "kind": "guide",
+    "question": "位置模式降落时怎样用摇杆对准降落点？",
+    "targets": [
+      "guide-13::chunk-11"
+    ]
+  },
+  {
+    "id": "biz-013",
+    "kind": "guide",
+    "question": "在地面站校准遥控器之前需要先对频吗？",
+    "targets": [
+      "guide-14::chunk-7",
+      "guide-14::chunk-38"
+    ]
+  },
+  {
+    "id": "biz-014",
+    "kind": "guide",
+    "question": "多旋翼在手动自稳模式松开横滚和俯仰摇杆后会怎样？",
+    "targets": [
+      "guide-15::chunk-8"
+    ]
+  },
+  {
+    "id": "biz-015",
+    "kind": "guide",
+    "question": "固定翼巡航模式下能否直接做滚转动作？",
+    "targets": [
+      "guide-16::chunk-9"
+    ]
+  },
+  {
+    "id": "biz-016",
+    "kind": "guide",
+    "question": "外置罗盘安装时标记箭头默认应该指向哪里？",
+    "targets": [
+      "guide-17::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-017",
+    "kind": "guide",
+    "question": "PX4 里设置安全点对自动返航有什么用？",
+    "targets": [
+      "guide-18::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-018",
+    "kind": "guide",
+    "question": "能在电脑上用 QGroundControl 给飞控装 PX4 固件吗？",
+    "targets": [
+      "guide-20::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-019",
+    "kind": "guide",
+    "question": "飞前检查提示陀螺仪偏差过大，这是谁估计出来的？",
+    "targets": [
+      "guide-21::chunk-52"
+    ]
+  },
+  {
+    "id": "biz-020",
+    "kind": "guide",
+    "question": "在地面站选择机架是先找具体型号还是先选大类？",
+    "targets": [
+      "guide-23::chunk-10"
+    ]
+  },
+  {
+    "id": "biz-021",
+    "kind": "guide",
+    "question": "配置电池监控需要飞机具备什么电源模块？",
+    "targets": [
+      "guide-24::chunk-3"
+    ]
+  },
+  {
+    "id": "biz-022",
+    "kind": "guide",
+    "question": "切到 Land 后飞机降在哪里？",
+    "targets": [
+      "guide-25::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-023",
+    "kind": "guide",
+    "question": "排查飞行异常时 PX4 日志会记录哪些机体与传感器信息？",
+    "targets": [
+      "guide-28::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-024",
+    "kind": "guide",
+    "question": "为什么罗盘要跟大电流电缆分开安装？",
+    "targets": [
+      "guide-30::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-025",
+    "kind": "guide",
+    "question": "机身存在小幅安装偏差时，水平校准可以补偿吗？",
+    "targets": [
+      "guide-31::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-026",
+    "kind": "guide",
+    "question": "用 QGroundControl 校准陀螺仪时机体该放在哪种表面？",
+    "targets": [
+      "guide-32::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-027",
+    "kind": "guide",
+    "question": "罗盘校准界面的方向图变黄代表接下来要做什么？",
+    "targets": [
+      "guide-33::chunk-37"
+    ]
+  },
+  {
+    "id": "biz-028",
+    "kind": "guide",
+    "question": "能用连着地面站的游戏手柄操控飞机吗？",
+    "targets": [
+      "guide-34::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-029",
+    "kind": "guide",
+    "question": "Pixhawk 的声音提示通过什么器件发出来？",
+    "targets": [
+      "guide-35::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-030",
+    "kind": "guide",
+    "question": "PX4 自动调参主要针对哪两类控制器？",
+    "targets": [
+      "guide-36::chunk-3"
+    ]
+  },
+  {
+    "id": "biz-031",
+    "kind": "guide",
+    "question": "多旋翼进入 Hold 模式会继续飞还是悬停？",
+    "targets": [
+      "guide-37::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-032",
+    "kind": "guide",
+    "question": "空速传感器特别推荐用在哪些机型上？",
+    "targets": [
+      "guide-39::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-033",
+    "kind": "guide",
+    "question": "跟随模式里怎样摆放安卓设备和数传才能降低干扰？",
+    "targets": [
+      "guide-41::chunk-113"
+    ]
+  },
+  {
+    "id": "biz-034",
+    "kind": "guide",
+    "question": "哪些 PX4 模式支持地形跟随和地形保持？",
+    "targets": [
+      "guide-43::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-035",
+    "kind": "guide",
+    "question": "电机发生故障时，PX4 能否在空中调整控制分配？",
+    "targets": [
+      "guide-47::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-036",
+    "kind": "guide",
+    "question": "PX4 多旋翼抛飞功能主要在哪种模式下测试？",
+    "targets": [
+      "guide-48::chunk-5"
+    ]
+  },
+  {
+    "id": "biz-037",
+    "kind": "guide",
+    "question": "PX4 的包裹投递任务用什么装置抓放货物？",
+    "targets": [
+      "guide-51::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-038",
+    "kind": "guide",
+    "question": "慢速位置模式在普通位置模式上限制了哪两种速度？",
+    "targets": [
+      "guide-53::chunk-3"
+    ]
+  },
+  {
+    "id": "biz-039",
+    "kind": "guide",
+    "question": "着陆探测器描述的是从触地到哪个阶段的状态？",
+    "targets": [
+      "guide-65::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-040",
+    "kind": "guide",
+    "question": "光流定位需要朝下装哪些传感器？",
+    "targets": [
+      "guide-74::chunk-2",
+      "guide-74::chunk-7"
+    ]
+  },
+  {
+    "id": "biz-041",
+    "kind": "aaib",
+    "question": "韦布里奇 Mavic 2 飞行断电事故怀疑电池哪里没有扣好？",
+    "targets": [
+      "aaib-00::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-042",
+    "kind": "aaib",
+    "question": "布莱肯搜索任务起飞后听到异响，哪个结构折了？",
+    "targets": [
+      "aaib-01::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-043",
+    "kind": "aaib",
+    "question": "DJI Air 2S 在孩子们上方低空悬停时发生了什么？",
+    "targets": [
+      "aaib-06::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-044",
+    "kind": "aaib",
+    "question": "训练中四个电机停转前，电池还显示剩余多少分钟？",
+    "targets": [
+      "aaib-07::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-045",
+    "kind": "aaib",
+    "question": "切姆斯福德撞树的航测任务用什么软件规划航线？",
+    "targets": [
+      "aaib-08::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-046",
+    "kind": "aaib",
+    "question": "铁路测绘 Phantom 4 RTK 失控下降前哪个零件掉了？",
+    "targets": [
+      "aaib-09::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-047",
+    "kind": "aaib",
+    "question": "M600 Pro 工地测量遇到 GPS 和罗盘报错后变成什么操控方式？",
+    "targets": [
+      "aaib-10::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-048",
+    "kind": "aaib",
+    "question": "自然保护区救援任务中的 Matrice 210 开伞时大约在多高悬停？",
+    "targets": [
+      "aaib-12::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-049",
+    "kind": "aaib",
+    "question": "赫尔排水系统搜寻失踪人员时，无人机靠近水面触发的是什么系统？",
+    "targets": [
+      "aaib-14::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-050",
+    "kind": "aaib",
+    "question": "航测中 Matrice 200 在当天第几架次意外开伞？",
+    "targets": [
+      "aaib-15::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-051",
+    "kind": "aaib",
+    "question": "警务搜索返航时突然螺旋下坠的无人机最后掉到哪里？",
+    "targets": [
+      "aaib-16::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-052",
+    "kind": "aaib",
+    "question": "科尔温湾那次测量飞行挂了什么第三方载荷？",
+    "targets": [
+      "aaib-18::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-053",
+    "kind": "aaib",
+    "question": "普尔警务任务中四百英尺处的实际风速和预报相比怎样？",
+    "targets": [
+      "aaib-21::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-054",
+    "kind": "aaib",
+    "question": "污水处理厂航拍时飞手对风机哪个尺寸判断错了？",
+    "targets": [
+      "aaib-23::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-055",
+    "kind": "aaib",
+    "question": "温莎附近突然失控下降的无人机撞上什么东西？",
+    "targets": [
+      "aaib-24::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-056",
+    "kind": "aaib",
+    "question": "彼得伯勒起飞后听见异常声响，随后哪个部件脱离机体？",
+    "targets": [
+      "aaib-27::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-057",
+    "kind": "aaib",
+    "question": "诺丁汉嘉年华的飞手因为什么分了心？",
+    "targets": [
+      "aaib-32::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-058",
+    "kind": "aaib",
+    "question": "屋顶巡查遭鸟袭的案例飞前评估过鸟类干扰吗？",
+    "targets": [
+      "aaib-38::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-059",
+    "kind": "aaib",
+    "question": "采石场拍摄时演员偏离路线，桨叶击中了他哪里？",
+    "targets": [
+      "aaib-40::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-060",
+    "kind": "aaib",
+    "question": "刘易斯岛拍海蚀柱的航拍事故中最后一次记录的飞行速度是多少？",
+    "targets": [
+      "aaib-45::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-061",
+    "kind": "pilot",
+    "question": "活动结束后才飞的那名操作者忽略了什么临时限制？",
+    "targets": [
+      "pilot-02::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-062",
+    "kind": "pilot",
+    "question": "刚买 Mini 4K 的飞手在家和公园附近飞到了多高？",
+    "targets": [
+      "pilot-07::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-063",
+    "kind": "pilot",
+    "question": "看到飞机才想起没申请许可的飞手，后来做了什么防漏措施？",
+    "targets": [
+      "pilot-08::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-064",
+    "kind": "pilot",
+    "question": "御三初训碰线的飞手以为自己在六十英尺，实际高度呢？",
+    "targets": [
+      "pilot-11::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-065",
+    "kind": "pilot",
+    "question": "按预设航线飞到末段撞灯杆的无人机最后落在哪里？",
+    "targets": [
+      "pilot-12::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-066",
+    "kind": "pilot",
+    "question": "雪天在没有管制的机场附近作业，飞手为什么以为机场关闭了？",
+    "targets": [
+      "pilot-18::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-067",
+    "kind": "pilot",
+    "question": "测试飞行中比对哪两个高度时忽略了超高？",
+    "targets": [
+      "pilot-19::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-068",
+    "kind": "pilot",
+    "question": "执法任务中飞机自己降落进树丛，操作者低估了什么？",
+    "targets": [
+      "pilot-23::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-069",
+    "kind": "pilot",
+    "question": "湖面避鸟案例获得的 LAANC 高度上限是多少？",
+    "targets": [
+      "pilot-25::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-070",
+    "kind": "pilot",
+    "question": "SPEXI 自动测绘获得两百英尺授权，实际飞到几英尺？",
+    "targets": [
+      "pilot-26::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-071",
+    "kind": "pilot",
+    "question": "沿海小型无人机误入受限区的自述里，飞行持续了多久？",
+    "targets": [
+      "pilot-28::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-072",
+    "kind": "pilot",
+    "question": "主动报告多次超高的两架 Holy Stone 是哪个型号？",
+    "targets": [
+      "pilot-29::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-073",
+    "kind": "pilot",
+    "question": "警员追踪跑进林地的人员时，机组安排了几名目视观察员？",
+    "targets": [
+      "pilot-32::chunk-2"
+    ]
+  },
+  {
+    "id": "biz-074",
+    "kind": "pilot",
+    "question": "把 LAANC 申请起始时间搞错的飞手是怎么填反的？",
+    "targets": [
+      "pilot-34::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-075",
+    "kind": "pilot",
+    "question": "屋顶找东西时飞手没注意到网格限高是多少？",
+    "targets": [
+      "pilot-37::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-076",
+    "kind": "pilot",
+    "question": "完成工地进度拍摄后遇到陌生人接近，那时飞手在做什么？",
+    "targets": [
+      "pilot-39::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-077",
+    "kind": "pilot",
+    "question": "看到住宅起火飞过去围观，是谁提醒飞手把飞机飞回来的？",
+    "targets": [
+      "pilot-43::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-078",
+    "kind": "pilot",
+    "question": "风机叶片巡检发生碰撞，飞手提到了哪套自动系统的局限？",
+    "targets": [
+      "pilot-44::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-079",
+    "kind": "pilot",
+    "question": "提前几天准备的飞手研究过哪一类空域的 LAANC 问题？",
+    "targets": [
+      "pilot-49::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-080",
+    "kind": "pilot",
+    "question": "应用更新导致原有限飞行为改变的报告中，飞手在多高飞了约十分钟？",
+    "targets": [
+      "pilot-50::chunk-1"
+    ]
+  },
+  {
+    "id": "biz-081",
+    "kind": "none",
+    "question": "PX4 这批手册作者私人手机号码是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-082",
+    "kind": "none",
+    "question": "更换 Pixhawk 上的蜂鸣器在广州维修点含税报价是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-083",
+    "kind": "none",
+    "question": "北京下周三无人机测绘实操班还剩几个座位？",
+    "targets": []
+  },
+  {
+    "id": "biz-084",
+    "kind": "none",
+    "question": "韦布里奇事故最后赔给运营方多少钱？",
+    "targets": []
+  },
+  {
+    "id": "biz-085",
+    "kind": "none",
+    "question": "布莱肯空中搜索事故的飞手执照号码是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-086",
+    "kind": "none",
+    "question": "温莎那辆被砸中的汽车车险保单号是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-087",
+    "kind": "none",
+    "question": "湖面避鸟那架无人机上一次保养的发票号码是什么？",
+    "targets": []
+  },
+  {
+    "id": "biz-088",
+    "kind": "none",
+    "question": "赫尔失踪人员搜索任务的实时指挥频道密码是什么？",
+    "targets": []
+  },
+  {
+    "id": "biz-089",
+    "kind": "none",
+    "question": "诺丁汉嘉年华现场有多少个售票窗口？",
+    "targets": []
+  },
+  {
+    "id": "biz-090",
+    "kind": "none",
+    "question": "刘易斯岛拍摄剧组的航拍预算是多少英镑？",
+    "targets": []
+  },
+  {
+    "id": "biz-091",
+    "kind": "none",
+    "question": "SPEXI 那次测绘的合同单价是多少钱一亩？",
+    "targets": []
+  },
+  {
+    "id": "biz-092",
+    "kind": "none",
+    "question": "那位用 Mini 4K 在家门口放飞的人住在哪个门牌？",
+    "targets": []
+  },
+  {
+    "id": "biz-093",
+    "kind": "none",
+    "question": "申请错上午下午的那份 LAANC 报告的飞手姓名是什么？",
+    "targets": []
+  },
+  {
+    "id": "biz-094",
+    "kind": "none",
+    "question": "今天深圳市哪家门店有现货的 PX4 飞控？",
+    "targets": []
+  },
+  {
+    "id": "biz-095",
+    "kind": "none",
+    "question": "大疆 Mavic 3 电池在昆明官方换新今天多少钱？",
+    "targets": []
+  },
+  {
+    "id": "biz-096",
+    "kind": "none",
+    "question": "风机叶片巡检事故后的具体停工损失金额是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-097",
+    "kind": "none",
+    "question": "上海明天下午两点到三点的实测阵风是多少？",
+    "targets": []
+  },
+  {
+    "id": "biz-098",
+    "kind": "none",
+    "question": "我的无人机返厂维修单现在排第几个？",
+    "targets": []
+  },
+  {
+    "id": "biz-099",
+    "kind": "none",
+    "question": "连续三个月没有出勤的巡检飞手奖金扣几成？",
+    "targets": []
+  },
+  {
+    "id": "biz-100",
+    "kind": "none",
+    "question": "今天我们团队哪位飞手值夜班？",
+    "targets": []
+  }
+]
